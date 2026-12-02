@@ -6,8 +6,9 @@ since: '@tabler/core 1.6.0'
 # Sidebar
 
 `TSidebar` renders Tabler's vertical navbar: a brand and a column of links down the side of the page, which folds
-behind a toggler on narrow screens, with groups for items with children. It takes the same `TNavItem` list as
-[`TNavbar`](./navbar.md). Import it and the `TNavItem` and `SidebarExpand` types from `tabler-vue`. It fills
+behind a toggler on narrow screens, with groups for items with children. It accepts `TNavItem` entries as
+[`TNavbar`](./navbar.md) does, plus section headings. Import it and the `TNavItem`, `TSidebarHeading`,
+`TSidebarEntry` and `SidebarExpand` types from `tabler-vue`. It fills
 [`TPage`](./page.md)'s `sidebar` slot, and from the `expand` width the page pads its body by the sidebar's width.
 
 <Demo name="sidebar" wide />
@@ -18,7 +19,7 @@ behind a toggler on narrow screens, with groups for items with children. It take
 
 | Prop     | Type                                                | Default   | Meaning                                                                             |
 | -------- | --------------------------------------------------- | --------- | ----------------------------------------------------------------------------------- |
-| `items`  | `readonly TNavItem[]`                               | `[]`      | The menu's entries, in order.                                                       |
+| `items`  | `readonly TSidebarEntry[]`                          | `[]`      | The menu's entries, in order.                                                       |
 | `expand` | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'xxl' \| 'always'` | `'lg'`    | The width from which the sidebar shows as a column instead of a bar with a toggler. |
 | `dark`   | `boolean`                                           | `false`   | Writes `data-bs-theme="dark"` on the sidebar, whatever the page's theme.            |
 | `end`    | `boolean`                                           | `false`   | Adds `navbar-right`: the sidebar sits on the inline end of the page.                |
@@ -52,13 +53,33 @@ the page's tab order. The group whose child is active starts open, and a group t
 change) opens too; a group the user closed stays closed while its section stays current. A disabled parent never opens. Only one level of children renders:
 a child's own `children` are ignored, and a child renders its label only.
 
+## Section headings
+
+Mix headings and nav items in a `TSidebarEntry` list. Each `key` must be unique among the entries.
+
+```ts
+import type { TSidebarEntry } from 'tabler-vue'
+
+const items: TSidebarEntry[] = [
+  { key: 'overview', heading: 'Overview' },
+  { key: 'home', label: 'Home', href: '/' },
+  { key: 'components', heading: 'Components' },
+  { key: 'buttons', label: 'Buttons', href: '/buttons' },
+]
+```
+
+A heading renders as `<li class="nav-section-title">Overview</li>` directly in `ul.navbar-nav`, in entry order.
+It is text only: markup stays text, with no link, icon or slot. Headings belong to `TSidebar` only;
+Tabler hides this class in a horizontal `TNavbar`, whose items remain `TNavItem[]`.
+
 ## Slots
 
-| Slot    | Scope                                      | Meaning                                                                            |
-| ------- | ------------------------------------------ | ---------------------------------------------------------------------------------- |
-| `brand` | —                                          | The brand, in Tabler's `.navbar-brand`. Absent when not given.                     |
-| `icon`  | `{ item }`                                 | An icon for each top-level item, in `.nav-link-icon` ahead of the label.           |
-| `item`  | `{ item, active, menu, linkClass, attrs }` | Replaces an item's whole link, for a router link. `menu` is `true` inside a group. |
+| Slot     | Scope                                      | Meaning                                                                                      |
+| -------- | ------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| `brand`  | —                                          | The brand, in Tabler's `.navbar-brand`. Absent when not given.                               |
+| `footer` | —                                          | A user menu inside `.navbar-footer > .navbar-nav > .nav-item.dropup`. Absent when not given. |
+| `icon`   | `{ item }`                                 | An icon for each top-level item, in `.nav-link-icon` ahead of the label.                     |
+| `item`   | `{ item, active, menu, linkClass, attrs }` | Replaces an item's whole link, for a router link. `menu` is `true` inside a group.           |
 
 The `item` slot works as [`TNavbar`'s](./navbar.md#slots) does, router link example included; inside a group, put
 `linkClass` on your link so it keeps Tabler's `dropdown-item` look.
@@ -78,3 +99,52 @@ The toggler's label comes from the locale (`navbarToggle`).
 <TSidebar :items="items" end />
 <TSidebar :items="items" expand="md" />
 ```
+
+## Footer user menu
+
+The `footer` slot sits after the brand and before the collapsible menu in the DOM. Tabler puts it at the foot
+of the column from the `expand` width, including `expand="always"` (supported by Tabler 1.6.0). Under the `expand`
+width only the avatar shows, in the top bar, while the name and role are hidden, and the menu flips below when there
+is no room above. The portalled menu takes the page's theme, so a dark sidebar on a light page has a light menu.
+
+```vue
+<script setup lang="ts">
+import { TSidebar, TAvatar, TDropdown, TDropdownItem, TDropdownDivider } from 'tabler-vue'
+</script>
+
+<template>
+  <TSidebar :items="[{ key: 'home', label: 'Home', href: '/' }]">
+    <template #brand><a href="/">Acme</a></template>
+    <template #footer>
+      <TDropdown side="top">
+        <template #trigger>
+          <button type="button" class="nav-link">
+            <TAvatar size="sm" initials="AL" />
+            <div class="nav-link-title">
+              Alex Lee
+              <div class="small text-secondary">Member</div>
+            </div>
+          </button>
+        </template>
+        <TDropdownItem>Profile</TDropdownItem>
+        <TDropdownItem>Settings</TDropdownItem>
+        <TDropdownDivider />
+        <TDropdownItem>Sign out</TDropdownItem>
+      </TDropdown>
+    </template>
+  </TSidebar>
+</template>
+```
+
+The slot supplies the trigger, avatar, name and menu; the sidebar supplies only the footer, list and dropup wrappers.
+The button's visible name and role are its accessible name. Tabler's demo also gives the trigger
+`aria-label="Open user menu"`; leave that out, because a name that does not contain the visible text fails WCAG's
+_label in name_. Under the `expand` width the name and role are hidden, so the avatar names the button.
+
+## Color contrast
+
+Tabler's theme decides contrast; the component adds no color of its own. Measured with axe-core against
+`@tabler/core` 1.7.5's default theme at default font sizes, a section heading (Tabler's secondary color on the
+sidebar's white background) and the footer avatar's initials fall just below WCAG AA's 4.5:1 contrast requirement for
+normal text in the light theme, and meet it in the dark theme and in a `dark` sidebar. A project needing WCAG AA
+should check its own theme's colors.

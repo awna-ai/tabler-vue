@@ -24,10 +24,11 @@ import { TDropdown, TDropdownItem, TDropdownHeader, TDropdownDivider } from 'tab
 </template>
 ```
 
-| Prop    | Type               | Default   | Meaning                                                                                |
-| ------- | ------------------ | --------- | -------------------------------------------------------------------------------------- |
-| `label` | `string`           | —         | Text of the default button trigger.                                                    |
-| `align` | `'start' \| 'end'` | `'start'` | Menu alignment relative to the trigger. Unknown runtime values fall back to `'start'`. |
+| Prop    | Type                | Default    | Meaning                                                                                                                      |
+| ------- | ------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `label` | `string`            | —          | Text of the default button trigger.                                                                                          |
+| `side`  | `'bottom' \| 'top'` | `'bottom'` | Which side of the trigger the menu opens on; it flips when there is no room. Unknown runtime values fall back to `'bottom'`. |
+| `align` | `'start' \| 'end'`  | `'start'`  | Menu alignment relative to the trigger. Unknown runtime values fall back to `'start'`.                                       |
 
 | Model  | Type      | Default |
 | ------ | --------- | ------- |
@@ -141,7 +142,7 @@ The panel is a non-modal `role="dialog"`, named by the trigger through `aria-lab
 
 ## Layers, positioning and keyboard
 
-Inside a `TModal`, `TOffcanvas` or `TDropdownPanel`, the menu renders inside that nearest layer. Elsewhere it renders into the body, escaping a `.table-responsive` or scrolling card's clipping. A panel provides its body as the layer for nested menus: choosing a nested action keeps the panel open. Menus and panels scroll when taller than the available viewport height. They use a 4 px trigger offset and an 8 px viewport gutter, with Reka collision handling. Alignment uses Reka's `align`; no `data-bs-popper` or Bootstrap positioning classes are emitted.
+Inside a `TModal`, `TOffcanvas` or `TDropdownPanel`, the menu renders inside that nearest layer. Elsewhere it renders into the body, escaping a `.table-responsive` or scrolling card's clipping. A panel provides its body as the layer for nested menus: choosing a nested action keeps the panel open. Menus and panels scroll when taller than the available viewport height. They use a 4 px trigger offset and an 8 px viewport gutter, with Reka collision handling. Alignment uses Reka's `align`; no `data-bs-popper` or Bootstrap positioning classes are emitted. `TDropdown` also accepts `side="top"` to open above the trigger, with collision handling that flips it below when needed.
 
 - Enter or Space on a menu trigger opens it. Arrow keys move between enabled items; Home and End move to the first and last enabled item. Enter or Space selects an enabled item.
 - Escape closes the menu or panel and returns focus to its trigger. In a modal, Escape on an open menu closes only that menu.

@@ -204,7 +204,7 @@
       "./packages/tabler-vue/dist/index.js": "{ TSidebar }"
     },
     "ignore": ["vue", "@tabler/core"],
-    "limit": "3.5 kB"
+    "limit": "3.75 kB"
   },
   {
     "name": "tabler-vue (TStatTile)",

@@ -3,13 +3,17 @@ import { computed, ref } from 'vue'
 import { DropdownMenuRoot, DropdownMenuTrigger, DropdownMenuPortal, DropdownMenuContent } from 'reka-ui'
 import { useOverlayLayer } from '../layer/layer.js'
 import { useTabOut } from '../layer/tab-out.js'
-import { dropdownAligns, type DropdownAlign } from '../tokens/dropdown.js'
+import { dropdownAligns, dropdownSides, type DropdownAlign, type DropdownSide } from '../tokens/dropdown.js'
 
 defineOptions({ inheritAttrs: false })
-const props = withDefaults(defineProps<{ label?: string | undefined; align?: DropdownAlign }>(), {
-  label: undefined,
-  align: 'start',
-})
+const props = withDefaults(
+  defineProps<{ label?: string | undefined; align?: DropdownAlign; side?: DropdownSide }>(),
+  {
+    label: undefined,
+    align: 'start',
+    side: 'bottom',
+  },
+)
 const open = defineModel<boolean>('open', { default: false })
 defineSlots<{
   trigger?(props: { open: boolean }): unknown
@@ -17,6 +21,7 @@ defineSlots<{
 }>()
 const layer = useOverlayLayer()
 const align = computed(() => (dropdownAligns.includes(props.align) ? props.align : 'start'))
+const side = computed(() => (dropdownSides.includes(props.side) ? props.side : 'bottom'))
 // Reka useForwardExpose.$el resolves as-child to the slotted element itself, not a wrapper.
 const triggerRef = ref<{ $el: unknown } | null>(null)
 function getTriggerElement() {
@@ -51,6 +56,7 @@ function onKeydown(event: KeyboardEvent) {
         "
         v-bind="triggerEl?.id ? { 'aria-labelledby': triggerEl.id } : {}"
         :align="align"
+        :side="side"
         :side-offset="4"
         :collision-padding="8"
         @keydown="onKeydown"

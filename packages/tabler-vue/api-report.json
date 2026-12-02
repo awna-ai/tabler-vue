@@ -62,6 +62,7 @@
     },
     "DividerAlign": { "kind": "type", "type": "\"start\" | \"end\" | \"center\"" },
     "DropdownAlign": { "kind": "type", "type": "\"start\" | \"end\"" },
+    "DropdownSide": { "kind": "type", "type": "\"top\" | \"bottom\"" },
     "FilterClause": {
       "kind": "interface",
       "members": [
@@ -382,6 +383,14 @@
       ]
     },
     "TSidebar": { "kind": "component" },
+    "TSidebarEntry": { "kind": "type", "type": "TNavItem | TSidebarHeading" },
+    "TSidebarHeading": {
+      "kind": "interface",
+      "members": [
+        { "name": "heading", "type": "string", "optional": false },
+        { "name": "key", "type": "string", "optional": false }
+      ]
+    },
     "TSignal": { "kind": "component" },
     "TSortable": { "kind": "component" },
     "TSparkline": { "kind": "component" },
@@ -1351,7 +1360,13 @@
           "default": "\"start\""
         },
         { "name": "label", "type": "string | undefined", "required": false, "default": "undefined" },
-        { "name": "open", "type": "boolean | undefined", "required": false, "default": "false" }
+        { "name": "open", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "side",
+          "type": "\"top\" | \"bottom\" | undefined",
+          "required": false,
+          "default": "\"bottom\""
+        }
       ],
       "events": [{ "name": "update:open", "type": "[value: boolean]" }],
       "slots": [
@@ -2115,7 +2130,12 @@
         { "name": "dark", "type": "boolean | undefined", "required": false, "default": "false" },
         { "name": "end", "type": "boolean | undefined", "required": false, "default": "false" },
         { "name": "expand", "type": "SidebarExpand | undefined", "required": false, "default": "\"lg\"" },
-        { "name": "items", "type": "readonly TNavItem[] | undefined", "required": false, "default": "[]" },
+        {
+          "name": "items",
+          "type": "readonly TSidebarEntry[] | undefined",
+          "required": false,
+          "default": "[]"
+        },
         { "name": "label", "type": "string | undefined", "required": false, "default": "undefined" },
         { "name": "open", "type": "boolean | undefined", "required": false, "default": "false" },
         {
@@ -2128,6 +2148,7 @@
       "events": [{ "name": "update:open", "type": "[value: boolean]" }],
       "slots": [
         { "name": "brand", "type": "any" },
+        { "name": "footer", "type": "any" },
         { "name": "icon", "type": "{ item: TNavItem; }" },
         {
           "name": "item",

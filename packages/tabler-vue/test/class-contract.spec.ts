@@ -19,6 +19,7 @@ const valueTokens = [
   'tablerColors',
   'tablerSizes',
   'dropdownAligns',
+  'dropdownSides',
   'navbarTags',
   'sidebarTags',
   'datepickerModes',

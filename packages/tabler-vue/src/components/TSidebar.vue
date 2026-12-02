@@ -2,6 +2,7 @@
 import { computed, ref, useId, watch } from 'vue'
 import CollapsePanel from './CollapsePanel.vue'
 import TBadge from './TBadge.vue'
+import { sidebarEntryIsHeading, type TSidebarEntry } from './sidebar.js'
 import {
   navBadgeColor,
   navItemActive,
@@ -23,7 +24,7 @@ import {
 
 const props = withDefaults(
   defineProps<{
-    items?: readonly TNavItem[]
+    items?: readonly TSidebarEntry[]
     expand?: SidebarExpand
     dark?: boolean
     end?: boolean
@@ -42,6 +43,7 @@ const props = withDefaults(
 const open = defineModel<boolean>('open', { default: false })
 defineSlots<{
   brand?: () => unknown
+  footer?: () => unknown
   icon?: (props: { item: TNavItem }) => unknown
   item?: (props: {
     item: TNavItem
@@ -73,7 +75,11 @@ const name = computed(() =>
 // starts open, and a section that becomes current (a route change) opens too; only the user closes one.
 const openGroups = ref(new Set<string>())
 watch(
-  () => props.items.filter((item) => navItemHasChildren(item) && navItemActive(item)).map((item) => item.key),
+  () =>
+    props.items
+      .filter((item): item is TNavItem => !sidebarEntryIsHeading(item))
+      .filter((item) => navItemHasChildren(item) && navItemActive(item))
+      .map((item) => item.key),
   // The getter makes a new list on every change of `items`, so only a key that was not active before opens its group:
   // a group the user closed stays closed while its section stays current.
   (keys, previous: readonly string[] = []) => {
@@ -110,12 +116,18 @@ function groupId(index: number): string {
         <span class="navbar-toggler-icon" />
       </button>
       <div v-if="$slots.brand" class="navbar-brand navbar-brand-autodark"><slot name="brand" /></div>
+      <div v-if="$slots.footer" class="navbar-footer">
+        <ul class="navbar-nav">
+          <li class="nav-item dropup"><slot name="footer" /></li>
+        </ul>
+      </div>
       <CollapsePanel :id="collapseId" class="navbar-collapse" :open="shown" :instant="instant">
         <nav :aria-label="name">
           <ul class="navbar-nav">
             <template v-for="(item, index) in items" :key="item.key">
+              <li v-if="sidebarEntryIsHeading(item)" class="nav-section-title">{{ item.heading }}</li>
               <li
-                v-if="navItemHasChildren(item)"
+                v-else-if="navItemHasChildren(item)"
                 class="nav-item dropdown"
                 :class="{ active: navItemActive(item) }"
               >

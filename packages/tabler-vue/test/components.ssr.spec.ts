@@ -622,12 +622,13 @@ test.each([{}, { expand: 'always' as const, dark: true, end: true }])(
           {
             ...props,
             items: [
+              { key: 'overview', heading: 'Overview' },
               { key: 'home', label: 'Home', href: '/' },
               { key: 'more', label: 'More', children: [{ key: 'a', label: 'A', href: '/a', active: true }] },
               { key: 'raw', label: '<b>x</b>', badge: { label: 'New', color: 'primary' } },
             ],
           },
-          { brand: () => 'Acme' },
+          { brand: () => 'Acme', footer: () => h('button', { type: 'button', class: 'nav-link' }, 'User') },
         ),
     })
     app.config.warnHandler = warn
@@ -639,6 +640,10 @@ test.each([{}, { expand: 'always' as const, dark: true, end: true }])(
     expect(html).toMatch(/^<aside class="navbar navbar-vertical /)
     for (const text of [
       'Acme',
+      '<li class="nav-section-title">Overview</li>',
+      'navbar-footer',
+      'nav-item dropup',
+      'User',
       'aria-current="page"',
       'nav-link dropdown-toggle show',
       'aria-expanded="true"',

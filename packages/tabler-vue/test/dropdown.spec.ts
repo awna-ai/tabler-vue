@@ -12,6 +12,7 @@ import {
   TModal,
   TOffcanvas,
   type DropdownAlign,
+  type DropdownSide,
 } from '../src/index'
 import { expectNoAxeViolations } from './support/axe'
 import { expectClassContract } from './support/class-contract'
@@ -228,6 +229,26 @@ describe.each(['light', 'dark'])('%s dropdown', (theme) => {
       .toBeLessThanOrEqual(innerWidth - 7.5)
     expect(element('[role="menu"]').getBoundingClientRect().left).toBeGreaterThanOrEqual(8)
   })
+
+  test.each([undefined, 'bottom', 'top', 'unknown'] as const)(
+    'menu side %s positions relative to the trigger',
+    async (side) => {
+      await render({
+        render: () =>
+          h('div', { style: 'position: fixed; top: 350px; left: 300px' }, [
+            menu(side === undefined ? {} : { side: side as DropdownSide }),
+          ]),
+      })
+      const trigger = await clickOpen()
+      await expect
+        .poll(() => {
+          const content = element('[role="menu"]').getBoundingClientRect()
+          const button = trigger.getBoundingClientRect()
+          return side === 'top' ? content.bottom <= button.top : content.top >= button.bottom
+        })
+        .toBe(true)
+    },
+  )
 
   test.each(['dropdown', 'row-actions'])('8/10 end alignment for %s', async (kind) => {
     await render({

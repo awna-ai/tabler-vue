@@ -4,12 +4,16 @@ import { cleanup, render } from 'vitest-browser-vue'
 import { h } from 'vue'
 import {
   TConfigProvider,
+  TAvatar,
+  TDropdown,
+  TDropdownItem,
   TNavbar,
   TPage,
   TSidebar,
   type NavLinkAttrs,
   type SidebarExpand,
   type TNavItem,
+  type TSidebarEntry,
 } from '../src/index'
 import { expectNoAxeViolations } from './support/axe'
 import { expectClassContract } from './support/class-contract'
@@ -76,6 +80,153 @@ describe.each(['light', 'dark'])('%s sidebar', (theme) => {
     cleanup()
     document.documentElement.removeAttribute('data-bs-theme')
   })
+
+  test('section headings are direct list entries, text only, and never groups', async () => {
+    await atWidth(1280, async () => {
+      const entries: TSidebarEntry[] = [
+        { key: 'overview', heading: 'Overview' },
+        { key: 'home', label: 'Home', href: '/' },
+        { key: 'components', heading: '<b>Components</b>' },
+        { key: 'active', label: 'Active', children: [{ key: 'a', label: 'A', active: true }] },
+        { key: 'closed', label: 'Closed', children: [{ key: 'b', label: 'B' }] },
+      ]
+      const screen = await render(TSidebar, { props: { items: entries } })
+      const list = element(screen.container, '.navbar-collapse ul.navbar-nav')
+      expect([...list.children].map((entry) => entry.className)).toEqual([
+        'nav-section-title',
+        'nav-item',
+        'nav-section-title',
+        'nav-item dropdown active',
+        'nav-item dropdown',
+      ])
+      const headings = [...list.querySelectorAll<HTMLElement>(':scope > li.nav-section-title')]
+      expect(headings.map((entry) => entry.textContent)).toEqual(['Overview', '<b>Components</b>'])
+      expect(headings.every((entry) => entry.children.length === 0)).toBe(true)
+      const first = element(list, ':scope > li.nav-section-title')
+      expect(getComputedStyle(first).display).toBe('block')
+      expect(getComputedStyle(first).marginTop).toBe('0px')
+      expect([...list.querySelectorAll('[aria-expanded="true"]')]).toHaveLength(1)
+      expect(group(screen.container).button.getAttribute('aria-controls')).toMatch(/-group-3$/)
+    })
+    cleanup()
+    await atWidth(500, async () => {
+      const screen = await render(TSidebar, { props: { items: [{ key: 'overview', heading: 'Overview' }] } })
+      await userEvent.click(element(screen.container, '.navbar-toggler'))
+      await settled(() => {
+        expect(element(screen.container, '.navbar-collapse').classList.contains('show')).toBe(true)
+      })
+      expect(
+        getComputedStyle(element(screen.container, '.navbar-collapse li.nav-section-title')).display,
+      ).toBe('block')
+    })
+  })
+
+  test.each([false, true])(
+    'footer uses Tabler structure and stays at the foot of the column, end=%s',
+    async (end) => {
+      await atWidth(1280, async () => {
+        const bare = await render(TSidebar)
+        expect(bare.container.querySelector('.navbar-footer')).toBeNull()
+        cleanup()
+        const screen = await render(TSidebar, {
+          props: { items, end },
+          slots: { ...slots, footer: () => h('button', { type: 'button', class: 'nav-link' }, 'User') },
+        })
+        const root = element(screen.container, 'aside')
+        const container = element(root, ':scope > .container-fluid')
+        expect([...container.children].map((child) => child.className)).toEqual([
+          'navbar-toggler',
+          'navbar-brand navbar-brand-autodark',
+          'navbar-footer',
+          'navbar-collapse collapse',
+        ])
+        const footer = element(container, ':scope > div.navbar-footer')
+        expect(element(footer, ':scope > ul.navbar-nav > li.nav-item.dropup > button').textContent).toBe(
+          'User',
+        )
+        expect(
+          Math.abs(footer.getBoundingClientRect().bottom - root.getBoundingClientRect().bottom),
+        ).toBeLessThanOrEqual(1)
+        expect(footer.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+          element(root, '.navbar-collapse ul').getBoundingClientRect().bottom,
+        )
+      })
+    },
+  )
+
+  test('footer remains in the phone top bar with its title hidden', async () => {
+    await atWidth(500, async () => {
+      const screen = await render(TSidebar, {
+        props: { items },
+        slots: {
+          ...slots,
+          footer: () =>
+            h('button', { type: 'button', class: 'nav-link' }, [
+              h(TAvatar, { size: 'sm', initials: 'AL' }),
+              h('div', { class: 'nav-link-title' }, 'Alex'),
+            ]),
+        },
+      })
+      const footer = element(screen.container, '.navbar-footer')
+      expect(footer.getBoundingClientRect().height).toBeGreaterThan(0)
+      expect(getComputedStyle(element(footer, '.nav-link-title')).display).toBe('none')
+      expect(element(screen.container, '.navbar-toggler').getAttribute('aria-expanded')).toBe('false')
+      const top = footer.getBoundingClientRect().top
+      await userEvent.click(element(screen.container, '.navbar-toggler'))
+      await settled(() => {
+        expect(element(screen.container, '.navbar-collapse').classList.contains('show')).toBe(true)
+      })
+      expect(footer.getBoundingClientRect().top).toBe(top)
+      expect(top).toBeLessThan(element(screen.container, '.navbar-collapse').getBoundingClientRect().top)
+    })
+  })
+
+  test.each([{}, { dark: true }, { end: true }, { dark: true, end: true }])(
+    'headings and a footer menu pass axe and the class contract: %o',
+    async (variant) => {
+      await atWidth(1280, async () => {
+        const screen = await render(TSidebar, {
+          props: {
+            ...variant,
+            items: [
+              { key: 'overview', heading: 'Overview' },
+              { key: 'home', label: 'Home', href: '/' },
+            ],
+          },
+          slots: {
+            ...slots,
+            footer: () =>
+              h(
+                TDropdown,
+                { side: 'top' },
+                {
+                  trigger: () =>
+                    h('button', { type: 'button', class: 'nav-link' }, [
+                      h(TAvatar, { size: 'sm', initials: 'AL' }),
+                      h('div', { class: 'nav-link-title' }, [
+                        'Alex',
+                        h('div', { class: 'small text-secondary' }, 'Member'),
+                      ]),
+                    ]),
+                  default: () => h(TDropdownItem, null, () => 'Profile'),
+                },
+              ),
+          },
+        })
+        // In a light sidebar Tabler's own secondary colour, on the section title and the avatar's initials, measures
+        // just under AA's 4.5:1 (the docs' Color contrast section); contrast is checked wherever the sidebar is dark.
+        const rules =
+          theme === 'light' && variant.dark !== true ? { 'color-contrast': { enabled: false } } : {}
+        await expectNoAxeViolations(document.body, { rules })
+        expectClassContract(screen.container)
+        await userEvent.click(element(screen.container, '.navbar-footer button'))
+        await expect.poll(() => document.querySelector('[role="menu"]')).not.toBeNull()
+        // The menu is portalled to the body, outside the test's landmarks, as in the dropdown spec.
+        await expectNoAxeViolations(document.body, { rules: { ...rules, region: { enabled: false } } })
+        expectClassContract(document.body)
+      })
+    },
+  )
 
   test('markup follows Tabler vertical navbar and omits an absent brand', async () => {
     const screen = await render(TSidebar, { props: { items, id: 'side' }, slots })
