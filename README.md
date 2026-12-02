@@ -21,3 +21,7 @@ Run `pnpm api:report` to regenerate the public API report after changing compone
 Every change to the library carries a changeset: run `pnpm changeset` and commit the file it writes. The strict land gate fails a change to a package that has none.
 
 Add one size-limit entry per public component, with its limit set at about 120% of its measured size when it lands.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

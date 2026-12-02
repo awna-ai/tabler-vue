@@ -268,11 +268,30 @@ printf '%s\n' zedterm > AGENTS.md
 commit
 printf '%s\n' clean > AGENTS.md
 commit
-check 1
+check 1 1 "$scratch/terms" 'term-check: commit range contains a forbidden addition'
 new_repo
-ln -s AGENTS.md shortcut
+mkdir .ai
+printf '%s\n' zedterm > .ai/guide
 commit
-check 0
+printf '%s\n' clean > .ai/guide
+commit
+check 1 1 "$scratch/terms" 'term-check: commit range contains a forbidden addition'
+new_repo
+mkdir -p plans/pending
+printf '%s\n' zedterm > plans/pending/plan.md
+commit
+printf '%s\n' clean > plans/pending/plan.md
+commit
+check 1 1 "$scratch/terms" 'term-check: commit range contains a forbidden addition'
+for file in .ai/zedterm plans/zedterm zedterm.md; do
+  new_repo
+  mkdir -p .ai plans
+  printf '%s\n' clean > "$file"
+  commit
+  git rm -q -- "$file"
+  commit
+  check 1
+done
 # Accents and default-ignorable characters fold in both terms and inputs.
 for variant in $'Zo\303\253' $'Zoe\314\210' $'Zoe\342\200\213\314\210'; do
   new_repo

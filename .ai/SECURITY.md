@@ -1,14 +1,10 @@
 # Security: tabler-vue
 
-**Last reviewed:** 2026-11-28 (the consumer data row, for `TNavbar` and `TSidebar`; the datepicker row, for the public Datepicker; the chart and count text row, for the sparkline and count up; the one-time code and password rows, for the OTP input and password strength; the autosize and confetti row, for `v-autosize` and `useConfetti`; the sortable row, for `TSortable`; the input mask row and the dependencies row, for `v-input-mask` and `imask`) · **Security ledger:**
-`~/.ai-team/projects/tabler-vue/security-ledger.md` (created on the Sentinel's first visit)
-
-Knowledge: `~/.ai-team/skills/security-and-hardening/SKILL.md` · incidents:
-`~/.ai-team/docs/security/credential-leak-runbook.md`.
+**Last reviewed:** 2026-12-02 (the public release: the repository row, this header and the data class; 2026-11-28: the consumer data row, for `TNavbar` and `TSidebar`; the datepicker row, for the public Datepicker; the chart and count text row, for the sparkline and count up; the one-time code and password rows, for the OTP input and password strength; the autosize and confetti row, for `v-autosize` and `useConfetti`; the sortable row, for `TSortable`; the input mask row and the dependencies row, for `v-input-mask` and `imask`). The maintainers keep the security ledger and the incident runbook outside this repo.
 
 ## What this system is
 
-A client-side component library published to npm. It holds no server, no user data and no
+A client-side component library, installed from a git release tag first (D8) and published to npm later (R2). It holds no server, no user data and no
 credentials. The real risks are supply-chain risks: a compromised publish, a malicious dependency, or
 a leaked publish credential. A secondary risk is XSS through a component that renders HTML.
 
@@ -16,7 +12,7 @@ a leaked publish credential. A secondary risk is XSS through a component that re
 
 | Boundary | What crosses it | Control | Proven how |
 | --- | --- | --- | --- |
-| Release tag → consumer install (added 2026-11-23, plan D8) | the package's sources, built on the consumer's machine by its `prepare` script at install | a tag ruleset (no release tag moved or deleted); the README pins the tag's commit; the consumer's pnpm installs the cloned workspace's whole dependency tree under its own lockfile, release-age cooldown and build-script setting (every dependency build script is ignored), then runs `prepare`, which only builds the library from its own sources; the consumer must allow this one git dependency's build in their own `allowBuilds`, keyed by the full spec with the commit | R1: the smoke install from a clean clone of the pushed tag |
+| Release tag → consumer install (added 2026-11-23, plan D8) | the package's sources, built on the consumer's machine by its `prepare` script at install | a tag ruleset (no release tag moved or deleted); the README will pin the tag's commit (R1); the consumer's pnpm installs the cloned workspace's whole dependency tree under its own lockfile, release-age cooldown and build-script setting (every dependency build script is ignored), then runs `prepare`, which only builds the library from its own sources; the consumer must allow this one git dependency's build in their own `allowBuilds`, keyed by the full spec with the commit | R1: the smoke install from a clean clone of the pushed tag |
 | CI → npm | the published tarball | npm trusted publishing (OIDC) with provenance; no long-lived `NPM_TOKEN` | R2: the provenance badge on npm |
 | Dependencies → the library | third-party code | a small runtime dep set (reka-ui, @floating-ui/vue); vanilla-calendar-pro is an optional peer ^3.3.2 and dev dependency ^3.4.1 (MIT, no dependencies or install scripts; npm provenance and one maintainer, registry-reported); imask is an optional peer and dev dependency ^7.6.1 (MIT; 7.6.1 published 2024-05-21, one maintainer and no npm provenance, registry-reported; one dependency, `@babel/runtime-corejs3`, which brings `core-js-pure`, whose postinstall prints a funding banner and writes a marker file in the temp directory and is denied in `allowBuilds`; IMask's ESM build imports neither, and the build keeps `imask` external); Dependabot; lockfile pinned; Actions pinned by SHA | P0 local gate |
 | Workflow → GitHub runner (added 2026-11-23) | the repository's code, run by `.github/workflows/ci.yml` on pushes, pull requests and manual runs | the workflow holds no secret; `pull_request`, never `pull_request_target`; every job that runs the repository's or a pull request's code (`check`, `upstream-diff`) has a `contents: read` token and a checkout that keeps no credential; every Action pinned by a full commit SHA with its release comment; gitleaks fetched at a fixed version and checked against its SHA-256; every context value (base ref, versions, pull request number) reaches the shell through `env`, never interpolated. Added with the bump comment: one job, `upstream-comment`, holds `pull-requests: write`; it runs only on a pull request opened by `dependabot[bot]` from this repository and only after `upstream-diff`, and it checks out, installs and runs nothing from the pull request: it downloads the diff artifact and reads it only as a comment body (a regular file, starting with the fixed marker, at most 256 KiB), finds its own earlier comment by author `github-actions[bot]` and the marker, checks the comment id is digits, and posts or edits through `gh api -F body=@file`. Residual: `upstream-diff` runs the pull request's dependencies (pnpm install, prettier, yaml), so a compromised dependency in a Dependabot pull request could forge the diff and post arbitrary Markdown as `github-actions[bot]`, or read the read-only job token the surface step passes for its one listing call; it gains no write access and no secret | `pnpm lint:workflows` in the local gate, red on a tag pin; the posting step dry-run against a stub `gh` (P3c's record); the workflow itself is unproven until Actions run (D10) |
@@ -38,7 +34,7 @@ a leaked publish credential. A secondary risk is XSS through a component that re
 | Consumer component and `props` → `TModalHost` (added 2026-11-26 with `useModal`) | the component and optional footer component an app passes to `useModal().open()`, and its `props` object | the components are the app's own code, rendered under the host; `props` is spread onto both, so a key neither declares falls through to its root element as an attribute or DOM property (`innerHTML` included): the docs require keys and values from developer code, never user data; `TModal`'s own props come only from a fixed key list (`modalKeys`), so no `props` key reaches it; the title is text-interpolated | the fall-through rule is documentation only, with no spec (the docs page's `useModal` section); `modal-host.spec.ts` covers the props, footer and the fixed option keys |
 | Avatar `src` and carousel thumbnails (`thumbnail`, or `src`) → inline `background-image`; carousel `src` → an `img` `src` (added with the carousel) | an app's prop | `cssUrl` escapes CSS double-quoted strings so the value cannot close the string and add declarations, in the client and in SSR; an `img` `src` is a bound attribute, never markup; URL schemes remain the app's responsibility, as for `href` | `avatar.spec.ts`, `carousel.spec.ts` and `components.ssr.spec.ts` |
 | Stored theme → root attributes | a saved theme state from `localStorage` or an app's adapter | values checked against the literal maps before any attribute is written; mirror names limited to `data-*` | `theme.spec.ts` records attribute mutations to show invalid stored values never reach an attribute and rejects mirror names outside the allowed `data-*` names |
-| Repo → public | history | gitleaks over the full history and the private-term check over every reachable object before the public flip; the commit hook scans every commit | the attended repository move (plan D9) |
+| Repo → public (public since 2026-12-02) | history and every new commit | the public repository started from one fresh commit; before the flip, gitleaks over its full history and the private-term check over every reachable object (every blob, path name, commit message and ref name) were both clean; since then the land gate's term check covers each change's tree, path names, commit messages and added lines, and gitleaks scans the history | both scans recorded at the public release (plan D9) |
 
 **Lint and term-check limits:** These guards catch accidental leaks and ordinary code, including
 ordinary git settings. They are not a sandbox against a committer deliberately evading them. Folding
@@ -49,8 +45,8 @@ values (`sha256-`, `sha384-`, `sha512-` with their exact base64 lengths), since 
 
 ## Data classes
 
-None at runtime. The only secret is the npm publish authority, which lives in npm's trusted-publisher
-config and never in this repo.
+None at runtime. The only secret will be the npm publish authority (R2), which will live in npm's
+trusted-publisher config and never in this repo.
 
 ## Who to tell
 
