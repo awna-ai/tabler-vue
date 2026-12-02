@@ -10,36 +10,8 @@ const pages = readdirSync(components)
   .filter((name) => name.endsWith('.md'))
   .map((name) => name.slice(0, -3))
 
-// These pages will move to live examples in the next two docs slices.
+// These pages will move to live examples in the next docs slice.
 const OWED = [
-  'accordion',
-  'alert',
-  'async-state',
-  'autosize',
-  'avatar',
-  'badge',
-  'breadcrumb',
-  'button',
-  'button-list',
-  'card',
-  'carousel',
-  'check',
-  'collapse',
-  'confetti',
-  'confirm',
-  'divider',
-  'dropdown',
-  'empty',
-  'filter-chips',
-  'form-field',
-  'input',
-  'input-group',
-  'input-mask',
-  'legend',
-  'list-group',
-  'modal',
-  'nav-overflow',
-  'offcanvas',
   'page-header',
   'pagination',
   'placeholder',
@@ -93,6 +65,20 @@ test.each([
   const markdown = readFileSync(new URL(`${page}.md`, components), 'utf8')
   const demo = markdown.match(/<Demo\b[^>]*>/)?.[0]
   expect(demo).toMatch(new RegExp(`\\s${attribute}(?:\\s|/?>)`))
+})
+
+test.each([
+  ['modal', 420],
+  ['offcanvas', 420],
+  ['confirm', 360],
+  ['dropdown', 300],
+])('%s has a frame at least %i px tall', (page, minimum) => {
+  const markdown = readFileSync(new URL(`${page}.md`, components), 'utf8')
+  const demos = markdown.match(/<Demo\b[^>]*>/g)
+  expect(demos).toHaveLength(1)
+  const height = demos?.[0]?.match(/\s:height="(\d+)"/)
+  expect(height).not.toBeNull()
+  expect(Number(height?.[1])).toBeGreaterThanOrEqual(minimum)
 })
 
 test.each(OWED)('%s is still owed and has no live demo', (page) => {

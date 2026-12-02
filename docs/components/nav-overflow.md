@@ -9,25 +9,9 @@ Import `TNavOverflow`, and the type `TNavOverflowItem`, from `tabler-vue`. It re
 never wraps: the items that do not fit move into a "More" dropdown at the end of the row, and come back as the row
 widens. Tabler has no component page for it; it is built from Tabler's nav and dropdown markup.
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { TNavOverflow, type TNavOverflowItem } from 'tabler-vue'
+<Demo name="nav-overflow" />
 
-const section = ref('overview')
-const sections: TNavOverflowItem[] = [
-  { value: 'overview', label: 'Overview', href: '/project/overview' },
-  { value: 'activity', label: 'Activity', href: '/project/activity' },
-  { value: 'members', label: 'Members', href: '/project/members' },
-  { value: 'billing', label: 'Billing', href: '/project/billing', disabled: true },
-  { value: 'settings', label: 'Settings', href: '/project/settings' },
-]
-</script>
-
-<template>
-  <TNavOverflow v-model="section" :items="sections" label="Project sections" />
-</template>
-```
+<<< @/examples/nav-overflow.vue
 
 ## Props
 

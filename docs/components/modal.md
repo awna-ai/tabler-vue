@@ -4,24 +4,9 @@ since: @tabler/core 1.6.0
 
 `TModal` renders a named modal dialog with Tabler styling and Vue-native behavior. Import Tabler's stylesheet in your application.
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { TModal } from 'tabler-vue'
+<Demo name="modal" :height="420" />
 
-const open = ref(false)
-</script>
-
-<template>
-  <button @click="open = true">Open settings</button>
-  <TModal v-model:open="open" title="Settings">
-    <p>Choose your display preferences.</p>
-    <template #footer="{ close }">
-      <button type="button" class="btn" @click="close">Done</button>
-    </template>
-  </TModal>
-</template>
-```
+<<< @/examples/modal.vue
 
 | Prop           | Type                                                  | Default  | Meaning                                                                           |
 | -------------- | ----------------------------------------------------- | -------- | --------------------------------------------------------------------------------- |

@@ -9,23 +9,9 @@ Import `TCollapse` from `tabler-vue`. It shows and hides its content with Bootst
 under `.collapsing` and rests as `.collapse` (hidden) or `.collapse.show`. Put the control that opens it in the
 `trigger` slot, and the content in the default slot.
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { TButton, TCollapse } from 'tabler-vue'
+<Demo name="collapse" />
 
-const open = ref(false)
-</script>
-
-<template>
-  <TCollapse v-model="open">
-    <template #trigger="{ open }">
-      <TButton>{{ open ? 'Hide details' : 'Show details' }}</TButton>
-    </template>
-    <div class="card card-body">The shipment leaves the warehouse within two working days.</div>
-  </TCollapse>
-</template>
-```
+<<< @/examples/collapse.vue
 
 ## Props
 

@@ -9,11 +9,9 @@ Import `TCard`, `TCardHeader`, `TCardBody`, `TCardFooter`, `TCardTitle` and `TCa
 
 A card composes its parts without adding an automatic body or title. A basic card needs only a body:
 
-```vue
-<TCard>
-  <TCardBody>Used storage</TCardBody>
-</TCard>
-```
+<Demo name="card" />
+
+<<< @/examples/card.vue
 
 Add a header with a title, subtitle and actions, and a footer:
 

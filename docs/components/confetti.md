@@ -8,17 +8,9 @@ since: '@tabler/core 1.6.0'
 Import `useConfetti` from `tabler-vue`. It is a composable that pours a short shower of confetti over the page when
 you call it, through Tabler's own confetti widget. It is one of the [Tabler widgets](../guide/widgets.md).
 
-```vue
-<script setup lang="ts">
-import { TButton, useConfetti } from 'tabler-vue'
+<Demo name="confetti" />
 
-const { burst } = useConfetti({ count: 150 })
-</script>
-
-<template>
-  <TButton color="primary" @click="burst">Celebrate</TButton>
-</template>
-```
+<<< @/examples/confetti.vue
 
 ## Options
 

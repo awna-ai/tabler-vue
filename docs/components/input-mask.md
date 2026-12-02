@@ -11,20 +11,9 @@ number or a date, through Tabler's own input-mask widget and [IMask](https://ima
 
 IMask is an optional peer: install it next to tabler-vue when you use the directive (`pnpm add imask`).
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { TFormField, TInput, vInputMask } from 'tabler-vue'
+<Demo name="input-mask" />
 
-const phone = ref('')
-</script>
-
-<template>
-  <TFormField label="Phone">
-    <TInput v-model="phone" v-input-mask="'(000) 000-0000'" placeholder="(000) 000-0000" />
-  </TFormField>
-</template>
-```
+<<< @/examples/input-mask.vue
 
 It works the same on a plain `<input>`.
 

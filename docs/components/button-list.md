@@ -7,12 +7,9 @@ since: '@tabler/core 1.6.0'
 
 Import `TButtonList`, `TButton` and `ButtonListAlign` from `tabler-vue`.
 
-```vue
-<TButtonList align="end" role="group" aria-label="Storage actions">
-  <TButton>Save</TButton>
-  <TButton>Cancel</TButton>
-</TButtonList>
-```
+<Demo name="button-list" />
+
+<<< @/examples/button-list.vue
 
 ## Props
 

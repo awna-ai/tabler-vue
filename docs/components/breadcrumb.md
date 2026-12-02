@@ -7,16 +7,9 @@ since: '@tabler/core 1.6.0'
 
 `TBreadcrumb` renders a navigation trail. Import `TBreadcrumb`, `BreadcrumbItem` and `BreadcrumbSeparator` from `tabler-vue`.
 
-```vue
-<TBreadcrumb
-  :items="[
-    { label: 'Home', href: '/' },
-    { label: 'Library', href: '/library' },
-    { label: 'Data', href: '/data' },
-  ]"
-  separator="arrows"
-/>
-```
+<Demo name="breadcrumb" />
+
+<<< @/examples/breadcrumb.vue
 
 ## Props
 

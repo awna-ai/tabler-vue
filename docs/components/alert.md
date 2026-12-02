@@ -7,18 +7,9 @@ since: '@tabler/core 1.6.0'
 
 Import `TAlert` from `tabler-vue`.
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { TAlert } from 'tabler-vue'
+<Demo name="alert" />
 
-const open = ref(true)
-</script>
-
-<template>
-  <TAlert v-model:open="open" color="danger" title="Upload failed" dismissible> Try again. </TAlert>
-</template>
-```
+<<< @/examples/alert.vue
 
 ## Props
 

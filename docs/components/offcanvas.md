@@ -4,24 +4,9 @@ since: @tabler/core 1.6.0
 
 `TOffcanvas` renders a named sliding panel with Tabler styling and Vue-native behavior. Import Tabler's stylesheet in your application.
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { TOffcanvas } from 'tabler-vue'
+<Demo name="offcanvas" :height="420" />
 
-const open = ref(false)
-</script>
-
-<template>
-  <button @click="open = !open">Toggle settings</button>
-  <TOffcanvas v-model:open="open" title="Settings" :width="320">
-    <p>Choose your display preferences.</p>
-    <template #footer="{ close }">
-      <button type="button" class="btn" @click="close">Done</button>
-    </template>
-  </TOffcanvas>
-</template>
-```
+<<< @/examples/offcanvas.vue
 
 | Prop          | Type                                                          | Default  | Meaning                                                                                                                                                                          |
 | ------------- | ------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

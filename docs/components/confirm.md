@@ -32,44 +32,9 @@ since: @tabler/core 1.6.0
 
 Cancel takes focus first. Confirm never closes the dialog itself: the parent closes it immediately or after asynchronous work succeeds. A parent setting `open` to `false` emits no `cancel` or `confirm` event. Escape and outside presses count as Cancel and are held while `busy`; the close button is absent while busy. If disabling the focused action loses focus, focus moves to the dialog, then returns to Cancel when busy ends.
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { TConfirm } from 'tabler-vue'
+<Demo name="confirm" :height="360" />
 
-const open = ref(false)
-const busy = ref(false)
-const error = ref('')
-
-async function deleteDrafts() {
-  busy.value = true
-  error.value = ''
-  try {
-    const response = await fetch('/api/drafts', { method: 'DELETE' })
-    if (!response.ok) throw new Error('Could not delete.')
-    open.value = false
-  } catch {
-    error.value = 'Could not delete. Please try again.'
-  } finally {
-    busy.value = false
-  }
-}
-</script>
-
-<template>
-  <button @click="open = true">Delete drafts</button>
-  <TConfirm
-    v-model:open="open"
-    title="Delete 3 drafts?"
-    message="These drafts will be deleted."
-    confirm-label="Delete drafts"
-    tone="danger"
-    :busy="busy"
-    :error="error"
-    @confirm="deleteDrafts"
-  />
-</template>
-```
+<<< @/examples/confirm.vue
 
 ## Queued questions
 

@@ -7,13 +7,9 @@ since: '@tabler/core 1.6.0'
 
 Import `TListGroup` and `TListGroupItem` from `tabler-vue`.
 
-```vue
-<TListGroup flush hoverable>
-  <TListGroupItem active>Home</TListGroupItem>
-  <TListGroupItem as="a" href="/library">Library</TListGroupItem>
-  <TListGroupItem as="button" disabled>Data</TListGroupItem>
-</TListGroup>
-```
+<Demo name="list-group" />
+
+<<< @/examples/list-group.vue
 
 ## Props
 

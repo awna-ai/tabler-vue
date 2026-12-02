@@ -4,15 +4,9 @@ since: @tabler/core 1.6.0
 
 `TButton` renders a native button by default, or an anchor with `as="a"`. Import Tabler's stylesheet in your application.
 
-```vue
-<script setup lang="ts">
-import { TButton } from 'tabler-vue'
-</script>
+<Demo name="button" />
 
-<template>
-  <TButton color="primary" variant="outline" size="sm">Save</TButton>
-</template>
-```
+<<< @/examples/button.vue
 
 | Prop       | Type                              | Default    | Meaning                                                        |
 | ---------- | --------------------------------- | ---------- | -------------------------------------------------------------- |

@@ -37,9 +37,9 @@ since: '@tabler/core 1.6.0'
 
 ## Loading
 
-```vue
-<TAsyncState state="loading" />
-```
+<Demo name="async-state" />
+
+<<< @/examples/async-state.vue
 
 The default skeleton has three placeholder lines hidden from assistive technology. A visually hidden `role="status"` announces the locale's `loading` text. The root has `aria-busy="true"` only while loading. The default slot is absent in this state, even with `keepContent`. A custom loading slot supplies its own status announcement.
 

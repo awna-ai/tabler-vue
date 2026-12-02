@@ -48,6 +48,9 @@ Each example has one source in `docs/examples/<page>.vue`. Its component page us
 `<Demo>` followed by a `<<<` snippet import of that same file. Wide frames use a
 1200 px desktop viewport scaled to fit the docs column, and optional phone frames
 use a separate, unscaled 375 px viewport. Each frame follows its own reported height.
+The demo page's `#app` is a block formatting context (`display: flow-root`) so an
+example's outer margins cannot collapse out of it, which would otherwise make the
+reported height track the frame's own height and grow without end.
 
 The `docs-demos.node.spec.ts` check requires one frame and one source import on each
 converted page, tracks the remaining pages explicitly, rejects orphan examples, and

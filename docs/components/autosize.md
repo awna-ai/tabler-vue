@@ -8,20 +8,9 @@ since: '@tabler/core 1.6.0'
 Import the `vAutosize` directive from `tabler-vue`. It makes a textarea grow with its content and shrink back when
 text is removed, through Tabler's own autosize widget. It is one of the [Tabler widgets](../guide/widgets.md).
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { TFormField, TTextarea, vAutosize } from 'tabler-vue'
+<Demo name="autosize" />
 
-const notes = ref('')
-</script>
-
-<template>
-  <TFormField label="Notes">
-    <TTextarea v-model="notes" v-autosize :rows="2" />
-  </TFormField>
-</template>
-```
+<<< @/examples/autosize.vue
 
 It works the same on a plain `<textarea>`.
 

@@ -4,15 +4,9 @@ since: @tabler/core 1.6.0
 
 `TBadge` renders a span with a text label in its default slot. Import Tabler's stylesheet in your application.
 
-```vue
-<script setup lang="ts">
-import { TBadge } from 'tabler-vue'
-</script>
+<Demo name="badge" />
 
-<template>
-  <TBadge color="primary" variant="light" shape="pill">Ready</TBadge>
-</template>
-```
+<<< @/examples/badge.vue
 
 | Prop      | Type                              | Default   | Meaning                                                                                                                     |
 | --------- | --------------------------------- | --------- | --------------------------------------------------------------------------------------------------------------------------- |

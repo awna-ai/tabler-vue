@@ -10,23 +10,9 @@ data: each one shows its image (`src`, with `alt`) and an optional caption (`tit
 through `src` and `thumbnail`; the library ships no images, and the URL scheme of each one is the app's responsibility,
 as for an avatar's `src`.
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { TCarousel, type TCarouselSlide } from 'tabler-vue'
+<Demo name="carousel" />
 
-const slide = ref(0)
-const slides: TCarouselSlide[] = [
-  { src: '/photos/lake.jpg', alt: 'A lake at dawn', title: 'Dawn', caption: 'The first light on the water' },
-  { src: '/photos/hills.jpg', alt: 'Green hills' },
-  { src: '/photos/city.jpg', alt: 'A city at night', thumbnail: '/photos/city-small.jpg' },
-]
-</script>
-
-<template>
-  <TCarousel v-model="slide" :slides="slides" label="Trip photos" indicators="thumb" />
-</template>
-```
+<<< @/examples/carousel.vue
 
 ## Props
 

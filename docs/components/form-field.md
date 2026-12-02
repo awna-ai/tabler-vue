@@ -9,28 +9,9 @@ Import `TFormField` from `tabler-vue`. It wraps one form control in Tabler's fie
 validation feedback and a hint. It gives the control inside it an id, a description and the validation state, so
 [`TInput`](./input.md) and [`TTextarea`](./textarea.md) need no wiring of their own.
 
-```vue
-<script setup lang="ts">
-import { computed, ref } from 'vue'
-import { TFormField, TInput } from 'tabler-vue'
+<Demo name="form-field" />
 
-const email = ref('')
-const touched = ref(false)
-const invalid = computed(() => touched.value && !email.value.includes('@'))
-</script>
-
-<template>
-  <TFormField
-    label="Email address"
-    hint="We'll never share your email with anyone else."
-    feedback="Enter an email address."
-    :invalid="invalid"
-    required
-  >
-    <TInput v-model="email" type="email" @blur="touched = true" />
-  </TFormField>
-</template>
-```
+<<< @/examples/form-field.vue
 
 ## Props
 

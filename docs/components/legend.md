@@ -31,10 +31,9 @@ Without a label or default slot, no label span renders. Without a value or value
 
 ## Values and size
 
-```vue
-<TLegend label="Storage" color="blue" value="1,234" unit="GB" size="lg" />
-<TLegend label="API" color="green" :value="99.9" unit="%" />
-```
+<Demo name="legend" />
+
+<<< @/examples/legend.vue
 
 Pass pre-formatted value and unit text for currency, percentages or locale-specific numbers. Numbers use `String(value)`, so `1234.5` renders as `1234.5`. There is no `Intl` formatting, keeping server and client text identical. The `legend-value` class supplies tabular figures.
 

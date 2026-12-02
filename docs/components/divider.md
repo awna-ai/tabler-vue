@@ -7,11 +7,9 @@ since: '@tabler/core 1.6.0'
 
 Import `TDivider` and `DividerAlign` from `tabler-vue`.
 
-```vue
-<TDivider />
-<TDivider label="Or" />
-<TDivider align="start">Continue</TDivider>
-```
+<Demo name="divider" />
+
+<<< @/examples/divider.vue
 
 ## Props
 
