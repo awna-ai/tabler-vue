@@ -4,19 +4,9 @@ since: @tabler/core 1.6.0
 
 `TPagination` renders a live result summary, a page size selector and numbered navigation using Tabler's peer stylesheet.
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { TPagination } from 'tabler-vue'
+<Demo name="pagination" />
 
-const page = ref(1)
-const pageSize = ref(20)
-</script>
-
-<template>
-  <TPagination v-model:page="page" v-model:page-size="pageSize" :total="95" />
-</template>
-```
+<<< @/examples/pagination.vue
 
 | Prop              | Type                | Default             | Meaning                                                                                   |
 | ----------------- | ------------------- | ------------------- | ----------------------------------------------------------------------------------------- |

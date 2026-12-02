@@ -9,19 +9,9 @@ Import `TTooltip` from `tabler-vue`. It shows a short description beside a contr
 has keyboard focus, in Tabler's `.tooltip` markup with the arrow on the side that faces the control. Put the control in
 the `trigger` slot and the description in `text`.
 
-```vue
-<script setup lang="ts">
-import { TButton, TTooltip } from 'tabler-vue'
-</script>
+<Demo name="tooltip" :height="200" />
 
-<template>
-  <TTooltip text="Saves the draft without publishing it">
-    <template #trigger>
-      <TButton>Save</TButton>
-    </template>
-  </TTooltip>
-</template>
-```
+<<< @/examples/tooltip.vue
 
 ## Props
 

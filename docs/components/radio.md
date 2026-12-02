@@ -9,25 +9,9 @@ Import `TRadio`, and the type `TChoiceOption`, from `tabler-vue`. It is a group 
 a required group label; its `v-model` is the checked option's value. Inside a [`TFormField`](./form-field.md) it takes
 the field's description, `required` and validation state.
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { TFormField, TRadio, type TChoiceOption } from 'tabler-vue'
+<Demo name="radio" />
 
-const size = ref<string>()
-const sizes: TChoiceOption[] = [
-  { value: 'sm', label: 'Small' },
-  { value: 'md', label: 'Medium', description: 'Most people pick this one.' },
-  { value: 'lg', label: 'Large', disabled: true },
-]
-</script>
-
-<template>
-  <TFormField feedback="Pick a size." :invalid="!size" required>
-    <TRadio v-model="size" label="Size" :options="sizes" />
-  </TFormField>
-</template>
-```
+<<< @/examples/radio.vue
 
 ## Props
 

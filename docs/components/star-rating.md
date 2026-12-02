@@ -20,10 +20,9 @@ Attributes pass through to the root `span.stars`. Unsupported runtime colours le
 
 ## Rating
 
-```vue
-<TStarRating :value="3.5" />
-<TStarRating :value="7" :max="10" color="orange" label="Reviews: seven of ten" />
-```
+<Demo name="star-rating" />
+
+<<< @/examples/star-rating.vue
 
 The shown value is clamped to zero through the star count. Non-finite values, including `NaN` and `Infinity`, count as zero. Filled stars round to whole stars using `Math.round(shown)`: `3.5` fills four and `3.4` fills three. There are no half-star glyphs.
 

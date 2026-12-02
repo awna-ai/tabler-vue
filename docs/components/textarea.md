@@ -8,20 +8,9 @@ since: '@tabler/core 1.6.0'
 Import `TTextarea` from `tabler-vue`. It is Tabler's textarea (`form-control`) with `v-model`. Inside a
 [`TFormField`](./form-field.md) it takes the field's id, description, `required` and validation state.
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { TFormField, TTextarea } from 'tabler-vue'
+<Demo name="textarea" />
 
-const notes = ref('')
-</script>
-
-<template>
-  <TFormField label="Notes" hint="Plain text only.">
-    <TTextarea v-model="notes" :rows="6" />
-  </TFormField>
-</template>
-```
+<<< @/examples/textarea.vue
 
 ## Props
 

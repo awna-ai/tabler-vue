@@ -7,14 +7,9 @@ since: '@tabler/core 1.6.0'
 
 Import `TTimeline`, `TTimelineItem` and `TimelineHeadingLevel` from `tabler-vue`.
 
-```vue
-<TTimeline label="Activity">
-  <TTimelineItem title="Deploy started" time="2 hrs ago" datetime="2026-01-01T10:00" description="Preparing files." color="blue">
-    <template #icon>+</template>
-  </TTimelineItem>
-  <TTimelineItem title="Deploy finished" />
-</TTimeline>
-```
+<Demo name="timeline" />
+
+<<< @/examples/timeline.vue
 
 ## Props
 

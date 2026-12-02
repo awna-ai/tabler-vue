@@ -9,19 +9,9 @@ Import `TPopover` from `tabler-vue`. A press on its trigger opens a small panel 
 markup with a header, a body and the arrow on the side that faces the trigger. A second press, Escape or a press
 outside closes it.
 
-```vue
-<script setup lang="ts">
-import { TButton, TPopover } from 'tabler-vue'
-</script>
+<Demo name="popover" :height="240" />
 
-<template>
-  <TPopover title="Shipping" content="Orders leave the warehouse within two working days.">
-    <template #trigger>
-      <TButton>Shipping details</TButton>
-    </template>
-  </TPopover>
-</template>
-```
+<<< @/examples/popover.vue
 
 ## Props
 

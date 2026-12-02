@@ -33,13 +33,9 @@ The pretitle, subtitle, breadcrumb and actions wrappers appear only when their p
 
 ## Heading and layout
 
-```vue
-<TPageHeader title="Invoices" pretitle="Overview" subtitle="Open invoices" :level="1">
-  <template #actions>
-    <TButton>Create invoice</TButton>
-  </template>
-</TPageHeader>
-```
+<Demo name="page-header" />
+
+<<< @/examples/page-header.vue
 
 The default heading is `h2`, matching Tabler's markup. Pass `:level="1"` when this is the page's main heading and there is no other `h1`. Use `3` when the surrounding heading hierarchy calls for it.
 

@@ -30,15 +30,9 @@ Attributes pass through to the root `.card`. Without `tone`, there is no start s
 
 ## Values and change
 
-```vue
-<TStatTile
-  label="Revenue"
-  value="$1,234.50"
-  sub="This month"
-  tone="blue"
-  :change="{ text: '+8%', tone: 'green' }"
-/>
-```
+<Demo name="stat-tile" />
+
+<<< @/examples/stat-tile.vue
 
 Pass pre-formatted text for currency, percentages or locale-specific numbers. A number is converted with `String(value)`, so `1234.5` renders as `1234.5`. The component performs no `Intl` formatting, keeping server and client text identical. The value uses tabular figures through an inline `font-variant-numeric: tabular-nums` style.
 

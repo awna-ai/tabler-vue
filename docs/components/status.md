@@ -7,12 +7,9 @@ since: '@tabler/core 1.6.0'
 
 Import `TStatus` and `TStatusDot` from `tabler-vue`.
 
-```vue
-<TStatus>Online</TStatus>
-<TStatus color="green" dot animated>Online</TStatus>
-<TStatus lite>Available</TStatus>
-<TStatusDot color="red" label="Offline" />
-```
+<Demo name="status" />
+
+<<< @/examples/status.vue
 
 ## Props
 

@@ -8,23 +8,9 @@ since: '@tabler/core 1.6.0'
 Import `TSegmentedControl`, and the type `TSegmentedOption`, from `tabler-vue`. It is a single choice between a few
 options, shown as Tabler's segmented control and announced as a radio group.
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { TSegmentedControl, type TSegmentedOption } from 'tabler-vue'
+<Demo name="segmented-control" />
 
-const period = ref('weekly')
-const periods: TSegmentedOption[] = [
-  { value: 'daily', label: 'Daily' },
-  { value: 'weekly', label: 'Weekly' },
-  { value: 'monthly', label: 'Monthly' },
-]
-</script>
-
-<template>
-  <TSegmentedControl v-model="period" :options="periods" label="Period" />
-</template>
-```
+<<< @/examples/segmented-control.vue
 
 ## Props
 

@@ -19,13 +19,9 @@ Attributes pass through to the root `div.tracking`. An empty array renders an em
 
 ## Blocks
 
-```vue
-<TTracking
-  label="Uptime"
-  :blocks="[{ title: 'Up', color: 'success' }, { title: 'Down', color: 'danger' }, { title: 'No data' }]"
-  squares
-/>
-```
+<Demo name="tracking" />
+
+<<< @/examples/tracking.vue
 
 Each `TrackingBlock` has a required `title: string` and optional `color: TablerColor`. Its title supplies both visually hidden accessible text inside the list item and the native hover title. Include the status in the title so colour is not the only way to understand a block. Missing and unsupported runtime colours leave Tabler's default grey background.
 

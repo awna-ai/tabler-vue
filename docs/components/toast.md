@@ -34,19 +34,9 @@ The toast carries `role="status"` with `aria-live="polite"`, or `role="alert"` w
 
 The autohide timer pauses while the pointer is over the toast or focus is inside it, and restarts the full delay once both have left, as Bootstrap's own toast does. Changing `delay` or `autohide` while open restarts or stops the timer. When a toast closes with focus inside it, focus returns to the element it came from, or leaves the toast when that element is gone. The fade follows Bootstrap's `showing` step and is skipped under `prefers-reduced-motion`. No timer starts during server rendering.
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { TToast } from 'tabler-vue'
+<Demo name="toast" :height="240" />
 
-const open = ref(false)
-</script>
-
-<template>
-  <button @click="open = true">Save</button>
-  <TToast v-model:open="open" title="Drafts" meta="just now" message="Saved 3 drafts." color="success" />
-</template>
-```
+<<< @/examples/toast.vue
 
 ## The host and `useToast`
 

@@ -73,24 +73,9 @@ The last three async slots retain [TAsyncState](./async-state.md)'s defaults whe
 
 ## Basic table
 
-```vue
-<script setup lang="ts">
-import { TTable, type TableColumn } from 'tabler-vue'
+<Demo name="table" />
 
-const columns: TableColumn[] = [
-  { key: 'name', label: 'Fruit' },
-  { key: 'amount', label: 'Amount', align: 'end', width: 120 },
-]
-const rows = [
-  { id: 'pear', name: 'Pear', amount: 2 },
-  { id: 'apple', name: 'Apple', amount: 4 },
-]
-</script>
-
-<template>
-  <TTable :columns="columns" :rows="rows" />
-</template>
-```
+<<< @/examples/table.vue
 
 Values render as text: `null` and `undefined` become empty strings, and other values use `String(value)`. Only own properties are read, so an inherited `constructor` or `toString` becomes an empty cell. Cell slots receive the same guarded value.
 

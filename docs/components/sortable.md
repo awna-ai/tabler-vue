@@ -15,24 +15,9 @@ Install SortableJS beside tabler-vue; it is an optional peer that only this comp
 pnpm add sortablejs
 ```
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { TSortable } from 'tabler-vue'
+<Demo name="sortable" />
 
-const tasks = ref([
-  { id: 1, name: 'Write' },
-  { id: 2, name: 'Review' },
-  { id: 3, name: 'Ship' },
-])
-</script>
-
-<template>
-  <TSortable v-model="tasks" label="Tasks" tag="ul" variant="list-group">
-    <template #item="{ item }">{{ item.name }}</template>
-  </TSortable>
-</template>
-```
+<<< @/examples/sortable.vue
 
 ## Props
 

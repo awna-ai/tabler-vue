@@ -8,28 +8,9 @@ since: '@tabler/core 1.6.0'
 Import `TTabs`, and the types `TTabsItem` and `TabsVariant`, from `tabler-vue`. Pass the tabs as data, and fill each
 panel from the `panel` slot, which receives the tab it belongs to.
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { TTabs, type TTabsItem } from 'tabler-vue'
+<Demo name="tabs" />
 
-const tab = ref('home')
-const tabs: TTabsItem[] = [
-  { value: 'home', label: 'Home' },
-  { value: 'profile', label: 'Profile' },
-  { value: 'billing', label: 'Billing', disabled: true },
-]
-</script>
-
-<template>
-  <TTabs v-model="tab" :items="tabs" card>
-    <template #panel="{ item }">
-      <HomePanel v-if="item.value === 'home'" />
-      <ProfilePanel v-else-if="item.value === 'profile'" />
-    </template>
-  </TTabs>
-</template>
-```
+<<< @/examples/tabs.vue
 
 ## Props
 

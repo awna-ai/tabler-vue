@@ -7,16 +7,9 @@ since: '@tabler/core 1.6.0'
 
 Import `TPlaceholder` from `tabler-vue`.
 
-```vue
-<section aria-busy="true">
-  <TSpinner label="Loading projects" />
-  <p>
-    <TPlaceholder :width="7" animation="glow" />
-    <TPlaceholder :width="4" animation="glow" />
-    <TPlaceholder :width="6" animation="glow" />
-  </p>
-</section>
-```
+<Demo name="placeholder" />
+
+<<< @/examples/placeholder.vue
 
 ## Props
 

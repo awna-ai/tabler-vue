@@ -7,12 +7,9 @@ since: '@tabler/core 1.6.0'
 
 Import `TSpinner` from `tabler-vue`.
 
-```vue
-<section aria-busy="true">
-  <TSpinner label="Loading projects" />
-</section>
-<TButton><TSpinner size="sm" decorative /> Save</TButton>
-```
+<Demo name="spinner" />
+
+<<< @/examples/spinner.vue
 
 ## Props
 

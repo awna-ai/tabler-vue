@@ -7,14 +7,9 @@ since: '@tabler/core 1.6.0'
 
 Import `TSteps`, `TStep`, `TProgressSteps` and `StepsColor` from `tabler-vue`.
 
-```vue
-<TSteps counter label="Checkout" color="blue">
-  <TStep>Account</TStep>
-  <TStep active>Payment</TStep>
-  <TStep>Complete</TStep>
-</TSteps>
-<TProgressSteps :total="4" :value="2" />
-```
+<Demo name="steps" />
+
+<<< @/examples/steps.vue
 
 ## Steps props
 

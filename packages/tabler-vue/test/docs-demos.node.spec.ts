@@ -10,42 +10,7 @@ const pages = readdirSync(components)
   .filter((name) => name.endsWith('.md'))
   .map((name) => name.slice(0, -3))
 
-// These pages will move to live examples in the next docs slice.
-const OWED = [
-  'page-header',
-  'pagination',
-  'placeholder',
-  'popover',
-  'progress',
-  'radio',
-  'range',
-  'ribbon',
-  'segmented-control',
-  'select',
-  'select-group',
-  'signal',
-  'sortable',
-  'spinner',
-  'star-rating',
-  'stat-tile',
-  'status',
-  'steps',
-  'switch',
-  'table',
-  'tabs',
-  'tag',
-  'textarea',
-  'timeline',
-  'toast',
-  'tooltip',
-  'tracking',
-]
-
-test('the remaining pages are listed alphabetically without duplicates', () => {
-  expect(OWED).toEqual([...new Set(OWED)].sort())
-})
-
-test.each(pages.filter((page) => !OWED.includes(page)))('%s has one live example and source', (page) => {
+test.each(pages)('%s has one live example and source', (page) => {
   const markdown = readFileSync(new URL(`${page}.md`, components), 'utf8')
   const demo = `<Demo name="${page}"`
   const snippet = `<<< @/examples/${page}.vue`
@@ -72,6 +37,9 @@ test.each([
   ['offcanvas', 420],
   ['confirm', 360],
   ['dropdown', 300],
+  ['popover', 240],
+  ['tooltip', 200],
+  ['toast', 240],
 ])('%s has a frame at least %i px tall', (page, minimum) => {
   const markdown = readFileSync(new URL(`${page}.md`, components), 'utf8')
   const demos = markdown.match(/<Demo\b[^>]*>/g)
@@ -81,10 +49,11 @@ test.each([
   expect(Number(height?.[1])).toBeGreaterThanOrEqual(minimum)
 })
 
-test.each(OWED)('%s is still owed and has no live demo', (page) => {
-  const path = new URL(`${page}.md`, components)
-  expect(existsSync(path)).toBe(true)
-  expect(readFileSync(path, 'utf8')).not.toContain('<Demo')
+test('every component page has a live example', () => {
+  const examplePages = readdirSync(examples)
+    .filter((name) => name.endsWith('.vue'))
+    .map((name) => name.slice(0, -4))
+  expect(new Set(examplePages)).toEqual(new Set(pages))
 })
 
 test('examples belong to converted pages and use only local, supported sources', () => {
@@ -93,7 +62,6 @@ test('examples belong to converted pages and use only local, supported sources',
     expect(name).toMatch(/^[a-z0-9-]+\.vue$/)
     const page = name.slice(0, -4)
     expect(pages).toContain(page)
-    expect(OWED).not.toContain(page)
     const path = new URL(name, examples)
     const text = readFileSync(path, 'utf8')
     // The SVG namespace is an identifier, not a fetch, so an inline SVG may name it.

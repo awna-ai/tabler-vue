@@ -9,18 +9,9 @@ Import `TSwitch` from `tabler-vue`. It is Tabler's switch (`form-check form-swit
 role and a boolean `v-model`. Inside a [`TFormField`](./form-field.md) it takes the field's id, description,
 `required` and validation state.
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { TSwitch } from 'tabler-vue'
+<Demo name="switch" />
 
-const notify = ref(true)
-</script>
-
-<template>
-  <TSwitch v-model="notify" label="Email notifications" description="A summary once a day." />
-</template>
-```
+<<< @/examples/switch.vue
 
 ## Props
 

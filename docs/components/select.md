@@ -9,33 +9,9 @@ Import `TSelect`, and the type `TSelectOption`, from `tabler-vue`. It is Tabler'
 `v-model` is the chosen option's value. Give it an `options` list, or put your own `<option>`s in its default slot.
 Inside a [`TFormField`](./form-field.md) it takes the field's id, label, description, `required` and validation state.
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { TFormField, TSelect, type TSelectOption } from 'tabler-vue'
+<Demo name="select" />
 
-const fruit = ref<string>()
-const letter = ref('apple')
-const fruits: TSelectOption[] = [
-  { value: 'apple', label: 'Apple' },
-  { value: 'pear', label: 'Pear', disabled: true },
-  { value: 'plum', label: 'Plum' },
-]
-</script>
-
-<template>
-  <TFormField label="Fruit" feedback="Pick a fruit." :invalid="!fruit" required>
-    <TSelect v-model="fruit" :options="fruits" placeholder="Pick a fruit" />
-  </TFormField>
-
-  <TSelect v-model="letter" aria-label="Fruit" size="sm">
-    <option value="apple">Apple</option>
-    <optgroup label="Stone fruit">
-      <option value="plum">Plum</option>
-    </optgroup>
-  </TSelect>
-</template>
-```
+<<< @/examples/select.vue
 
 ## Props
 

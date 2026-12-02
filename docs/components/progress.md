@@ -7,21 +7,9 @@ since: '@tabler/core 1.6.0'
 
 Import `TProgress` and the `ProgressSegment` type from `tabler-vue`.
 
-```vue
-<script setup lang="ts">
-import { TProgress, type ProgressSegment } from 'tabler-vue'
+<Demo name="progress" />
 
-const segments: readonly ProgressSegment[] = [
-  { value: 30, color: 'primary', label: 'Used' },
-  { value: 20, color: 'warning', label: 'Reserved' },
-]
-</script>
-
-<template>
-  <TProgress :value="40" label="Upload" />
-  <TProgress :segments="segments" size="sm" />
-</template>
-```
+<<< @/examples/progress.vue
 
 ## Props
 

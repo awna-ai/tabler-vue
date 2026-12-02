@@ -9,20 +9,9 @@ Import `TRange` from `tabler-vue`. It is Tabler's range slider (`form-range`), a
 `v-model` is a number. Inside a [`TFormField`](./form-field.md) it takes the field's id, label, description and
 validation state.
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { TFormField, TRange } from 'tabler-vue'
+<Demo name="range" />
 
-const volume = ref(40)
-</script>
-
-<template>
-  <TFormField label="Volume" :hint="`${volume} of 100`">
-    <TRange v-model="volume" :min="0" :max="100" :step="10" />
-  </TFormField>
-</template>
-```
+<<< @/examples/range.vue
 
 ## Props
 

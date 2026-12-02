@@ -20,10 +20,9 @@ Attributes pass through to the root `span.signal`. Unsupported runtime colours a
 
 ## Strength
 
-```vue
-<TSignal :level="2" :bars="4" color="green" />
-<TSignal :level="4" :bars="5" label="Wi-Fi strong" />
-```
+<Demo name="signal" />
+
+<<< @/examples/signal.vue
 
 The active count is `Math.round(level)`, clamped between zero and the bar count. For example, `1.6` activates two bars, `7` with three bars activates three, and a negative level activates none. Non-finite values, including `NaN` and `Infinity`, activate none.
 
