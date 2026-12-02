@@ -2,8 +2,6 @@
 import { ref } from 'vue'
 import { TDatepicker, TFormField } from 'tabler-vue'
 
-defineOptions({ name: 'DatepickerExample' })
-
 const start = ref<string | null>('2026-03-14')
 const days = ref<string[]>([])
 </script>

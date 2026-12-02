@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import { TButton, TPage, TPageHeader } from 'tabler-vue'
-
-defineOptions({ name: 'PageExample' })
 </script>
 
 <template>

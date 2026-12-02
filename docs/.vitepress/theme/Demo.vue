@@ -11,7 +11,7 @@ const props = defineProps({
   height: { type: Number, default: 160 },
 })
 const { isDark } = useData()
-const theme = ref(isDark.value ? 'dark' : 'light')
+const theme = ref('light')
 const ready = ref(false)
 const wrapper = ref<HTMLElement | null>(null)
 const desktop = ref<HTMLIFrameElement | null>(null)
@@ -57,6 +57,7 @@ function receiveHeight(event: MessageEvent<unknown>) {
 
 let observer: ResizeObserver | undefined
 onMounted(() => {
+  theme.value = isDark.value ? 'dark' : 'light'
   window.addEventListener('message', receiveHeight)
   observer = new ResizeObserver(([entry]) => {
     if (entry) columnWidth.value = entry.contentRect.width

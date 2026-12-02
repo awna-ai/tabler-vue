@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import { TBadge, TDatagrid, TDatagridItem } from 'tabler-vue'
-
-defineOptions({ name: 'DatagridExample' })
 </script>
 
 <template>

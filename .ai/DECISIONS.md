@@ -51,4 +51,5 @@ use a separate, unscaled 375 px viewport. Each frame follows its own reported he
 
 The `docs-demos.node.spec.ts` check requires one frame and one source import on each
 converted page, tracks the remaining pages explicitly, rejects orphan examples, and
-limits example imports to `vue` and `tabler-vue` without remote or missing assets.
+checks that imports are only from `vue` and `tabler-vue`, with no remote URL, no
+root-relative `src`, no CSS `url()` or `@import`, and no HTML sink.

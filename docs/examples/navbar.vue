@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { TNavbar, TPage, type TNavItem } from 'tabler-vue'
 
-defineOptions({ name: 'NavbarExample' })
-
 const items: TNavItem[] = [
   { key: 'home', label: 'Home', href: '#', active: true },
   { key: 'reports', label: 'Reports', href: '#', badge: { label: 'New', color: 'primary' } },

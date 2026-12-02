@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import { TSparkline } from 'tabler-vue'
-
-defineOptions({ name: 'SparklineExample' })
 </script>
 
 <template>

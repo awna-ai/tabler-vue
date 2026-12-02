@@ -13,7 +13,9 @@ if (/^[a-z0-9-]+$/.test(name) && Object.hasOwn(examples, key)) {
   const { default: component } = await examples[key]()
   createApp(component).mount('#app')
 } else {
-  document.getElementById('app').textContent = `No example named ${name}.`
+  document.getElementById('app').textContent = /^[a-z0-9-]+$/.test(name)
+    ? `No example named ${name}.`
+    : 'No such example.'
 }
 
 function reportHeight() {

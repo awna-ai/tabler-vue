@@ -77,10 +77,22 @@ test.each(pages.filter((page) => !OWED.includes(page)))('%s has one live example
   const markdown = readFileSync(new URL(`${page}.md`, components), 'utf8')
   const demo = `<Demo name="${page}"`
   const snippet = `<<< @/examples/${page}.vue`
+  expect(markdown.match(/<Demo\b/g)).toHaveLength(1)
   expect(markdown.split(demo)).toHaveLength(2)
   expect(markdown.split('\n').filter((line) => line === snippet)).toHaveLength(1)
   expect(markdown.indexOf(demo)).toBeLessThan(markdown.indexOf(snippet))
   expect(existsSync(new URL(`${page}.vue`, examples))).toBe(true)
+})
+
+test.each([
+  ['page', 'wide'],
+  ['sidebar', 'wide'],
+  ['navbar', 'wide'],
+  ['navbar', 'phone'],
+])('%s has a %s frame', (page, attribute) => {
+  const markdown = readFileSync(new URL(`${page}.md`, components), 'utf8')
+  const demo = markdown.match(/<Demo\b[^>]*>/)?.[0]
+  expect(demo).toMatch(new RegExp(`\\s${attribute}(?:\\s|/?>)`))
 })
 
 test.each(OWED)('%s is still owed and has no live demo', (page) => {
@@ -98,7 +110,11 @@ test('examples belong to converted pages and use only local, supported sources',
     expect(OWED).not.toContain(page)
     const path = new URL(name, examples)
     const text = readFileSync(path, 'utf8')
-    expect(text).not.toMatch(/https?:\/\/|src="\/|url\(/)
+    // The SVG namespace is an identifier, not a fetch, so an inline SVG may name it.
+    expect(text.replaceAll('http://www.w3.org/2000/svg', '')).not.toMatch(/https?:\/\/|src="\/|url\(/)
+    expect(text).not.toMatch(
+      /v-html|innerHTML|outerHTML|srcdoc|insertAdjacentHTML|@import|export\s[\s\S]*?\sfrom\s|<script\s+src\b/,
+    )
     const scripts = [...text.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)]
     for (const script of scripts) {
       const source = ts.createSourceFile(fileURLToPath(path), script[1] ?? '', ts.ScriptTarget.Latest)

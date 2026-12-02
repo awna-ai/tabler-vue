@@ -13,6 +13,8 @@ icons, such as a like or a star, through Tabler's own widget. Its `v-model` is w
 
 <<< @/examples/switch-icon.vue
 
+The example draws the heart inline; in an app, `IconHeart` and `IconHeartFilled` from `@tabler/icons-vue` do the same.
+
 ## Props
 
 | Prop       | Type                | Default | Meaning                                                                            |

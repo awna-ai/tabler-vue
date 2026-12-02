@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import { TClipboard } from 'tabler-vue'
-
-defineOptions({ name: 'ClipboardExample' })
 </script>
 
 <template>

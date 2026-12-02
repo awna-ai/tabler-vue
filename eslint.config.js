@@ -535,5 +535,11 @@ export default defineConfig([
       'vue/multi-word-component-names': ['error', { ignores: ['Demo'] }],
     },
   },
+  {
+    files: ['docs/examples/**/*.vue'],
+    rules: {
+      'vue/multi-word-component-names': 'off',
+    },
+  },
   prettier,
 ])
