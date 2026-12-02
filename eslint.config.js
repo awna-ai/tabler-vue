@@ -339,7 +339,13 @@ const literalClasses = {
 
 export default defineConfig([
   {
-    ignores: ['**/coverage/**', '**/dist/**', '**/.vitepress/cache/**', '**/.vitepress/.temp/**'],
+    ignores: [
+      '**/coverage/**',
+      '**/dist/**',
+      '**/.vitepress/cache/**',
+      '**/.vitepress/.temp/**',
+      'docs/public/demo/**',
+    ],
   },
   { linterOptions: { noInlineConfig: true, reportUnusedDisableDirectives: 'error' } },
   {
@@ -509,6 +515,24 @@ export default defineConfig([
     files: ['scripts/check-action-pins{,.test}.js', 'scripts/*.ts', 'vitest.config.js'],
     languageOptions: {
       globals: { process: 'readonly', console: 'readonly' },
+    },
+  },
+  {
+    files: ['docs/demo/main.js'],
+    languageOptions: {
+      globals: {
+        URLSearchParams: 'readonly',
+        location: 'readonly',
+        document: 'readonly',
+        window: 'readonly',
+        ResizeObserver: 'readonly',
+      },
+    },
+  },
+  {
+    files: ['docs/.vitepress/theme/index.js'],
+    rules: {
+      'vue/multi-word-component-names': ['error', { ignores: ['Demo'] }],
     },
   },
   prettier,

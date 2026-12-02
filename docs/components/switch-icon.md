@@ -9,22 +9,9 @@ Import `TSwitchIcon` from `tabler-vue`. It is Tabler's switch icon (`switch-icon
 icons, such as a like or a star, through Tabler's own widget. Its `v-model` is whether it is on. It is one of the
 [Tabler widgets](../guide/widgets.md).
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { IconHeart, IconHeartFilled } from '@tabler/icons-vue'
-import { TSwitchIcon } from 'tabler-vue'
+<Demo name="switch-icon" />
 
-const liked = ref(false)
-</script>
-
-<template>
-  <TSwitchIcon v-model="liked" label="Like" variant="scale">
-    <template #off><IconHeart class="icon text-secondary" /></template>
-    <template #on><IconHeartFilled class="icon text-red" /></template>
-  </TSwitchIcon>
-</template>
-```
+<<< @/examples/switch-icon.vue
 
 ## Props
 

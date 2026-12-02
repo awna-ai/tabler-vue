@@ -10,40 +10,9 @@ behind a toggler on narrow screens, with groups for items with children. It take
 [`TNavbar`](./navbar.md). Import it and the `TNavItem` and `SidebarExpand` types from `tabler-vue`. It fills
 [`TPage`](./page.md)'s `sidebar` slot, and from the `expand` width the page pads its body by the sidebar's width.
 
-```vue
-<script setup lang="ts">
-import { TNavbar, TPage, TSidebar, type TNavItem } from 'tabler-vue'
+<Demo name="sidebar" wide />
 
-const items: TNavItem[] = [
-  { key: 'home', label: 'Home', href: '/' },
-  { key: 'reports', label: 'Reports', href: '/reports', badge: { label: 'New', color: 'primary' } },
-  {
-    key: 'settings',
-    label: 'Settings',
-    children: [
-      { key: 'profile', label: 'Profile', href: '/settings/profile', active: true },
-      { key: 'billing', label: 'Billing', href: '/settings/billing' },
-    ],
-  },
-]
-</script>
-
-<template>
-  <TPage>
-    <template #sidebar>
-      <TSidebar :items="items" dark>
-        <template #brand>
-          <a href="/"><img src="/logo.svg" alt="Acme" class="navbar-brand-image" /></a>
-        </template>
-      </TSidebar>
-    </template>
-    <template #header>
-      <TNavbar :items="[{ key: 'help', label: 'Help', href: '/help' }]" />
-    </template>
-    Content
-  </TPage>
-</template>
-```
+<<< @/examples/sidebar.vue
 
 ## Props
 

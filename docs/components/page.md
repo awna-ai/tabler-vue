@@ -8,36 +8,9 @@ since: '@tabler/core 1.6.0'
 `TPage` renders Tabler's page shell: the sidebar and navbar ahead of the page wrapper, a header, the main content and
 a footer. Import it and the `PageContainer` and `PageLayout` types from `tabler-vue`.
 
-```vue
-<script setup lang="ts">
-import { TButton, TPage, TPageHeader } from 'tabler-vue'
-</script>
+<Demo name="page" wide />
 
-<template>
-  <TPage>
-    <template #navbar>
-      <header class="navbar navbar-expand-md">
-        <div class="container-xl"><a class="navbar-brand" href="/">Acme</a></div>
-      </header>
-    </template>
-    <template #header>
-      <TPageHeader title="Invoices" :level="1">
-        <template #actions><TButton color="primary">Create invoice</TButton></template>
-      </TPageHeader>
-    </template>
-    <div class="card">
-      <div class="card-body">Open invoices</div>
-    </div>
-    <template #footer>
-      <nav aria-label="Footer">
-        <ul class="list-inline list-inline-dots mb-0">
-          <li class="list-inline-item"><a class="link-secondary" href="/help">Help</a></li>
-        </ul>
-      </nav>
-    </template>
-  </TPage>
-</template>
-```
+<<< @/examples/page.vue
 
 ## Props
 

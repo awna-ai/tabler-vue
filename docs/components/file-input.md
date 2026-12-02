@@ -9,26 +9,9 @@ Import `TFileInput` from `tabler-vue`. It is Tabler's file control (`form-contro
 `<input type="file">`); its `v-model` is an array of the chosen `File`s. Inside a [`TFormField`](./form-field.md) it
 takes the field's id, label, description, `required` and validation state.
 
-```vue
-<script setup lang="ts">
-import { computed, ref } from 'vue'
-import { TFileInput, TFormField } from 'tabler-vue'
+<Demo name="file-input" />
 
-const scans = ref<readonly File[]>([])
-const tooLarge = computed(() => scans.value.some((file) => file.size > 5_000_000))
-</script>
-
-<template>
-  <TFormField
-    label="Scans"
-    hint="PDF or images, up to 5 MB each."
-    feedback="A file is too large."
-    :invalid="tooLarge"
-  >
-    <TFileInput v-model="scans" multiple accept="application/pdf,image/*" />
-  </TFormField>
-</template>
-```
+<<< @/examples/file-input.vue
 
 ## Props
 

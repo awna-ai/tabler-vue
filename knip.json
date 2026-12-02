@@ -18,8 +18,18 @@
       "vue": true
     },
     "docs": {
-      "project": [".vitepress/**/*.js", "!.vitepress/cache/**", "!.vitepress/dist/**"],
-      "vitepress": true
+      "project": [
+        ".vitepress/**/*.js",
+        "!.vitepress/cache/**",
+        "!.vitepress/dist/**",
+        "demo/**/*.js",
+        "examples/**/*.vue",
+        ".vitepress/theme/**/*.{js,vue}"
+      ],
+      "vitepress": true,
+      "vite": {
+        "config": ["demo/vite.config.js"]
+      }
     }
   }
 }

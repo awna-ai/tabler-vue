@@ -8,16 +8,9 @@ since: '@tabler/core 1.6.0'
 Import `TClipboard` from `tabler-vue`. It is a button that copies a text to the clipboard through Tabler's own
 clipboard widget, then shows a copied word for a moment. It is one of the [Tabler widgets](../guide/widgets.md).
 
-```vue
-<script setup lang="ts">
-import { TClipboard } from 'tabler-vue'
-</script>
+<Demo name="clipboard" />
 
-<template>
-  <code>npm install tabler-vue</code>
-  <TClipboard text="npm install tabler-vue" color="primary" variant="outline" size="sm" />
-</template>
-```
+<<< @/examples/clipboard.vue
 
 ## Props
 

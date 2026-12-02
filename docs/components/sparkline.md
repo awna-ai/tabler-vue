@@ -8,17 +8,9 @@ since: '@tabler/core 1.6.0'
 Import `TSparkline` from `tabler-vue`. It draws a small inline chart (a line, bars, a win and loss chart or a circle)
 through Tabler's own sparkline widget. It is one of the [Tabler widgets](../guide/widgets.md).
 
-```vue
-<script setup lang="ts">
-import { TSparkline } from 'tabler-vue'
-</script>
+<Demo name="sparkline" />
 
-<template>
-  <TSparkline label="Signups this week" :values="[3, 4, 2, 6, 5, 8, 7]" color="green" fill spot="last" />
-  <TSparkline label="Daily balance" :values="[4, -2, 3, -1, 5]" type="bar" />
-  <TSparkline label="Disk used" :values="[72]" type="circle" text="auto" size="lg" square />
-</template>
-```
+<<< @/examples/sparkline.vue
 
 ## Props
 

@@ -9,40 +9,9 @@ since: '@tabler/core 1.6.0'
 for items with children, and an end slot for the user menu. Import it and the `TNavItem` and `NavbarExpand` types from
 `tabler-vue`. It fills [`TPage`](./page.md)'s `navbar` slot.
 
-```vue
-<script setup lang="ts">
-import { TNavbar, TPage, type TNavItem } from 'tabler-vue'
+<Demo name="navbar" wide phone />
 
-const items: TNavItem[] = [
-  { key: 'home', label: 'Home', href: '/', active: true },
-  { key: 'reports', label: 'Reports', href: '/reports', badge: { label: 'New', color: 'primary' } },
-  {
-    key: 'settings',
-    label: 'Settings',
-    children: [
-      { key: 'profile', label: 'Profile', href: '/settings/profile' },
-      { key: 'billing', label: 'Billing', href: '/settings/billing' },
-    ],
-  },
-]
-</script>
-
-<template>
-  <TPage>
-    <template #navbar>
-      <TNavbar :items="items">
-        <template #brand>
-          <a href="/"><img src="/logo.svg" alt="Acme" class="navbar-brand-image" /></a>
-        </template>
-        <template #end>
-          <div class="nav-item"><a class="nav-link" href="/account">Account</a></div>
-        </template>
-      </TNavbar>
-    </template>
-    Content
-  </TPage>
-</template>
-```
+<<< @/examples/navbar.vue
 
 ## Props
 

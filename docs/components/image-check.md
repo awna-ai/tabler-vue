@@ -10,35 +10,9 @@ Import `TImageCheck`, and the type `TImageCheckOption`, from `tabler-vue`. It is
 `v-model` is the chosen option's value, or with `multiple`, an array of the checked values. Inside a
 [`TFormField`](./form-field.md) it takes the field's description, `required` and validation state.
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { TAvatar, TFormField, TImageCheck, type TImageCheckOption } from 'tabler-vue'
+<Demo name="image-check" />
 
-const layout = ref<string>()
-const people = ref<readonly string[]>([])
-const layouts: TImageCheckOption[] = [
-  { value: 'grid', label: 'Grid', src: '/layouts/grid.png' },
-  { value: 'list', label: 'List', src: '/layouts/list.png' },
-  { value: 'board', label: 'Board', src: '/layouts/board.png', disabled: true },
-]
-const team: TImageCheckOption[] = [
-  { value: 'ada', label: 'Ada Lovelace', src: '/people/ada.jpg' },
-  { value: 'alan', label: 'Alan Turing' },
-]
-</script>
-
-<template>
-  <TFormField feedback="Pick a layout." :invalid="!layout" required>
-    <TImageCheck v-model="layout" label="Layout" :options="layouts" :columns="3" captions />
-  </TFormField>
-  <TImageCheck v-model="people" label="Reviewers" :options="team" multiple>
-    <template #image="{ option }">
-      <TAvatar :src="option.src" :initials="option.label.slice(0, 2)" size="xl" />
-    </template>
-  </TImageCheck>
-</template>
-```
+<<< @/examples/image-check.vue
 
 ## Props
 

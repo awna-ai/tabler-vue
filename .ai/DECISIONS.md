@@ -34,3 +34,21 @@ any backing plan. ADRs land under `docs/adr/` from P1.
 ## 2026-11-26
 
 `TTooltip` and `TPopover` (plan row P4) are built on floating-ui, as D5 says, from the P1 tooltip spike. Both take their trigger through a `trigger` slot rendered by Reka's `Primitive as-child`, as `TCollapse` and `TDropdownPanel` do, and pass the component's attributes to that trigger. The popover is a non-modal `role="dialog"` (Bootstrap marks it `role="tooltip"`, which allows no controls inside): it moves focus in as it opens, returns it to the trigger when it closes from inside, and sends a Tab out of it where it would go after the trigger, by the dropdown panel's Tab-out rule. The tooltip shows on hover and on keyboard focus (`:focus-visible`), stays open while the pointer crosses onto it, and joins its id to the trigger's own `aria-describedby`. Escape goes through one document listener shared by every shown tooltip and popover: it closes only the newest, leaves an Escape inside a Reka layer nested in it to that layer, and prevents the event so an enclosing dialog stays open.
+
+## 2026-12-02
+
+The docs render each live example in an iframe on a separate Vite page that loads
+`@tabler/core` 1.6.0's CSS, the lowest supported version. An iframe isolates Tabler's
+`:root` and `[data-bs-theme]` variables and teleported overlays from VitePress's global
+theme CSS. It also gives layout components a real viewport for their breakpoints and
+fixed navbars and sidebars. Shadow DOM would not contain teleported overlays or supply
+the root variables, and a VitePress route with `layout: false` still loads theme CSS.
+
+Each example has one source in `docs/examples/<page>.vue`. Its component page uses
+`<Demo>` followed by a `<<<` snippet import of that same file. Wide frames use a
+1200 px desktop viewport scaled to fit the docs column, and optional phone frames
+use a separate, unscaled 375 px viewport. Each frame follows its own reported height.
+
+The `docs-demos.node.spec.ts` check requires one frame and one source import on each
+converted page, tracks the remaining pages explicitly, rejects orphan examples, and
+limits example imports to `vue` and `tabler-vue` without remote or missing assets.

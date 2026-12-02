@@ -8,20 +8,9 @@ since: '@tabler/core 1.6.0'
 Import `TOtpInput` from `tabler-vue`. It is a one-time-code field drawn as one cell per character, through Tabler's
 own OTP input widget. It is one of the [Tabler widgets](../guide/widgets.md).
 
-```vue
-<script setup lang="ts">
-import { shallowRef } from 'vue'
-import { TFormField, TOtpInput } from 'tabler-vue'
+<Demo name="otp-input" />
 
-const code = shallowRef('')
-</script>
-
-<template>
-  <TFormField label="Verification code" hint="We sent a code to your phone.">
-    <TOtpInput v-model="code" :groups="[3, 3]" @complete="(value) => verify(value)" />
-  </TFormField>
-</template>
-```
+<<< @/examples/otp-input.vue
 
 ## Props
 

@@ -1,0 +1,12 @@
+{
+  "extends": "../packages/tabler-vue/tsconfig.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "paths": {
+      "tabler-vue": ["../packages/tabler-vue/src/index.ts"],
+      "@tabler/core/js/src/*": ["../packages/tabler-vue/node_modules/@tabler/core/dist/types/src/*"]
+    },
+    "types": ["vite/client"]
+  },
+  "include": ["examples/**/*.vue", ".vitepress/theme/**/*.js", ".vitepress/theme/**/*.vue"]
+}

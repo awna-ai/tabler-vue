@@ -12,24 +12,9 @@ The calendar is [Vanilla Calendar Pro](https://vanilla-calendar.pro), an optiona
 when you use the Datepicker (`pnpm add vanilla-calendar-pro`). Tabler's stylesheet styles it; import none of the
 calendar's own CSS.
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { TDatepicker, TFormField } from 'tabler-vue'
+<Demo name="datepicker" :height="420" />
 
-const start = ref<string | null>('2026-03-14')
-const days = ref<string[]>([])
-</script>
-
-<template>
-  <TFormField label="Start date" hint="The first day of the trip">
-    <TDatepicker v-model="start" format="DD.MM.YYYY" min="2026-01-01" />
-  </TFormField>
-  <TFormField label="Days off">
-    <TDatepicker v-model="days" mode="range" />
-  </TFormField>
-</template>
-```
+<<< @/examples/datepicker.vue
 
 ## Props
 

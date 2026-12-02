@@ -6,3 +6,4 @@ AGENTS.md
 **/.vitepress/cache/
 **/.vitepress/dist/
 **/.vitepress/.temp/
+docs/public/demo/

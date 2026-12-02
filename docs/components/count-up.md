@@ -9,16 +9,9 @@ Import `TCountUp` from `tabler-vue`. It shows a number that counts up to its val
 widget, formatted with grouping, decimals, a prefix and a suffix. It is one of the
 [Tabler widgets](../guide/widgets.md).
 
-```vue
-<script setup lang="ts">
-import { TCountUp } from 'tabler-vue'
-</script>
+<Demo name="count-up" />
 
-<template>
-  <div class="h1"><TCountUp :value="78420" prefix="$" /></div>
-  <div class="h3"><TCountUp :value="208" format="time" /></div>
-</template>
-```
+<<< @/examples/count-up.vue
 
 ## Props
 

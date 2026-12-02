@@ -10,31 +10,9 @@ color check (`form-colorinput`): radios or checkboxes drawn as colour swatches, 
 label. Its `v-model` is the chosen option's value, or with `multiple`, an array of the checked values. Inside a
 [`TFormField`](./form-field.md) it takes the field's description, `required` and validation state.
 
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { TColorInput, TFormField, type TColorInputOption } from 'tabler-vue'
+<Demo name="color-input" />
 
-const theme = ref<string>('ocean')
-const labels = ref<readonly string[]>([])
-const themes: TColorInputOption[] = [
-  { value: 'ocean', label: 'Ocean', color: 'blue' },
-  { value: 'forest', label: 'Forest', color: 'green' },
-  { value: 'snow', label: 'Snow', color: 'white' },
-]
-const colours: TColorInputOption[] = [
-  { value: 'urgent', label: 'Urgent: red', color: 'red' },
-  { value: 'later', label: 'Later: yellow', color: 'yellow' },
-]
-</script>
-
-<template>
-  <TFormField required>
-    <TColorInput v-model="theme" label="Theme" :options="themes" rounded />
-  </TFormField>
-  <TColorInput v-model="labels" label="Labels" :options="colours" multiple />
-</template>
-```
+<<< @/examples/color-input.vue
 
 ## Props
 

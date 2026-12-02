@@ -29,3 +29,11 @@ Run `pnpm api:report` after changing the public API. Exports whose type names a 
 The class contract checks every token map and every rendered class against the minimum and latest Tabler stylesheets.
 
 After the build, relative `.vue` declaration imports are rewritten to `.vue.js` so TypeScript resolves the emitted `.vue.d.ts` files alongside matching JavaScript modules.
+
+## Live examples
+
+Live examples have one source in `docs/examples/<page>.vue`. Each component page places a
+`<Demo name="<page>" />` frame before a `<<< @/examples/<page>.vue` code snippet import.
+Use `wide` for desktop layouts and `phone` to include a phone viewport.
+
+`pnpm docs:dev` builds the demos once at startup. Restart it after changing an example.

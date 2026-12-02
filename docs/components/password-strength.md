@@ -8,21 +8,9 @@ since: '@tabler/core 1.6.0'
 Import `TPasswordStrength` from `tabler-vue`. It is a password field with a meter under it that shows how strong the
 typed password is, through Tabler's own strength widget. It is one of the [Tabler widgets](../guide/widgets.md).
 
-```vue
-<script setup lang="ts">
-import { shallowRef } from 'vue'
-import { TFormField, TPasswordStrength, type TPasswordStrengthLevel } from 'tabler-vue'
+<Demo name="password-strength" />
 
-const password = shallowRef('')
-const level = shallowRef<TPasswordStrengthLevel | null>(null)
-</script>
-
-<template>
-  <TFormField label="New password" hint="At least 8 characters.">
-    <TPasswordStrength v-model="password" name="password" @strength="(next) => (level = next)" />
-  </TFormField>
-</template>
-```
+<<< @/examples/password-strength.vue
 
 ## Props
 
