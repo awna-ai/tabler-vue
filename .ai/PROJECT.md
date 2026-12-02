@@ -8,7 +8,7 @@ Repo-local decisions live in [`DECISIONS.md`](DECISIONS.md); the security bounda
 ## Status
 
 The repository is public under the MIT license. Components land gaps first (plan phase P1.5), and the
-first release will be a git tag, `v0.1.0`, that a consumer installs with pnpm from git (D8); there is no release yet.
+first release is the git tag `v0.1.0`, which a consumer installs with pnpm from git (D8).
 
 ## Where things live
 
