@@ -5,11 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>tabler-vue demo</title>
     <style>
-      body {
+      body:not([data-layout='page']) {
         padding: 1rem;
-      }
-      body[data-layout='page'] {
-        padding: 0;
       }
       #app {
         display: flow-root;
