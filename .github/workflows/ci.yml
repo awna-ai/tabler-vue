@@ -59,7 +59,7 @@ jobs:
         if: matrix.tabler-core == 'latest' && github.event_name == 'pull_request'
         env:
           BASE_REF: ${{ github.base_ref }}
-        run: pnpm exec changeset status --since="origin/$BASE_REF"
+        run: bash scripts/check-changesets.sh "origin/$BASE_REF"
 
   # On a Dependabot pull request that moves @tabler/core, diff the new version's upstream surface against the newest
   # committed one. This job runs the pull request's code, so its token stays read-only.

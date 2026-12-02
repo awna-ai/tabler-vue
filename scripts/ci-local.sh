@@ -62,13 +62,7 @@ run() {
   pnpm install --frozen-lockfile || return 1
   if [[ "$strict" == 1 ]]; then
     printf '%s\n' 'ci-local: changeset'
-    local code=0
-    node scripts/release-commit.ts origin/main || code=$?
-    case "$code" in
-      0) printf '%s\n' 'ci-local: changeset: a release commit consumes its changesets' ;;
-      1) pnpm exec changeset status --since=origin/main || return 1 ;;
-      *) return 1 ;;
-    esac
+    bash scripts/check-changesets.sh origin/main || return 1
   fi
   check_chromium || return "$?"
   printf '%s\n' 'ci-local: checks'

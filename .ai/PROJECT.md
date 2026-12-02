@@ -27,5 +27,5 @@ first release will be a git tag, `v0.1.0`, that a consumer installs with pnpm fr
 - The land gate is `scripts/ci-local.sh`. Maintainers run it in strict mode with a private term list
   (`TABLER_VUE_STRICT=1 TABLER_VUE_TERMS_FILE=<list> bash scripts/ci-local.sh`); outside contributors run it
   without, which skips the term check and gitleaks when they are missing.
-- The strict changeset step accepts a release commit that deletes consumed changesets, changes only package versions and changelogs, and has no earlier package changes in the range.
+- The strict changeset step accepts a release commit that deletes consumed changesets, changes only package versions and changelogs, checks file modes, keeps `package.json` key order, and has no earlier package changes in the range; CI's pull-request step uses the same script (`scripts/check-changesets.sh`).
 - Every library change carries a changeset (`pnpm changeset`).

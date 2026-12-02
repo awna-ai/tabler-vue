@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+script_dir=$(CDPATH='' cd -P -- "$(dirname -- "$0")" && pwd -P)
+repo=$(git -C "$script_dir" rev-parse --show-toplevel)
+CDPATH='' cd -- "$repo"
+code=0
+output=$(node scripts/release-commit.ts "$1") || code=$?
+if [[ "$code" == 0 && "$output" == 'release-commit: yes' ]]; then
+  printf '%s\n' 'check-changesets: a release commit consumes its changesets'
+  exit 0
+fi
+if [[ "$code" == 1 ]]; then
+  pnpm exec changeset status --since="$1"
+  exit "$?"
+fi
+printf '%s\n' 'check-changesets: the release-commit check failed'
+exit 1

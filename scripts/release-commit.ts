@@ -1,7 +1,7 @@
-import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
+import { realpathSync } from 'node:fs'
 
-type Entry = { status: string; path: string }
+type Entry = { status: string; path: string; oldMode: string; newMode: string }
 type RangeInput = {
   head: Entry[]
   earlier: string[]
@@ -26,6 +26,12 @@ export function classifyRange(input: RangeInput): Classification {
       !((entry.status === 'A' || entry.status === 'M') && changelogPath.test(entry.path))
     ) {
       return { release: false, reason: `Rule 2: disallowed change at ${entry.path}.` }
+    }
+    if (
+      (entry.status === 'D' ? entry.oldMode !== '100644' : entry.newMode !== '100644') ||
+      (entry.status === 'M' && entry.oldMode !== '100644')
+    ) {
+      return { release: false, reason: `Rule 2: disallowed mode at ${entry.path}.` }
     }
   }
   for (const entry of input.head.filter((entry) => packagePath.test(entry.path))) {
@@ -54,9 +60,7 @@ export function classifyRange(input: RangeInput): Classification {
     }
     const beforeFields = Object.fromEntries(Object.entries(before).filter(([key]) => key !== 'version'))
     const afterFields = Object.fromEntries(Object.entries(after).filter(([key]) => key !== 'version'))
-    try {
-      assert.deepStrictEqual(beforeFields, afterFields)
-    } catch {
+    if (JSON.stringify(beforeFields) !== JSON.stringify(afterFields)) {
       return { release: false, reason: `Rule 3: fields other than version changed at ${entry.path}.` }
     }
   }
@@ -87,14 +91,21 @@ function classifyGitRange(base: string): Classification {
     }
     earlier = git('diff', '--name-only', '--no-renames', '-z', base, 'HEAD^').split('\0').filter(Boolean)
   }
-  const parts = git('diff', '--name-status', '--no-renames', '-z', 'HEAD^', 'HEAD').split('\0')
-  parts.pop()
+  const raw = git('diff', '--raw', '--no-renames', '-z', '--no-abbrev', 'HEAD^', 'HEAD')
+  const parts = raw.split('\0')
+  if (parts.pop() !== '') throw new Error('invalid git raw output')
   const head: Entry[] = []
   for (let i = 0; i < parts.length; i += 2) {
-    const status = parts[i]
+    const header = parts[i]
     const path = parts[i + 1]
-    if (status === undefined || path === undefined) throw new Error('invalid git name-status output')
-    head.push({ status, path })
+    const match = header?.match(
+      /^:([0-7]{6}) ([0-7]{6}) ([0-9a-f]{40}|[0-9a-f]{64}) ([0-9a-f]{40}|[0-9a-f]{64}) ([ACDMRTUXB])$/,
+    )
+    const [, oldMode, newMode, oldSha, newSha, status] = match ?? []
+    if (!path || !oldMode || !newMode || !oldSha || !newSha || !status || oldSha.length !== newSha.length) {
+      throw new Error('invalid git raw output')
+    }
+    head.push({ oldMode, newMode, status, path })
   }
   const packageJsons = head
     .filter((entry) => entry.status === 'M' && packagePath.test(entry.path))
@@ -106,7 +117,7 @@ function classifyGitRange(base: string): Classification {
   return classifyRange({ head, earlier, packageJsons })
 }
 
-if (process.argv[1] === import.meta.filename) {
+if (process.argv[1] !== undefined && realpathSync(process.argv[1]) === import.meta.filename) {
   try {
     const base = process.argv[2]
     if (process.argv.length !== 3 || base === undefined) {
