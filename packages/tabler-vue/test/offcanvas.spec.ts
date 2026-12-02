@@ -40,7 +40,13 @@ function harness(props: Partial<Props> = {}, slots: Slots = {}) {
           'Open settings',
         ),
         h('button', { id: 'outside', onClick: outside }, 'Page action'),
-        h('input', { id: 'outside-input', 'aria-label': 'Page input' }),
+        // Docked tests click it beside an end panel. Inline after the buttons, a wide system font (Linux's DejaVu
+        // Sans) pushes it under the panel, so it sits on its own line at the left edge.
+        h('input', {
+          id: 'outside-input',
+          'aria-label': 'Page input',
+          style: { display: 'block', width: '10rem' },
+        }),
         h(
           TOffcanvas,
           {
@@ -217,6 +223,9 @@ describe.each(['light', 'dark'])('offcanvas in %s theme', (theme) => {
   })
   test('docked outside input retains focus after dismissal', async () => {
     await openDialog({ modal: false })
+    expect(element('#outside-input').getBoundingClientRect().right).toBeLessThanOrEqual(
+      element('.offcanvas').getBoundingClientRect().left,
+    )
     await userEvent.click(element('#outside-input'))
     await expectClosed()
     expect(document.activeElement).toBe(element('#outside-input'))

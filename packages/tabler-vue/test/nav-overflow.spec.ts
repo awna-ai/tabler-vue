@@ -1,7 +1,7 @@
 import { userEvent } from 'vitest/browser'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { cleanup, render } from 'vitest-browser-vue'
-import { h, nextTick, ref } from 'vue'
+import { h, nextTick, ref, type Ref } from 'vue'
 import { TConfigProvider, TNavOverflow, type TabsVariant, type TNavOverflowItem } from '../src/index'
 import { fitNavItems } from '../src/components/nav-overflow'
 import { expectNoAxeViolations } from './support/axe'
@@ -45,6 +45,53 @@ const frames = async (count: number) => {
 }
 // The row never spills past its own width: every shown item and the trigger fit on one line.
 const fits = (root: ParentNode) => list(root).scrollWidth <= list(root).clientWidth
+
+// Widens the box, only if it must, until the row has room for one more item labelled `label` beside the items it
+// shows and the trigger. How much room 360px leaves depends on the system font (Linux's DejaVu Sans is wider than
+// macOS's), so the room is measured, never assumed. The row must still show the same items afterwards.
+async function makeRoomFor(root: ParentNode, width: Ref<number>, label: string) {
+  const row = list(root)
+  const shown = rowLabels(root).length
+  const trigger = row.lastElementChild
+  if (!trigger?.matches('li.dropdown')) throw new Error('Missing the More item')
+
+  const probe = document.createElement('ul')
+  probe.className = row.className
+  Object.assign(probe.style, { position: 'absolute', visibility: 'hidden', left: '0', top: '0' })
+  document.body.append(probe)
+  let itemWidth: number
+  try {
+    const source = rowLinks(root)[0]?.closest('li')
+    if (!source) throw new Error('Missing the first shown item')
+    const item = source.cloneNode(true)
+    if (!(item instanceof HTMLElement)) throw new Error('Missing the cloned item')
+    element(item, '.nav-link').textContent = label
+    probe.append(item)
+    const style = getComputedStyle(item)
+    itemWidth =
+      item.getBoundingClientRect().width +
+      Number.parseFloat(style.marginLeft) +
+      Number.parseFloat(style.marginRight)
+  } finally {
+    probe.remove()
+  }
+
+  const rowStyle = getComputedStyle(row)
+  const gap = Number.parseFloat(rowStyle.columnGap) || 0
+  const contentEnd =
+    row.getBoundingClientRect().right -
+    Number.parseFloat(rowStyle.paddingRight) -
+    Number.parseFloat(rowStyle.borderRightWidth)
+  const usedEnd =
+    trigger.getBoundingClientRect().right + Number.parseFloat(getComputedStyle(trigger).marginRight)
+  const slack = contentEnd - usedEnd
+  const need = itemWidth + gap
+  if (need > slack) {
+    width.value += Math.ceil(need - slack) + 1
+    await frames(3)
+    await expect.poll(() => rowLabels(root).length).toBe(shown)
+  }
+}
 
 // A parent that applies each update, as `v-model` does, inside a box whose width the test sets.
 async function renderNav(
@@ -486,9 +533,10 @@ describe.each(['light', 'dark'])('%s nav overflow', (theme) => {
     const cyclic: Record<string, unknown> = {}
     cyclic.self = cyclic
     const own = (list: readonly TNavOverflowItem[]) => list.map((item) => ({ ...item, meta: cyclic }))
-    const { root, items } = await renderNav({ width: 360, items: own(links) })
+    const { root, items, width } = await renderNav({ width: 360, items: own(links) })
     await expect.poll(() => more(root)).not.toBeNull()
     const shown = rowLabels(root).length
+    await makeRoomFor(root, width, 'X')
     items.value = own(links.map((item, index) => (index === shown ? { ...item, label: 'X' } : item)))
     await expect.poll(() => rowLabels(root).includes('X')).toBe(true)
   })
@@ -529,9 +577,10 @@ describe.each(['light', 'dark'])('%s nav overflow', (theme) => {
   })
 
   test('measures again when a hidden item changes, which no observer sees', async () => {
-    const { root, items } = await renderNav({ width: 360 })
+    const { root, items, width } = await renderNav({ width: 360 })
     await expect.poll(() => more(root)).not.toBeNull()
     const shown = rowLabels(root).length
+    await makeRoomFor(root, width, 'X')
     // The first hidden item becomes short enough to fit, and only a new measurement can tell.
     items.value = links.map((item, index) => (index === shown ? { ...item, label: 'X' } : item))
     await expect.poll(() => rowLabels(root).includes('X')).toBe(true)
