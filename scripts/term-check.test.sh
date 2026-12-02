@@ -290,7 +290,7 @@ for file in .ai/zedterm plans/zedterm zedterm.md; do
   commit
   git rm -q -- "$file"
   commit
-  check 1
+  check 1 1 "$scratch/terms" 'term-check: commit range holds a private path name (count 1)'
 done
 # Accents and default-ignorable characters fold in both terms and inputs.
 for variant in $'Zo\303\253' $'Zoe\314\210' $'Zoe\342\200\213\314\210'; do

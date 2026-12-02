@@ -163,7 +163,7 @@ match_inputs() {
 
 check_terms() {
   local entry metadata file index sha patch
-  local found=0 path_hits=0
+  local found=0 path_hits=0 range_path_hits=0
   local -a paths=() blobs=() private_paths=() commits=() pipe_status=()
   : > "$scratch/paths" || return 2
   : > "$scratch/shas" || return 2
@@ -225,8 +225,15 @@ check_terms() {
       [[ -n "$file" ]] || continue
       printf '%s\0' "$file" >> "$scratch/paths" || return 2
     done < "$scratch/range-objects"
-    match_inputs records "$scratch/terms" "$scratch/paths" || return 2
-    if [[ -s "$scratch/hits" ]]; then found=1; fi
+    /usr/bin/perl -0 -ne 'print unless $seen{$_}++' "$scratch/paths" > "$scratch/range-unique" || return 2
+    match_inputs records "$scratch/terms" "$scratch/range-unique" || return 2
+    while IFS= read -r index; do
+      range_path_hits=$((range_path_hits + 1))
+    done < "$scratch/hits"
+    if [[ "$range_path_hits" != 0 ]]; then
+      printf 'term-check: commit range holds a private path name (count %s)\n' "$range_path_hits"
+      found=1
+    fi
     git -c core.quotePath=false log --ignore-submodules=none --encoding=UTF-8 --root -p --text --no-textconv --no-ext-diff --no-color --no-renames --diff-merges=separate --format= refs/remotes/origin/main..HEAD -- . > "$scratch/patch" || return 2
     # Split byte-for-byte by file and keep only added hunk lines. BSD text tools
     # discard NUL bytes, and an added payload may itself begin with ++.
