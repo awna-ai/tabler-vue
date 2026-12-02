@@ -111,14 +111,19 @@ test('examples belong to converted pages and use only local, supported sources',
     const path = new URL(name, examples)
     const text = readFileSync(path, 'utf8')
     // The SVG namespace is an identifier, not a fetch, so an inline SVG may name it.
-    expect(text.replaceAll('http://www.w3.org/2000/svg', '')).not.toMatch(/https?:\/\/|src="\/|url\(/)
+    expect(text.replace(/(["'])http:\/\/www\.w3\.org\/2000\/svg\1/g, '$1$1')).not.toMatch(
+      /https?:\/\/|src=["']['`]?\.{0,2}\/|src:\s*['"`]\.{0,2}\/|url\(/,
+    )
     expect(text).not.toMatch(
-      /v-html|innerHTML|outerHTML|srcdoc|insertAdjacentHTML|@import|export\s[\s\S]*?\sfrom\s|<script\s+src\b/,
+      /v-html|innerHTML|outerHTML|srcdoc|insertAdjacentHTML|@import|<(script|style|template)\b[^>]*\ssrc\b/,
     )
     const scripts = [...text.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)]
     for (const script of scripts) {
       const source = ts.createSourceFile(fileURLToPath(path), script[1] ?? '', ts.ScriptTarget.Latest)
       function checkImports(node: ts.Node) {
+        if (ts.isExportDeclaration(node) && node.moduleSpecifier) {
+          expect.fail('an example may not re-export from another module')
+        }
         if (ts.isImportDeclaration(node)) {
           expect(ts.isStringLiteral(node.moduleSpecifier)).toBe(true)
           if (ts.isStringLiteral(node.moduleSpecifier)) {

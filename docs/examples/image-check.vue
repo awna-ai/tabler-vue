@@ -8,6 +8,10 @@ function layoutImage(bars: string) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100"><rect width="160" height="100" rx="8" fill="#e5e7eb"/><g fill="#9ca3af">${bars}</g></svg>`
   return `data:image/svg+xml,${encodeURIComponent(svg)}`
 }
+function initialsImage(initials: string) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#4263eb"/><text x="32" y="39" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#fff">${initials}</text></svg>`
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`
+}
 
 const layouts: TImageCheckOption[] = [
   {
@@ -28,7 +32,7 @@ const layouts: TImageCheckOption[] = [
   },
 ]
 const team: TImageCheckOption[] = [
-  { value: 'ada', label: 'Ada Lovelace' },
+  { value: 'ada', label: 'Ada Lovelace', src: initialsImage('AL') },
   { value: 'alan', label: 'Alan Turing' },
 ]
 </script>
