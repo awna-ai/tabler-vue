@@ -10,7 +10,7 @@ Install the release with pnpm from its git tag:
 pnpm add 'github:awna-ai/tabler-vue#v0.1.0&path:/packages/tabler-vue'
 ```
 
-A release tag is never moved, but you can pin the commit it points at instead of the tag name: `git ls-remote https://github.com/awna-ai/tabler-vue v0.1.0` prints it.
+A release tag is never moved, but you can pin the commit it points at instead of the tag name: `git ls-remote https://github.com/awna-ai/tabler-vue 'v0.1.0^{}'` prints it (the tag is annotated, so the bare name prints the tag object instead).
 
 pnpm builds a package installed from git on your machine, and stops until you allow that build. Allow it in your project's `pnpm-workspace.yaml`, keyed by the commit pnpm resolved (its error message prints the exact key):
 
@@ -19,7 +19,7 @@ allowBuilds:
   'tabler-vue@https://codeload.github.com/awna-ai/tabler-vue/tar.gz/<commit>#path:/packages/tabler-vue': true
 ```
 
-The library needs `vue` 3.5 or later and `@tabler/core` from 1.6.0 up to, but not including, 2. Import Tabler's stylesheet yourself. `imask`, `sortablejs` and `vanilla-calendar-pro` are optional peers, needed only by the components that use them.
+The library needs `vue` 3.5 or a later 3.x and `@tabler/core` from 1.6.0 up to, but not including, 2. Import Tabler's stylesheet yourself. `imask`, `sortablejs` and `vanilla-calendar-pro` are optional peers, needed only by the components that use them.
 
 ## Development
 
