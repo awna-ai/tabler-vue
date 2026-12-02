@@ -1,0 +1,14 @@
+packages:
+  - 'packages/*'
+  - 'docs'
+# Wait a day before installing a newly published release.
+minimumReleaseAge: 1440
+# Fail installs when a dependency build script has not been reviewed.
+strictDepBuilds: true
+# No dependency may run a build script; add a reviewed entry here first.
+allowBuilds:
+  # VitePress uses the packaged esbuild binary without its install script.
+  esbuild: false
+  # imask's runtime (@babel/runtime-corejs3) pulls core-js-pure, whose postinstall prints a funding banner and
+  # writes a marker file in the temp directory.
+  core-js-pure: false

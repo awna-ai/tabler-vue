@@ -1,0 +1,830 @@
+[
+  {
+    "name": "tabler-vue (all exports)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "*"
+    },
+    "ignore": ["vue", "@tabler/core", "vanilla-calendar-pro", "sortablejs", "imask"],
+    "limit": "85 kB"
+  },
+  {
+    "name": "tabler-vue (theme controller)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ createTheme, localStorageTheme, provideTheme, useTheme }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "2 kB"
+  },
+  {
+    "name": "tabler-vue (configuration)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ provideTablerVue, useTablerVue }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "0.9 kB"
+  },
+  {
+    "name": "tabler-vue (TConfigProvider)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TConfigProvider }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "1.45 kB"
+  },
+  {
+    "name": "tabler-vue (TButton)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TButton }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "2 kB"
+  },
+  {
+    "name": "tabler-vue (TBadge)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TBadge }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "2 kB"
+  },
+  {
+    "name": "tabler-vue (TModal)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TModal }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "13 kB"
+  },
+  {
+    "name": "tabler-vue (useModal)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TModalHost, useModal }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "13 kB"
+  },
+  {
+    "name": "tabler-vue (TConfirm)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TConfirm }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "15 kB"
+  },
+  {
+    "name": "tabler-vue (useConfirm)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TConfirmHost, useConfirm }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "15.5 kB"
+  },
+  {
+    "name": "tabler-vue (TOffcanvas)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TOffcanvas }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "14 kB"
+  },
+  {
+    "name": "tabler-vue (TDropdown alone)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TDropdown }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "25.25 kB"
+  },
+  {
+    "name": "tabler-vue (TDropdown)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TDropdown, TDropdownItem, TDropdownHeader, TDropdownDivider }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "26.5 kB"
+  },
+  {
+    "name": "tabler-vue (TRowActions)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TRowActions }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "26.5 kB"
+  },
+  {
+    "name": "tabler-vue (TDropdownPanel)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TDropdownPanel }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "22 kB"
+  },
+  {
+    "name": "tabler-vue (TPagination)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TPagination }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "2.1 kB"
+  },
+  {
+    "name": "tabler-vue (TFilterChips)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TFilterChips }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "25 kB"
+  },
+  {
+    "name": "tabler-vue (TAsyncState)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TAsyncState }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "3 kB"
+  },
+  {
+    "name": "tabler-vue (TTable)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TTable }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "4 kB"
+  },
+  {
+    "name": "tabler-vue (TPageHeader)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TPageHeader }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "1.5 kB"
+  },
+  {
+    "name": "tabler-vue (TPage)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TPage }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "1.75 kB"
+  },
+  {
+    "name": "tabler-vue (TNavbar)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TNavbar }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "24.5 kB"
+  },
+  {
+    "name": "tabler-vue (TSidebar)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TSidebar }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "3.5 kB"
+  },
+  {
+    "name": "tabler-vue (TStatTile)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TStatTile }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "2.2 kB"
+  },
+  {
+    "name": "tabler-vue (TTracking)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TTracking }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "0.7 kB"
+  },
+  {
+    "name": "tabler-vue (TSignal)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TSignal }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "1.3 kB"
+  },
+  {
+    "name": "tabler-vue (TLegend)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TLegend, TLegendList }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "0.9 kB"
+  },
+  {
+    "name": "tabler-vue (TDatagrid)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TDatagrid, TDatagridItem }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "0.4 kB"
+  },
+  {
+    "name": "tabler-vue (TStarRating)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TStarRating }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "1.55 kB"
+  },
+  {
+    "name": "tabler-vue (TBreadcrumb)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TBreadcrumb }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "1.4 kB"
+  },
+  {
+    "name": "tabler-vue (TSteps)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TSteps }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "0.4 kB"
+  },
+  {
+    "name": "tabler-vue (TStep)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TStep }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "0.25 kB"
+  },
+  {
+    "name": "tabler-vue (TProgressSteps)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TProgressSteps }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "1.3 kB"
+  },
+  {
+    "name": "tabler-vue (TTimeline)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TTimeline }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "0.25 kB"
+  },
+  {
+    "name": "tabler-vue (TTimelineItem)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TTimelineItem }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "0.8 kB"
+  },
+  {
+    "name": "tabler-vue (TListGroup)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TListGroup }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "0.25 kB"
+  },
+  {
+    "name": "tabler-vue (TListGroupItem)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TListGroupItem }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "0.8 kB"
+  },
+  {
+    "name": "tabler-vue (TDivider)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TDivider }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "0.4 kB"
+  },
+  {
+    "name": "tabler-vue (TCard)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TCard }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "0.9 kB"
+  },
+  {
+    "name": "tabler-vue (TCardHeader)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TCardHeader }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "0.3 kB"
+  },
+  {
+    "name": "tabler-vue (TCardBody)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TCardBody }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "0.3 kB"
+  },
+  {
+    "name": "tabler-vue (TCardFooter)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TCardFooter }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "0.3 kB"
+  },
+  {
+    "name": "tabler-vue (TCardTitle)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TCardTitle }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "0.5 kB"
+  },
+  {
+    "name": "tabler-vue (TCardActions)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TCardActions }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "0.3 kB"
+  },
+  {
+    "name": "tabler-vue (TRibbon)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TRibbon }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "0.8 kB"
+  },
+  {
+    "name": "tabler-vue (TButtonList)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TButtonList }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "0.3 kB"
+  },
+  {
+    "name": "tabler-vue (TAvatar)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TAvatar }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "1 kB"
+  },
+  {
+    "name": "tabler-vue (TAvatarList)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TAvatarList }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "1.2 kB"
+  },
+  {
+    "name": "tabler-vue (TTag)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TTag }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "1.15 kB"
+  },
+  {
+    "name": "tabler-vue (TTagList)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TTagList }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "0.2 kB"
+  },
+  {
+    "name": "tabler-vue (TStatus)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TStatus }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "0.5 kB"
+  },
+  {
+    "name": "tabler-vue (TStatusDot)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TStatusDot }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "0.5 kB"
+  },
+  {
+    "name": "tabler-vue (TAlert)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TAlert }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "1.5 kB"
+  },
+  {
+    "name": "tabler-vue (TSpinner)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TSpinner }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "1.3 kB"
+  },
+  {
+    "name": "tabler-vue (TProgress)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TProgress }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "1.6 kB"
+  },
+  {
+    "name": "tabler-vue (TPlaceholder)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TPlaceholder }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "0.6 kB"
+  },
+  {
+    "name": "tabler-vue (TEmpty)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TEmpty }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "1.2 kB"
+  },
+  {
+    "name": "tabler-vue (TCarousel)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TCarousel }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "3.5 kB"
+  },
+  {
+    "name": "tabler-vue (TToast)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TToast }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "2.5 kB"
+  },
+  {
+    "name": "tabler-vue (TToastHost)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TToastHost }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "3.05 kB"
+  },
+  {
+    "name": "tabler-vue (TAccordion)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TAccordion }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "6.5 kB"
+  },
+  {
+    "name": "tabler-vue (TCollapse)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TCollapse }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "3 kB"
+  },
+  {
+    "name": "tabler-vue (TTabs)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TTabs }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "6.5 kB"
+  },
+  {
+    "name": "tabler-vue (TSegmentedControl)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TSegmentedControl }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "4.5 kB"
+  },
+  {
+    "name": "tabler-vue (TFormField)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TFormField }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "3 kB"
+  },
+  {
+    "name": "tabler-vue (TInput)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TInput }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "3 kB"
+  },
+  {
+    "name": "tabler-vue (TTextarea)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TTextarea }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "3 kB"
+  },
+  {
+    "name": "tabler-vue (TCheck)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TCheck }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "3 kB"
+  },
+  {
+    "name": "tabler-vue (TRadio)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TRadio }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "3 kB"
+  },
+  {
+    "name": "tabler-vue (TSelect)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TSelect }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "3 kB"
+  },
+  {
+    "name": "tabler-vue (TSelectGroup)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TSelectGroup }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "3 kB"
+  },
+  {
+    "name": "tabler-vue (TInputGroup)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TInputGroup }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "3 kB"
+  },
+  {
+    "name": "tabler-vue (TInputGroupText)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TInputGroupText }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "3 kB"
+  },
+  {
+    "name": "tabler-vue (TRange)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TRange }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "3 kB"
+  },
+  {
+    "name": "tabler-vue (TImageCheck)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TImageCheck }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "3 kB"
+  },
+  {
+    "name": "tabler-vue (TColorInput)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TColorInput }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "3 kB"
+  },
+  {
+    "name": "tabler-vue (TFileInput)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TFileInput }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "3 kB"
+  },
+  {
+    "name": "tabler-vue (TSwitch)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TSwitch }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "3 kB"
+  },
+  {
+    "name": "tabler-vue (TNavOverflow)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TNavOverflow }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "24.5 kB"
+  },
+  {
+    "name": "tabler-vue (TTooltip)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TTooltip }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "9 kB"
+  },
+  {
+    "name": "tabler-vue (TPopover)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TPopover }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "10 kB"
+  },
+  {
+    "name": "tabler-vue (TSwitchIcon)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TSwitchIcon }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "5.5 kB"
+  },
+  {
+    "name": "tabler-vue (TClipboard)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TClipboard }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "6.5 kB"
+  },
+  {
+    "name": "tabler-vue (TDatepicker)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TDatepicker }"
+    },
+    "ignore": ["vue", "@tabler/core", "vanilla-calendar-pro"],
+    "limit": "14.5 kB"
+  },
+  {
+    "name": "tabler-vue (TSparkline)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TSparkline }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "7.75 kB"
+  },
+  {
+    "name": "tabler-vue (TCountUp)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TCountUp }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "6.5 kB"
+  },
+  {
+    "name": "tabler-vue (TOtpInput)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TOtpInput }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "7.5 kB"
+  },
+  {
+    "name": "tabler-vue (TPasswordStrength)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TPasswordStrength }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "7.25 kB"
+  },
+  {
+    "name": "tabler-vue (vAutosize)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ vAutosize }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "5 kB"
+  },
+  {
+    "name": "tabler-vue (vInputMask)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ vInputMask }"
+    },
+    "ignore": ["vue", "@tabler/core", "imask"],
+    "limit": "5 kB"
+  },
+  {
+    "name": "tabler-vue (useConfetti)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ useConfetti }"
+    },
+    "ignore": ["vue", "@tabler/core"],
+    "limit": "6.5 kB"
+  },
+  {
+    "name": "tabler-vue (TSortable)",
+    "path": "packages/tabler-vue/dist/index.js",
+    "import": {
+      "./packages/tabler-vue/dist/index.js": "{ TSortable }"
+    },
+    "ignore": ["vue", "@tabler/core", "sortablejs"],
+    "limit": "6.5 kB"
+  }
+]

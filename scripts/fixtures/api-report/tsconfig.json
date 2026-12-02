@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "skipLibCheck": true,
+    "paths": {
+      "vue": ["../../../packages/tabler-vue/node_modules/vue"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.vue"]
+}

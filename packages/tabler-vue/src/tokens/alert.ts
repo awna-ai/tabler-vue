@@ -1,0 +1,25 @@
+import type { TablerColor } from './colors.js'
+
+export const alertColors = {
+  primary: 'alert-primary',
+  secondary: 'alert-secondary',
+  success: 'alert-success',
+  info: 'alert-info',
+  warning: 'alert-warning',
+  danger: 'alert-danger',
+  light: 'alert-light',
+  dark: 'alert-dark',
+  muted: 'alert-muted',
+  blue: 'alert-blue',
+  azure: 'alert-azure',
+  indigo: 'alert-indigo',
+  purple: 'alert-purple',
+  pink: 'alert-pink',
+  red: 'alert-red',
+  orange: 'alert-orange',
+  yellow: 'alert-yellow',
+  lime: 'alert-lime',
+  green: 'alert-green',
+  teal: 'alert-teal',
+  cyan: 'alert-cyan',
+} as const satisfies Record<TablerColor, string>

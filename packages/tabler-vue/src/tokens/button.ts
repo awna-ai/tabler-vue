@@ -1,0 +1,87 @@
+import type { TablerColor } from './colors.js'
+import type { TablerSize } from './sizes.js'
+
+export type ButtonVariant = 'solid' | 'outline' | 'ghost'
+
+export const buttonColors = {
+  solid: {
+    primary: 'btn-primary',
+    secondary: 'btn-secondary',
+    success: 'btn-success',
+    info: 'btn-info',
+    warning: 'btn-warning',
+    danger: 'btn-danger',
+    light: 'btn-light',
+    dark: 'btn-dark',
+    muted: 'btn-muted',
+    blue: 'btn-blue',
+    azure: 'btn-azure',
+    indigo: 'btn-indigo',
+    purple: 'btn-purple',
+    pink: 'btn-pink',
+    red: 'btn-red',
+    orange: 'btn-orange',
+    yellow: 'btn-yellow',
+    lime: 'btn-lime',
+    green: 'btn-green',
+    teal: 'btn-teal',
+    cyan: 'btn-cyan',
+  },
+  outline: {
+    primary: 'btn-outline-primary',
+    secondary: 'btn-outline-secondary',
+    success: 'btn-outline-success',
+    info: 'btn-outline-info',
+    warning: 'btn-outline-warning',
+    danger: 'btn-outline-danger',
+    light: 'btn-outline-light',
+    dark: 'btn-outline-dark',
+    muted: 'btn-outline-muted',
+    blue: 'btn-outline-blue',
+    azure: 'btn-outline-azure',
+    indigo: 'btn-outline-indigo',
+    purple: 'btn-outline-purple',
+    pink: 'btn-outline-pink',
+    red: 'btn-outline-red',
+    orange: 'btn-outline-orange',
+    yellow: 'btn-outline-yellow',
+    lime: 'btn-outline-lime',
+    green: 'btn-outline-green',
+    teal: 'btn-outline-teal',
+    cyan: 'btn-outline-cyan',
+  },
+  ghost: {
+    primary: 'btn-ghost-primary',
+    secondary: 'btn-ghost-secondary',
+    success: 'btn-ghost-success',
+    info: 'btn-ghost-info',
+    warning: 'btn-ghost-warning',
+    danger: 'btn-ghost-danger',
+    light: 'btn-ghost-light',
+    dark: 'btn-ghost-dark',
+    muted: 'btn-ghost-muted',
+    blue: 'btn-ghost-blue',
+    azure: 'btn-ghost-azure',
+    indigo: 'btn-ghost-indigo',
+    purple: 'btn-ghost-purple',
+    pink: 'btn-ghost-pink',
+    red: 'btn-ghost-red',
+    orange: 'btn-ghost-orange',
+    yellow: 'btn-ghost-yellow',
+    lime: 'btn-ghost-lime',
+    green: 'btn-ghost-green',
+    teal: 'btn-ghost-teal',
+    cyan: 'btn-ghost-cyan',
+  },
+} as const satisfies Record<ButtonVariant, Record<TablerColor, string>>
+
+export const buttonSizes = {
+  sm: 'btn-sm',
+  md: '',
+  lg: 'btn-lg',
+} as const satisfies Record<TablerSize, string>
+
+export const buttonShapes = {
+  pill: 'btn-pill',
+  square: 'btn-square',
+} as const satisfies Record<'pill' | 'square', string>

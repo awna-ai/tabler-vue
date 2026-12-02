@@ -1,0 +1,24 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    groups:
+      tabler-patches:
+        patterns: ['@tabler/*']
+        update-types: [patch]
+    ignore:
+      # The alias pins the lowest supported @tabler/core for the class contract and the CI `min` leg.
+      - dependency-name: tabler-core-min
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    groups:
+      actions:
+        patterns: ['*']

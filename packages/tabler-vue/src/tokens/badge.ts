@@ -1,0 +1,86 @@
+import type { TablerColor } from './colors.js'
+import type { TablerSize } from './sizes.js'
+
+export type BadgeVariant = 'solid' | 'light' | 'outline'
+
+export const badgeColors = {
+  solid: {
+    primary: 'bg-primary text-primary-fg',
+    secondary: 'bg-secondary text-secondary-fg',
+    success: 'bg-success text-success-fg',
+    info: 'bg-info text-info-fg',
+    warning: 'bg-warning text-warning-fg',
+    danger: 'bg-danger text-danger-fg',
+    light: 'bg-light text-light-fg',
+    dark: 'bg-dark text-dark-fg',
+    muted: 'bg-muted text-muted-fg',
+    blue: 'bg-blue text-blue-fg',
+    azure: 'bg-azure text-azure-fg',
+    indigo: 'bg-indigo text-indigo-fg',
+    purple: 'bg-purple text-purple-fg',
+    pink: 'bg-pink text-pink-fg',
+    red: 'bg-red text-red-fg',
+    orange: 'bg-orange text-orange-fg',
+    yellow: 'bg-yellow text-yellow-fg',
+    lime: 'bg-lime text-lime-fg',
+    green: 'bg-green text-green-fg',
+    teal: 'bg-teal text-teal-fg',
+    cyan: 'bg-cyan text-cyan-fg',
+  },
+  light: {
+    primary: 'bg-primary-lt',
+    secondary: 'bg-secondary-lt',
+    success: 'bg-success-lt',
+    info: 'bg-info-lt',
+    warning: 'bg-warning-lt',
+    danger: 'bg-danger-lt',
+    light: 'bg-light-lt',
+    dark: 'bg-dark-lt',
+    muted: 'bg-muted-lt',
+    blue: 'bg-blue-lt',
+    azure: 'bg-azure-lt',
+    indigo: 'bg-indigo-lt',
+    purple: 'bg-purple-lt',
+    pink: 'bg-pink-lt',
+    red: 'bg-red-lt',
+    orange: 'bg-orange-lt',
+    yellow: 'bg-yellow-lt',
+    lime: 'bg-lime-lt',
+    green: 'bg-green-lt',
+    teal: 'bg-teal-lt',
+    cyan: 'bg-cyan-lt',
+  },
+  outline: {
+    primary: 'text-primary',
+    secondary: 'text-secondary',
+    success: 'text-success',
+    info: 'text-info',
+    warning: 'text-warning',
+    danger: 'text-danger',
+    light: 'text-light',
+    dark: 'text-dark',
+    muted: 'text-muted',
+    blue: 'text-blue',
+    azure: 'text-azure',
+    indigo: 'text-indigo',
+    purple: 'text-purple',
+    pink: 'text-pink',
+    red: 'text-red',
+    orange: 'text-orange',
+    yellow: 'text-yellow',
+    lime: 'text-lime',
+    green: 'text-green',
+    teal: 'text-teal',
+    cyan: 'text-cyan',
+  },
+} as const satisfies Record<BadgeVariant, Record<TablerColor, string>>
+
+export const badgeSizes = {
+  sm: 'badge-sm',
+  md: '',
+  lg: 'badge-lg',
+} as const satisfies Record<TablerSize, string>
+
+export const badgeShapes = {
+  pill: 'badge-pill',
+} as const satisfies Record<'pill', string>

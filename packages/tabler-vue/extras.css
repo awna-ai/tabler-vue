@@ -1,0 +1,222 @@
+/* Optional gap CSS. Every rule carries its reason; importing this file alone changes nothing. */
+/* RGB companion variables stay unchanged: badges and buttons do not read them. */
+
+/* Reapply scheme-dependent tokens at theme boundaries that redeclare the palette. */
+.tv-contrast-aa,
+[data-bs-theme].tv-contrast-aa,
+[data-theme].tv-contrast-aa,
+.theme-dark.tv-contrast-aa,
+.tv-contrast-aa [data-bs-theme],
+.tv-contrast-aa [data-theme],
+.tv-contrast-aa .theme-dark {
+  /* primary, light: gradient on 1.6.0 tertiary/body (3.90:1) -> gradient on 1.6.0 tertiary/body (4.60:1); dark: active 1.6.0 on 1.7.5 tertiary/card (2.49:1) -> active 1.6.0 on 1.7.5 tertiary/card (4.60:1). */
+  --tblr-primary: light-dark(oklch(49.9908% 0.1601925 254.2deg), oklch(72.812% 0.1436975 254.2deg));
+  --tblr-primary-fg: light-dark(var(--tblr-light), oklch(20.46% 0 0deg));
+  --tblr-primary-darken: light-dark(oklch(43.9908% 0.1601925 254.2deg), oklch(66.812% 0.1436975 254.2deg));
+  --tblr-primary-lt: light-dark(
+    color-mix(in oklab, oklch(49.9908% 0.1601925 254.2deg) 10%, transparent),
+    color-mix(in oklab, oklch(72.812% 0.1436975 254.2deg) 10%, transparent)
+  );
+  /* secondary, light: gradient on 1.6.0 tertiary/body (3.59:1) -> gradient on 1.6.0 tertiary/body (4.60:1); dark: gradient on 1.6.0 tertiary/body (2.12:1) -> light on 1.7.5 tertiary/card (4.60:1). */
+  --tblr-secondary: light-dark(oklch(48.5223% 0 0deg), oklch(71.8698% 0 0deg));
+  --tblr-secondary-fg: light-dark(var(--tblr-light), oklch(20.46% 0 0deg));
+  --tblr-secondary-darken: light-dark(oklch(42.5223% 0 0deg), oklch(65.8698% 0 0deg));
+  --tblr-secondary-lt: light-dark(
+    color-mix(in oklab, oklch(48.5223% 0 0deg) 10%, transparent),
+    color-mix(in oklab, oklch(71.8698% 0 0deg) 10%, transparent)
+  );
+  /* success, light: light on 1.7.5 tertiary/body (2.31:1) -> gradient on 1.6.0 tertiary/body (4.60:1); dark: gradient on 1.6.0 tertiary/body (2.33:1) -> light on 1.7.5 tertiary/card (4.60:1). */
+  --tblr-success: light-dark(oklch(48.1015% 0.149392 145.43deg), oklch(69.5245% 0.1885 145.43deg));
+  --tblr-success-fg: light-dark(var(--tblr-light), oklch(20.46% 0 0deg));
+  --tblr-success-darken: light-dark(oklch(42.1015% 0.149392 145.43deg), oklch(63.5245% 0.1885 145.43deg));
+  --tblr-success-lt: light-dark(
+    color-mix(in oklab, oklch(48.1015% 0.149392 145.43deg) 10%, transparent),
+    color-mix(in oklab, oklch(69.5245% 0.1885 145.43deg) 10%, transparent)
+  );
+  /* info, light: gradient on 1.6.0 tertiary/body (2.53:1) -> gradient on 1.6.0 tertiary/body (4.60:1); dark: gradient on 1.6.0 tertiary/body (2.53:1) -> light on 1.7.5 tertiary/card (4.60:1). */
+  --tblr-info: light-dark(oklch(49.4359% 0.1294374 246.81deg), oklch(71.3828% 0.1358 246.81deg));
+  --tblr-info-fg: light-dark(var(--tblr-light), oklch(20.46% 0 0deg));
+  --tblr-info-darken: light-dark(oklch(43.4359% 0.1294374 246.81deg), oklch(65.3828% 0.1358 246.81deg));
+  --tblr-info-lt: light-dark(
+    color-mix(in oklab, oklch(49.4359% 0.1294374 246.81deg) 10%, transparent),
+    color-mix(in oklab, oklch(71.3828% 0.1358 246.81deg) 10%, transparent)
+  );
+  /* warning, light: light on 1.7.5 tertiary/body (1.83:1) -> gradient on 1.6.0 tertiary/body (4.60:1); dark: gradient on 1.6.0 tertiary/body (1.87:1) -> light on 1.7.5 tertiary/card (5.33:1). */
+  --tblr-warning: light-dark(oklch(49.5771% 0.1067456 71.02deg), oklch(77.02% 0.1658 71.02deg));
+  --tblr-warning-fg: light-dark(var(--tblr-light), oklch(20.46% 0 0deg));
+  --tblr-warning-darken: light-dark(oklch(43.5771% 0.1067456 71.02deg), oklch(71.02% 0.1658 71.02deg));
+  --tblr-warning-lt: light-dark(
+    color-mix(in oklab, oklch(49.5771% 0.1067456 71.02deg) 10%, transparent),
+    color-mix(in oklab, oklch(77.02% 0.1658 71.02deg) 10%, transparent)
+  );
+  /* danger, light: light on 1.7.5 tertiary/body (3.74:1) -> light on 1.7.5 tertiary/body (4.60:1); dark: light on 1.7.5 tertiary/card (2.73:1) -> light on 1.7.5 tertiary/card (4.60:1). */
+  --tblr-danger: light-dark(oklch(52.9264% 0.1941 25.59deg), oklch(73.3152% 0.1636602 25.59deg));
+  --tblr-danger-fg: light-dark(var(--tblr-light), oklch(20.46% 0 0deg));
+  --tblr-danger-darken: light-dark(oklch(46.9264% 0.1941 25.59deg), oklch(67.3152% 0.1636602 25.59deg));
+  --tblr-danger-lt: light-dark(
+    color-mix(in oklab, oklch(52.9264% 0.1941 25.59deg) 10%, transparent),
+    color-mix(in oklab, oklch(73.3152% 0.1636602 25.59deg) 10%, transparent)
+  );
+  /* muted, light: gradient on 1.6.0 tertiary/body (3.59:1) -> gradient on 1.6.0 tertiary/body (4.60:1); dark: light on 1.7.5 tertiary/card (2.60:1) -> light on 1.7.5 tertiary/card (4.60:1). */
+  --tblr-muted: light-dark(oklch(48.5223% 0 0deg), oklch(71.8698% 0 0deg));
+  --tblr-muted-fg: light-dark(var(--tblr-light), oklch(20.46% 0 0deg));
+  --tblr-muted-darken: light-dark(oklch(42.5223% 0 0deg), oklch(65.8698% 0 0deg));
+  --tblr-muted-lt: light-dark(
+    color-mix(in oklab, oklch(48.5223% 0 0deg) 10%, transparent),
+    color-mix(in oklab, oklch(71.8698% 0 0deg) 10%, transparent)
+  );
+  /* blue, light: gradient on 1.6.0 tertiary/body (3.90:1) -> gradient on 1.6.0 tertiary/body (4.60:1); dark: light on 1.7.5 tertiary/card (2.53:1) -> light on 1.7.5 tertiary/card (4.60:1). */
+  --tblr-blue: light-dark(oklch(49.9908% 0.1601925 254.2deg), oklch(71.6771% 0.1503495 254.2deg));
+  --tblr-blue-fg: light-dark(var(--tblr-light), oklch(20.46% 0 0deg));
+  --tblr-blue-darken: light-dark(oklch(43.9908% 0.1601925 254.2deg), oklch(65.6771% 0.1503495 254.2deg));
+  --tblr-blue-lt: light-dark(
+    color-mix(in oklab, oklch(49.9908% 0.1601925 254.2deg) 10%, transparent),
+    color-mix(in oklab, oklch(71.6771% 0.1503495 254.2deg) 10%, transparent)
+  );
+  /* azure, light: gradient on 1.6.0 tertiary/body (2.53:1) -> gradient on 1.6.0 tertiary/body (4.60:1); dark: gradient on 1.6.0 tertiary/body (2.53:1) -> light on 1.7.5 tertiary/card (4.60:1). */
+  --tblr-azure: light-dark(oklch(49.4359% 0.1294374 246.81deg), oklch(71.3828% 0.1358 246.81deg));
+  --tblr-azure-fg: light-dark(var(--tblr-light), oklch(20.46% 0 0deg));
+  --tblr-azure-darken: light-dark(oklch(43.4359% 0.1294374 246.81deg), oklch(65.3828% 0.1358 246.81deg));
+  --tblr-azure-lt: light-dark(
+    color-mix(in oklab, oklch(49.4359% 0.1294374 246.81deg) 10%, transparent),
+    color-mix(in oklab, oklch(71.3828% 0.1358 246.81deg) 10%, transparent)
+  );
+  /* indigo, light: gradient on 1.6.0 tertiary/body (3.85:1) -> gradient on 1.6.0 tertiary/body (4.60:1); dark: light on 1.7.5 tertiary/card (2.52:1) -> light on 1.7.5 tertiary/card (4.60:1). */
+  --tblr-indigo: light-dark(oklch(50.919% 0.2082 268.35deg), oklch(72.2351% 0.1433122 268.35deg));
+  --tblr-indigo-fg: light-dark(var(--tblr-light), oklch(20.46% 0 0deg));
+  --tblr-indigo-darken: light-dark(oklch(44.919% 0.2082 268.35deg), oklch(66.2351% 0.1433122 268.35deg));
+  --tblr-indigo-lt: light-dark(
+    color-mix(in oklab, oklch(50.919% 0.2082 268.35deg) 10%, transparent),
+    color-mix(in oklab, oklch(72.2351% 0.1433122 268.35deg) 10%, transparent)
+  );
+  /* purple, light: gradient on 1.6.0 tertiary/body (3.84:1) -> gradient on 1.6.0 tertiary/body (4.60:1); dark: light on 1.7.5 tertiary/card (2.61:1) -> light on 1.7.5 tertiary/card (4.60:1). */
+  --tblr-purple: light-dark(oklch(53.1972% 0.2186 319.15deg), oklch(74.0765% 0.2152635 319.15deg));
+  --tblr-purple-fg: light-dark(var(--tblr-light), oklch(20.46% 0 0deg));
+  --tblr-purple-darken: light-dark(oklch(47.1972% 0.2186 319.15deg), oklch(68.0765% 0.2152635 319.15deg));
+  --tblr-purple-lt: light-dark(
+    color-mix(in oklab, oklch(53.1972% 0.2186 319.15deg) 10%, transparent),
+    color-mix(in oklab, oklch(74.0765% 0.2152635 319.15deg) 10%, transparent)
+  );
+  /* pink, light: light on 1.7.5 tertiary/body (3.70:1) -> light on 1.7.5 tertiary/body (4.60:1); dark: light on 1.7.5 tertiary/card (2.76:1) -> light on 1.7.5 tertiary/card (4.60:1). */
+  --tblr-pink: light-dark(oklch(53.1128% 0.201 5.25deg), oklch(73.5833% 0.1707324 5.25deg));
+  --tblr-pink-fg: light-dark(var(--tblr-light), oklch(20.46% 0 0deg));
+  --tblr-pink-darken: light-dark(oklch(47.1128% 0.201 5.25deg), oklch(67.5833% 0.1707324 5.25deg));
+  --tblr-pink-lt: light-dark(
+    color-mix(in oklab, oklch(53.1128% 0.201 5.25deg) 10%, transparent),
+    color-mix(in oklab, oklch(73.5833% 0.1707324 5.25deg) 10%, transparent)
+  );
+  /* red, light: light on 1.7.5 tertiary/body (3.74:1) -> light on 1.7.5 tertiary/body (4.60:1); dark: light on 1.7.5 tertiary/card (2.73:1) -> light on 1.7.5 tertiary/card (4.60:1). */
+  --tblr-red: light-dark(oklch(52.9264% 0.1941 25.59deg), oklch(73.3152% 0.1636602 25.59deg));
+  --tblr-red-fg: light-dark(var(--tblr-light), oklch(20.46% 0 0deg));
+  --tblr-red-darken: light-dark(oklch(46.9264% 0.1941 25.59deg), oklch(67.3152% 0.1636602 25.59deg));
+  --tblr-red-lt: light-dark(
+    color-mix(in oklab, oklch(52.9264% 0.1941 25.59deg) 10%, transparent),
+    color-mix(in oklab, oklch(73.3152% 0.1636602 25.59deg) 10%, transparent)
+  );
+  /* orange, light: light on 1.7.5 tertiary/body (2.52:1) -> gradient on 1.6.0 tertiary/body (4.60:1); dark: gradient on 1.6.0 tertiary/body (2.59:1) -> light on 1.7.5 tertiary/card (4.60:1). */
+  --tblr-orange: light-dark(oklch(51.2872% 0.1477186 44.57deg), oklch(73.0612% 0.1756188 44.57deg));
+  --tblr-orange-fg: light-dark(var(--tblr-light), oklch(20.46% 0 0deg));
+  --tblr-orange-darken: light-dark(oklch(45.2872% 0.1477186 44.57deg), oklch(67.0612% 0.1756188 44.57deg));
+  --tblr-orange-lt: light-dark(
+    color-mix(in oklab, oklch(51.2872% 0.1477186 44.57deg) 10%, transparent),
+    color-mix(in oklab, oklch(73.0612% 0.1756188 44.57deg) 10%, transparent)
+  );
+  /* yellow, light: light on 1.7.5 tertiary/body (1.83:1) -> gradient on 1.6.0 tertiary/body (4.60:1); dark: gradient on 1.6.0 tertiary/body (1.87:1) -> light on 1.7.5 tertiary/card (5.33:1). */
+  --tblr-yellow: light-dark(oklch(49.5771% 0.1067456 71.02deg), oklch(77.02% 0.1658 71.02deg));
+  --tblr-yellow-fg: light-dark(var(--tblr-light), oklch(20.46% 0 0deg));
+  --tblr-yellow-darken: light-dark(oklch(43.5771% 0.1067456 71.02deg), oklch(71.02% 0.1658 71.02deg));
+  --tblr-yellow-lt: light-dark(
+    color-mix(in oklab, oklch(49.5771% 0.1067456 71.02deg) 10%, transparent),
+    color-mix(in oklab, oklch(77.02% 0.1658 71.02deg) 10%, transparent)
+  );
+  /* lime, light: light on 1.7.5 tertiary/body (2.08:1) -> gradient on 1.6.0 tertiary/body (4.60:1); dark: gradient on 1.6.0 tertiary/body (2.09:1) -> light on 1.7.5 tertiary/card (4.73:1). */
+  --tblr-lime: light-dark(oklch(47.9381% 0.1320895 131.53deg), oklch(70.99% 0.1897 131.53deg));
+  --tblr-lime-fg: light-dark(var(--tblr-light), oklch(20.46% 0 0deg));
+  --tblr-lime-darken: light-dark(oklch(41.9381% 0.1320895 131.53deg), oklch(64.99% 0.1897 131.53deg));
+  --tblr-lime-lt: light-dark(
+    color-mix(in oklab, oklch(47.9381% 0.1320895 131.53deg) 10%, transparent),
+    color-mix(in oklab, oklch(70.99% 0.1897 131.53deg) 10%, transparent)
+  );
+  /* green, light: light on 1.7.5 tertiary/body (2.31:1) -> gradient on 1.6.0 tertiary/body (4.60:1); dark: gradient on 1.6.0 tertiary/body (2.33:1) -> light on 1.7.5 tertiary/card (4.60:1). */
+  --tblr-green: light-dark(oklch(48.1015% 0.149392 145.43deg), oklch(69.5245% 0.1885 145.43deg));
+  --tblr-green-fg: light-dark(var(--tblr-light), oklch(20.46% 0 0deg));
+  --tblr-green-darken: light-dark(oklch(42.1015% 0.149392 145.43deg), oklch(63.5245% 0.1885 145.43deg));
+  --tblr-green-lt: light-dark(
+    color-mix(in oklab, oklch(48.1015% 0.149392 145.43deg) 10%, transparent),
+    color-mix(in oklab, oklch(69.5245% 0.1885 145.43deg) 10%, transparent)
+  );
+  /* teal, light: light on 1.7.5 tertiary/body (2.59:1) -> gradient on 1.6.0 tertiary/body (4.60:1); dark: gradient on 1.6.0 tertiary/body (2.61:1) -> light on 1.7.5 tertiary/card (4.60:1). */
+  --tblr-teal: light-dark(oklch(48.1792% 0.1016983 164.7deg), oklch(69.825% 0.1338 164.7deg));
+  --tblr-teal-fg: light-dark(var(--tblr-light), oklch(20.46% 0 0deg));
+  --tblr-teal-darken: light-dark(oklch(42.1792% 0.1016983 164.7deg), oklch(63.825% 0.1338 164.7deg));
+  --tblr-teal-lt: light-dark(
+    color-mix(in oklab, oklch(48.1792% 0.1016983 164.7deg) 10%, transparent),
+    color-mix(in oklab, oklch(69.825% 0.1338 164.7deg) 10%, transparent)
+  );
+  /* cyan, light: light on 1.7.5 tertiary/body (2.54:1) -> gradient on 1.6.0 tertiary/body (4.60:1); dark: gradient on 1.6.0 tertiary/body (2.55:1) -> light on 1.7.5 tertiary/card (4.60:1). */
+  --tblr-cyan: light-dark(oklch(48.6103% 0.0847578 212.17deg), oklch(70.4588% 0.1105 212.17deg));
+  --tblr-cyan-fg: light-dark(var(--tblr-light), oklch(20.46% 0 0deg));
+  --tblr-cyan-darken: light-dark(oklch(42.6103% 0.0847578 212.17deg), oklch(64.4588% 0.1105 212.17deg));
+  --tblr-cyan-lt: light-dark(
+    color-mix(in oklab, oklch(48.6103% 0.0847578 212.17deg) 10%, transparent),
+    color-mix(in oklab, oklch(70.4588% 0.1105 212.17deg) 10%, transparent)
+  );
+}
+
+/* light outline: light on 1.6.0 tertiary/body (1.00:1) -> outline on 1.7.5 tertiary/body (4.60:1); keep variant hover colors. */
+.tv-contrast-aa .btn-outline-light {
+  --tblr-btn-color: light-dark(oklch(54.2895% 0 0deg), var(--tblr-btn-variant));
+  --tblr-btn-border-color: light-dark(oklch(54.2895% 0 0deg), var(--tblr-btn-variant));
+}
+
+/* light ghost: light on 1.6.0 tertiary/body (1.00:1) -> outline on 1.7.5 tertiary/body (4.60:1); keep variant hover colors. */
+.tv-contrast-aa .btn-ghost-light {
+  --tblr-btn-color: light-dark(oklch(54.2895% 0 0deg), var(--tblr-btn-variant));
+}
+
+/* light outline badge: light on 1.6.0 tertiary/body (1.00:1) -> outline on 1.7.5 tertiary/body (4.60:1); keep utility opacity. */
+.tv-contrast-aa .badge.badge-outline.text-light {
+  color: color-mix(
+    in oklab,
+    light-dark(oklch(54.2895% 0 0deg), var(--tblr-light)) calc(var(--tblr-text-opacity) * 100%),
+    transparent
+  ) !important;
+}
+
+/* light light badge: light on 1.6.0 tertiary/body (1.00:1) -> outline on 1.7.5 tertiary/body (4.60:1); keep utility opacity. */
+.tv-contrast-aa .badge.bg-light-lt {
+  color: color-mix(
+    in oklab,
+    light-dark(oklch(54.2895% 0 0deg), var(--tblr-light)) calc(var(--tblr-text-opacity, 1) * 100%),
+    transparent
+  ) !important;
+}
+
+/* dark outline: light on 1.6.0 tertiary/body (1.00:1) -> outline on 1.7.5 tertiary/card (4.60:1); keep variant hover colors. */
+.tv-contrast-aa .btn-outline-dark {
+  --tblr-btn-color: light-dark(var(--tblr-btn-variant), oklch(67.2288% 0 0deg));
+  --tblr-btn-border-color: light-dark(var(--tblr-btn-variant), oklch(67.2288% 0 0deg));
+}
+
+/* dark ghost: light on 1.6.0 tertiary/body (1.00:1) -> outline on 1.7.5 tertiary/card (4.60:1); keep variant hover colors. */
+.tv-contrast-aa .btn-ghost-dark {
+  --tblr-btn-color: light-dark(var(--tblr-btn-variant), oklch(67.2288% 0 0deg));
+}
+
+/* dark outline badge: light on 1.6.0 tertiary/body (1.00:1) -> outline on 1.7.5 tertiary/card (4.60:1); keep utility opacity. */
+.tv-contrast-aa .badge.badge-outline.text-dark {
+  color: color-mix(
+    in oklab,
+    light-dark(var(--tblr-dark), oklch(67.2288% 0 0deg)) calc(var(--tblr-text-opacity) * 100%),
+    transparent
+  ) !important;
+}
+
+/* dark light badge: light on 1.6.0 tertiary/body (1.00:1) -> outline on 1.7.5 tertiary/card (4.60:1); keep utility opacity. */
+.tv-contrast-aa .badge.bg-dark-lt {
+  color: color-mix(
+    in oklab,
+    light-dark(var(--tblr-dark), oklch(67.2288% 0 0deg)) calc(var(--tblr-text-opacity, 1) * 100%),
+    transparent
+  ) !important;
+}

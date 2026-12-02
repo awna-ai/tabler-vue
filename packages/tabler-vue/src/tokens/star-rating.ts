@@ -1,0 +1,25 @@
+import type { TablerColor } from './colors.js'
+
+export const starRatingColors = {
+  primary: 'text-primary',
+  secondary: 'text-secondary',
+  success: 'text-success',
+  info: 'text-info',
+  warning: 'text-warning',
+  danger: 'text-danger',
+  light: 'text-light',
+  dark: 'text-dark',
+  muted: 'text-muted',
+  blue: 'text-blue',
+  azure: 'text-azure',
+  indigo: 'text-indigo',
+  purple: 'text-purple',
+  pink: 'text-pink',
+  red: 'text-red',
+  orange: 'text-orange',
+  yellow: 'text-yellow',
+  lime: 'text-lime',
+  green: 'text-green',
+  teal: 'text-teal',
+  cyan: 'text-cyan',
+} as const satisfies Record<TablerColor, string>

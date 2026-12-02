@@ -1,0 +1,64 @@
+{
+  "name": "tabler-vue",
+  "version": "0.0.0",
+  "description": "An unofficial Vue 3 component library for Tabler.",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "license": "MIT",
+  "private": true,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./extras.css": "./extras.css"
+  },
+  "peerDependencies": {
+    "@tabler/core": ">=1.6.0 <2",
+    "imask": "^7.6.1",
+    "sortablejs": "^1.15.0",
+    "vanilla-calendar-pro": "^3.3.2",
+    "vue": "^3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "imask": {
+      "optional": true
+    },
+    "sortablejs": {
+      "optional": true
+    },
+    "vanilla-calendar-pro": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@tabler/core": "^1.7.5",
+    "@types/sortablejs": "^1.15.9",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "imask": "^7.6.1",
+    "sortablejs": "^1.15.7",
+    "typescript": "~6.0.3",
+    "vanilla-calendar-pro": "^3.4.1",
+    "vite": "^8.3.8",
+    "vue": "^3.5.46",
+    "vue-tsc": "^3.3.14"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "extras.css",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "scripts": {
+    "build": "vite build && vue-tsc -p tsconfig.build.json && node scripts/fix-vue-declarations.js",
+    "prepare": "pnpm run build"
+  },
+  "dependencies": {
+    "@floating-ui/vue": "^2.0.1",
+    "reka-ui": "^2.11.0"
+  }
+}

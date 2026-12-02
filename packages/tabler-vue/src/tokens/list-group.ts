@@ -1,0 +1,25 @@
+import type { TablerColor } from './colors.js'
+
+export const listGroupItemColors = {
+  primary: 'list-group-item-primary',
+  secondary: 'list-group-item-secondary',
+  success: 'list-group-item-success',
+  info: 'list-group-item-info',
+  warning: 'list-group-item-warning',
+  danger: 'list-group-item-danger',
+  light: 'list-group-item-light',
+  dark: 'list-group-item-dark',
+  muted: 'list-group-item-muted',
+  blue: 'list-group-item-blue',
+  azure: 'list-group-item-azure',
+  indigo: 'list-group-item-indigo',
+  purple: 'list-group-item-purple',
+  pink: 'list-group-item-pink',
+  red: 'list-group-item-red',
+  orange: 'list-group-item-orange',
+  yellow: 'list-group-item-yellow',
+  lime: 'list-group-item-lime',
+  green: 'list-group-item-green',
+  teal: 'list-group-item-teal',
+  cyan: 'list-group-item-cyan',
+} as const satisfies Record<TablerColor, string>

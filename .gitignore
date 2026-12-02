@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+**/.vitepress/cache/
+**/.vitepress/dist/
+*.tgz
+.DS_Store
+.vitest/
+**/.vitepress/.temp/

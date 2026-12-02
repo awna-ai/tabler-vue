@@ -1,0 +1,302 @@
+{
+  "schema": 1,
+  "components": {
+    "TAccordion": {
+      "pages": ["accordion"]
+    },
+    "TAlert": {
+      "pages": ["alert"]
+    },
+    "TAsyncState": {
+      "pages": ["alert", "empty", "placeholder"]
+    },
+    "TAvatar": {
+      "pages": ["avatar"]
+    },
+    "TAvatarList": {
+      "pages": ["avatar"]
+    },
+    "TBadge": {
+      "pages": ["badge"]
+    },
+    "TBreadcrumb": {
+      "pages": ["breadcrumb"]
+    },
+    "TButton": {
+      "pages": ["button"]
+    },
+    "TButtonList": {
+      "pages": ["button"]
+    },
+    "TCard": {
+      "pages": ["card"]
+    },
+    "TCardActions": {
+      "pages": ["card"]
+    },
+    "TCardBody": {
+      "pages": ["card"]
+    },
+    "TCardFooter": {
+      "pages": ["card"]
+    },
+    "TCardHeader": {
+      "pages": ["card"]
+    },
+    "TCardTitle": {
+      "pages": ["card"]
+    },
+    "TCarousel": {
+      "pages": ["carousel"]
+    },
+    "TCheck": {
+      "pages": [],
+      "why": "A checkbox, alone or in a group; Tabler documents its form controls on its forms pages, not on a component page"
+    },
+    "TClipboard": {
+      "pages": [],
+      "why": "A copy button; Tabler ships its clipboard widget's JavaScript with no component page or classes of its own"
+    },
+    "TCollapse": {
+      "pages": [],
+      "why": "Bootstrap's show-and-hide panel, which Tabler styles but documents on no component page of its own"
+    },
+    "TColorInput": {
+      "pages": [],
+      "why": "Colour swatches; Tabler documents its form controls on its forms pages, not on a component page"
+    },
+    "TConfigProvider": {
+      "pages": [],
+      "why": "Provides library options to its descendants and renders no markup of its own"
+    },
+    "TConfirm": {
+      "pages": ["modal"]
+    },
+    "TConfirmHost": {
+      "pages": ["modal"]
+    },
+    "TCountUp": {
+      "pages": [],
+      "why": "A counting number; Tabler ships its count-up widget's JavaScript with no component page or classes of its own"
+    },
+    "TDatagrid": {
+      "pages": ["datagrid"]
+    },
+    "TDatagridItem": {
+      "pages": ["datagrid"]
+    },
+    "TDatepicker": {
+      "pages": [],
+      "why": "A date field with a calendar popup; Tabler ships its datepicker widget's JavaScript and styles with no component page of its own"
+    },
+    "TDivider": {
+      "pages": ["divider"]
+    },
+    "TDropdown": {
+      "pages": ["dropdown"]
+    },
+    "TDropdownDivider": {
+      "pages": ["dropdown"]
+    },
+    "TDropdownHeader": {
+      "pages": ["dropdown"]
+    },
+    "TDropdownItem": {
+      "pages": ["dropdown"]
+    },
+    "TDropdownPanel": {
+      "pages": ["dropdown"]
+    },
+    "TEmpty": {
+      "pages": ["empty"]
+    },
+    "TFileInput": {
+      "pages": [],
+      "why": "A native file input; Tabler documents its form controls on its forms pages, not on a component page"
+    },
+    "TFilterChips": {
+      "pages": ["tag"]
+    },
+    "TFormField": {
+      "pages": [],
+      "why": "The field wrapper around a form control; Tabler documents its form controls on its forms pages, not on a component page"
+    },
+    "TImageCheck": {
+      "pages": [],
+      "why": "Image checks; Tabler documents its form controls on its forms pages, not on a component page"
+    },
+    "TInput": {
+      "pages": [],
+      "why": "A text input; Tabler documents its form controls on its forms pages, not on a component page"
+    },
+    "TInputGroup": {
+      "pages": [],
+      "why": "An input group; Tabler documents its form controls on its forms pages, not on a component page"
+    },
+    "TInputGroupText": {
+      "pages": [],
+      "why": "The text, icon or link beside an input group's control; Tabler documents its form controls on its forms pages, not on a component page"
+    },
+    "TLegend": {
+      "pages": ["legend"]
+    },
+    "TLegendList": {
+      "pages": ["legend"]
+    },
+    "TListGroup": {
+      "pages": ["list-group"]
+    },
+    "TListGroupItem": {
+      "pages": ["list-group"]
+    },
+    "TModal": {
+      "pages": ["modal"]
+    },
+    "TModalHost": {
+      "pages": ["modal"]
+    },
+    "TNavOverflow": {
+      "pages": [],
+      "why": "A nav row that moves the items that do not fit into a menu; Tabler has no such component"
+    },
+    "TOffcanvas": {
+      "pages": ["offcanvas"]
+    },
+    "TOtpInput": {
+      "pages": [],
+      "why": "A one-time-code input; Tabler documents it with its form elements, not on a component page"
+    },
+    "TNavbar": {
+      "pages": [],
+      "why": "Tabler documents the navbar with its layouts, not on a component page"
+    },
+    "TSidebar": {
+      "pages": [],
+      "why": "Tabler documents the vertical navbar with its layouts, not on a component page"
+    },
+    "TPage": {
+      "pages": [],
+      "why": "Tabler documents the page shell with its layouts, not on a component page"
+    },
+    "TPageHeader": {
+      "pages": [],
+      "why": "Tabler documents the page header with its layouts, not on a component page"
+    },
+    "TPagination": {
+      "pages": ["pagination"]
+    },
+    "TPasswordStrength": {
+      "pages": [],
+      "why": "A password field with a strength meter; Tabler documents it with its form elements, not on a component page"
+    },
+    "TPlaceholder": {
+      "pages": ["placeholder"]
+    },
+    "TPopover": {
+      "pages": ["popover"]
+    },
+    "TProgress": {
+      "pages": ["progress"]
+    },
+    "TProgressSteps": {
+      "pages": ["progress-step"]
+    },
+    "TRadio": {
+      "pages": [],
+      "why": "A radio group; Tabler documents its form controls on its forms pages, not on a component page"
+    },
+    "TRange": {
+      "pages": [],
+      "why": "A range slider; Tabler documents its form controls on its forms pages, not on a component page"
+    },
+    "TRibbon": {
+      "pages": ["ribbon"]
+    },
+    "TRowActions": {
+      "pages": ["dropdown"]
+    },
+    "TSegmentedControl": {
+      "pages": ["segmented-control"]
+    },
+    "TSelect": {
+      "pages": [],
+      "why": "A native select; Tabler documents its form controls on its forms pages, not on a component page"
+    },
+    "TSelectGroup": {
+      "pages": [],
+      "why": "A select group of radios or checkboxes; Tabler documents its form controls on its forms pages, not on a component page"
+    },
+    "TSignal": {
+      "pages": ["signal"]
+    },
+    "TSortable": {
+      "pages": [],
+      "why": "A sortable list; Tabler ships its sortable widget's JavaScript and drag styles with no component page of its own"
+    },
+    "TSparkline": {
+      "pages": ["sparkline"]
+    },
+    "TSpinner": {
+      "pages": ["spinner"]
+    },
+    "TStarRating": {
+      "pages": ["star-rating"]
+    },
+    "TStatTile": {
+      "pages": ["card"]
+    },
+    "TStatus": {
+      "pages": ["status"]
+    },
+    "TStatusDot": {
+      "pages": ["status"]
+    },
+    "TStep": {
+      "pages": ["step"]
+    },
+    "TSteps": {
+      "pages": ["step"]
+    },
+    "TSwitch": {
+      "pages": [],
+      "why": "A switch; Tabler documents its form controls on its forms pages, not on a component page"
+    },
+    "TSwitchIcon": {
+      "pages": ["switch-icon"]
+    },
+    "TTable": {
+      "pages": ["table"]
+    },
+    "TTabs": {
+      "pages": ["tab"]
+    },
+    "TTag": {
+      "pages": ["tag"]
+    },
+    "TTagList": {
+      "pages": ["tag"]
+    },
+    "TTextarea": {
+      "pages": [],
+      "why": "A textarea; Tabler documents its form controls on its forms pages, not on a component page"
+    },
+    "TTimeline": {
+      "pages": ["timeline"]
+    },
+    "TTimelineItem": {
+      "pages": ["timeline"]
+    },
+    "TToast": {
+      "pages": ["toast"]
+    },
+    "TToastHost": {
+      "pages": ["toast"]
+    },
+    "TTooltip": {
+      "pages": ["tooltip"]
+    },
+    "TTracking": {
+      "pages": ["tracking"]
+    }
+  }
+}

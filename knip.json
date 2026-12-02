@@ -1,0 +1,25 @@
+{
+  "$schema": "https://unpkg.com/knip/schema.json",
+  "ignore": ["scripts/fixtures/**"],
+  "workspaces": {
+    ".": {
+      "project": ["**/*.{js,ts,vue}"],
+      "vite": true,
+      "vitest": true,
+      "eslint": true,
+      "vue": true,
+      "size-limit": true,
+      "changesets": true
+    },
+    "packages/tabler-vue": {
+      "project": ["src/**/*.{ts,vue}", "test/**/*.{ts,vue}", "*.js"],
+      "vite": true,
+      "vitest": true,
+      "vue": true
+    },
+    "docs": {
+      "project": [".vitepress/**/*.js", "!.vitepress/cache/**", "!.vitepress/dist/**"],
+      "vitepress": true
+    }
+  }
+}

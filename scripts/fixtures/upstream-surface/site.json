@@ -1,0 +1,7 @@
+{
+  "themeColors": { "primary": "value", "shared": "value" },
+  "colors": { "blue": "value", "shared": "value" },
+  "socialColors": { "social": "value" },
+  "colorsExtra": { "missing": "value", "negated": "value" },
+  "unrelated": { "ignored": "value" }
+}

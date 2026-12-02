@@ -1,0 +1,14 @@
+.widget,
+.widget-label,
+.widget-sm {
+  display: block;
+}
+.widget-social {
+  color: blue;
+}
+.widget-primary {
+  color: red;
+}
+.widget-blue:not(.widget-negated) {
+  color: blue;
+}

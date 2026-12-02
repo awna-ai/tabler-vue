@@ -1,0 +1,25 @@
+import type { TablerColor } from './colors.js'
+
+export const statusColors = {
+  primary: 'status-primary',
+  secondary: 'status-secondary',
+  success: 'status-success',
+  info: 'status-info',
+  warning: 'status-warning',
+  danger: 'status-danger',
+  light: 'status-light',
+  dark: 'status-dark',
+  muted: 'status-muted',
+  blue: 'status-blue',
+  azure: 'status-azure',
+  indigo: 'status-indigo',
+  purple: 'status-purple',
+  pink: 'status-pink',
+  red: 'status-red',
+  orange: 'status-orange',
+  yellow: 'status-yellow',
+  lime: 'status-lime',
+  green: 'status-green',
+  teal: 'status-teal',
+  cyan: 'status-cyan',
+} as const satisfies Record<TablerColor, string>

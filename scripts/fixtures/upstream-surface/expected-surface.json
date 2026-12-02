@@ -1,0 +1,27 @@
+{
+  "schema": 2,
+  "version": "1.6.0",
+  "source": "https://github.com/tabler/tabler/tree/@tabler/core@1.6.0",
+  "colors": ["primary", "shared", "blue", "social", "missing", "negated"],
+  "components": {
+    "widget": {
+      "title": "Widget",
+      "source": "core/scss/ui/_widgets.scss",
+      "entries": [
+        { "group": "component", "class": "widget", "desc": "A fixture component", "default": true },
+        { "group": "part", "class": "widget-label", "desc": "A fixture part", "default": false },
+        {
+          "group": "color",
+          "class": "widget-{color}",
+          "desc": "A fixture palette choice",
+          "default": false,
+          "expands": ["widget-blue", "widget-primary", "widget-social"]
+        },
+        { "group": "size", "class": "widget-sm", "desc": "A small fixture", "default": false },
+        { "group": "size", "class": "widget-{size}", "desc": "Every fixture size", "default": false }
+      ],
+      "classes": ["widget", "widget-blue", "widget-label", "widget-primary", "widget-sm", "widget-social"],
+      "templates": ["widget-{size}"]
+    }
+  }
+}

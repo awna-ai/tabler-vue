@@ -1,0 +1,2634 @@
+{
+  "schema": 1,
+  "exports": {
+    "AccordionToggle": { "kind": "type", "type": "\"chevron\" | \"plus\"" },
+    "AccordionVariant": { "kind": "type", "type": "\"tabs\" | \"flush\"" },
+    "AsyncState": { "kind": "type", "type": "\"loading\" | \"error\" | \"empty\" | \"ready\"" },
+    "AvatarShape": { "kind": "type", "type": "\"square\" | \"circle\"" },
+    "AvatarSize": {
+      "kind": "type",
+      "type": "\"md\" | \"sm\" | \"lg\" | \"xl\" | \"xxs\" | \"xs\" | \"2xl\""
+    },
+    "BadgeVariant": { "kind": "type", "type": "\"solid\" | \"light\" | \"outline\"" },
+    "BreadcrumbItem": {
+      "kind": "interface",
+      "members": [
+        { "name": "disabled", "type": "boolean | undefined", "optional": true },
+        { "name": "href", "type": "string | undefined", "optional": true },
+        { "name": "label", "type": "string", "optional": false }
+      ]
+    },
+    "BreadcrumbSeparator": { "kind": "type", "type": "\"slash\" | \"dots\" | \"arrows\" | \"bullets\"" },
+    "ButtonListAlign": { "kind": "type", "type": "\"start\" | \"end\" | \"center\"" },
+    "ButtonVariant": { "kind": "type", "type": "\"solid\" | \"outline\" | \"ghost\"" },
+    "CardLinkEffect": { "kind": "type", "type": "\"pop\" | \"rotate\"" },
+    "CardStampSize": { "kind": "type", "type": "\"md\" | \"lg\"" },
+    "CardStatusPosition": { "kind": "type", "type": "\"top\" | \"start\" | \"bottom\"" },
+    "CarouselIndicators": { "kind": "type", "type": "\"lines\" | \"none\" | \"dot\" | \"thumb\"" },
+    "ConfettiOptions": {
+      "kind": "interface",
+      "members": [
+        { "name": "colors", "type": "readonly string[] | undefined", "optional": true },
+        { "name": "count", "type": "number | undefined", "optional": true },
+        { "name": "decay", "type": "number | undefined", "optional": true },
+        { "name": "duration", "type": "number | undefined", "optional": true },
+        { "name": "fade", "type": "number | undefined", "optional": true },
+        { "name": "speed", "type": "number | undefined", "optional": true }
+      ]
+    },
+    "ConfirmOptions": {
+      "kind": "interface",
+      "members": [
+        { "name": "cancelLabel", "type": "string", "optional": true },
+        { "name": "confirmLabel", "type": "string", "optional": false },
+        { "name": "message", "type": "string", "optional": true },
+        { "name": "title", "type": "string", "optional": false },
+        {
+          "name": "tone",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\"",
+          "optional": true
+        }
+      ]
+    },
+    "CreateThemeOptions": {
+      "kind": "interface",
+      "members": [
+        { "name": "defaults", "type": "Partial<ThemeState>", "optional": true },
+        { "name": "media", "type": "ThemeMediaQuery", "optional": true },
+        { "name": "mirror", "type": "readonly string[]", "optional": true },
+        { "name": "root", "type": "HTMLElement", "optional": true },
+        { "name": "storage", "type": "ThemeStorage | null", "optional": true }
+      ]
+    },
+    "DividerAlign": { "kind": "type", "type": "\"start\" | \"end\" | \"center\"" },
+    "DropdownAlign": { "kind": "type", "type": "\"start\" | \"end\"" },
+    "FilterClause": {
+      "kind": "interface",
+      "members": [
+        { "name": "field", "type": "string", "optional": false },
+        { "name": "op", "type": "FilterOp", "optional": false },
+        { "name": "value", "type": "string | number", "optional": true },
+        { "name": "value2", "type": "string | number", "optional": true }
+      ]
+    },
+    "FilterField": {
+      "kind": "interface",
+      "members": [
+        { "name": "key", "type": "string", "optional": false },
+        { "name": "label", "type": "string", "optional": false },
+        { "name": "options", "type": "readonly FilterOption[]", "optional": true },
+        { "name": "type", "type": "FilterFieldType", "optional": false }
+      ]
+    },
+    "FilterFieldType": {
+      "kind": "type",
+      "type": "\"number\" | \"text\" | \"date\" | \"enum\" | \"presence\""
+    },
+    "FilterOp": {
+      "kind": "type",
+      "type": "\"contains\" | \"eq\" | \"neq\" | \"gt\" | \"lt\" | \"between\" | \"present\" | \"absent\""
+    },
+    "FilterOption": {
+      "kind": "interface",
+      "members": [
+        { "name": "label", "type": "string", "optional": false },
+        { "name": "value", "type": "string", "optional": false }
+      ]
+    },
+    "HeadingLevel": { "kind": "type", "type": "3 | 2 | 4 | 5 | 6" },
+    "InputMaskConfig": {
+      "kind": "type",
+      "type": "{ mask: unknown; lazy?: boolean; } & Record<string, unknown>"
+    },
+    "InputMaskValue": { "kind": "type", "type": "string | false | InputMaskConfig | null | undefined" },
+    "LegendSize": { "kind": "type", "type": "\"md\" | \"lg\"" },
+    "ModalHandle": {
+      "kind": "interface",
+      "members": [
+        { "name": "close", "type": "(result?: R | undefined) => void", "optional": false },
+        { "name": "result", "type": "Promise<R | undefined>", "optional": false }
+      ]
+    },
+    "ModalOptions": {
+      "kind": "interface",
+      "members": [
+        { "name": "blur", "type": "boolean | undefined", "optional": true },
+        { "name": "centered", "type": "boolean | undefined", "optional": true },
+        { "name": "dismissible", "type": "boolean | undefined", "optional": true },
+        { "name": "footer", "type": "Component | undefined", "optional": true },
+        { "name": "initialFocus", "type": "string | null | undefined", "optional": true },
+        { "name": "props", "type": "Record<string, unknown> | undefined", "optional": true },
+        { "name": "scrollable", "type": "boolean | undefined", "optional": true },
+        {
+          "name": "size",
+          "type": "\"md\" | \"sm\" | \"lg\" | \"xl\" | \"full\" | undefined",
+          "optional": true
+        },
+        {
+          "name": "status",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "optional": true
+        },
+        { "name": "title", "type": "string", "optional": false }
+      ]
+    },
+    "ModalSize": { "kind": "type", "type": "\"md\" | \"sm\" | \"lg\" | \"xl\" | \"full\"" },
+    "NavLinkAttrs": {
+      "kind": "type",
+      "type": "{ 'aria-disabled': true; tabindex: -1; } | { href: string | undefined; 'aria-current': \"page\" | undefined; }"
+    },
+    "NavbarExpand": {
+      "kind": "type",
+      "type": "\"md\" | \"sm\" | \"lg\" | \"xl\" | \"xxl\" | \"always\" | \"never\""
+    },
+    "NavbarTag": { "kind": "type", "type": "\"div\" | \"header\"" },
+    "OffcanvasPlacement": { "kind": "type", "type": "\"top\" | \"start\" | \"bottom\" | \"end\"" },
+    "PageContainer": { "kind": "type", "type": "\"xl\" | \"fluid\"" },
+    "PageHeaderContainer": { "kind": "type", "type": "\"xl\" | \"fluid\"" },
+    "PageHeaderLevel": { "kind": "type", "type": "1 | 3 | 2" },
+    "PageLayout": { "kind": "type", "type": "\"fluid\" | \"boxed\"" },
+    "PlaceholderAnimation": { "kind": "type", "type": "\"glow\" | \"wave\"" },
+    "PlaceholderSize": { "kind": "type", "type": "\"md\" | \"sm\" | \"lg\" | \"xs\"" },
+    "PlaceholderWidth": { "kind": "type", "type": "1 | 3 | 2 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12" },
+    "PopoverPlacement": { "kind": "type", "type": "\"top\" | \"bottom\" | \"right\" | \"left\"" },
+    "ProgressSegment": {
+      "kind": "interface",
+      "members": [
+        { "name": "animated", "type": "boolean", "optional": true },
+        {
+          "name": "color",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\"",
+          "optional": true
+        },
+        { "name": "label", "type": "string", "optional": true },
+        { "name": "striped", "type": "boolean", "optional": true },
+        { "name": "value", "type": "number", "optional": false }
+      ]
+    },
+    "ProgressSize": { "kind": "type", "type": "\"md\" | \"sm\" | \"lg\" | \"xl\"" },
+    "ResolvedThemeMode": { "kind": "type", "type": "\"light\" | \"dark\"" },
+    "RibbonPosition": {
+      "kind": "type",
+      "type": "\"start\" | \"end\" | \"end-bottom\" | \"start-bottom\" | \"top-end\" | \"top-start\""
+    },
+    "RowActionItem": {
+      "kind": "interface",
+      "members": [
+        { "name": "disabled", "type": "boolean", "optional": true },
+        { "name": "hint", "type": "string", "optional": true },
+        { "name": "key", "type": "string", "optional": false },
+        { "name": "label", "type": "string", "optional": false },
+        {
+          "name": "tone",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\"",
+          "optional": true
+        }
+      ]
+    },
+    "SidebarExpand": { "kind": "type", "type": "\"md\" | \"sm\" | \"lg\" | \"xl\" | \"xxl\" | \"always\"" },
+    "SidebarFlag": { "kind": "type", "type": "\"end\"" },
+    "SidebarTag": { "kind": "type", "type": "\"div\" | \"aside\"" },
+    "SignalBars": { "kind": "type", "type": "3 | 2 | 4 | 5" },
+    "SortableVariant": { "kind": "type", "type": "\"plain\" | \"list-group\"" },
+    "SparklineSpot": { "kind": "type", "type": "\"min\" | \"max\" | \"last\"" },
+    "SparklineType": { "kind": "type", "type": "\"circle\" | \"line\" | \"bar\" | \"tristate\"" },
+    "SpinnerSize": { "kind": "type", "type": "\"md\" | \"sm\"" },
+    "SpinnerVariant": { "kind": "type", "type": "\"border\" | \"grow\"" },
+    "StatTileChange": {
+      "kind": "interface",
+      "members": [
+        { "name": "text", "type": "string", "optional": false },
+        {
+          "name": "tone",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\"",
+          "optional": false
+        }
+      ]
+    },
+    "StepsColor": {
+      "kind": "type",
+      "type": "\"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\""
+    },
+    "SwitchIconVariant": {
+      "kind": "type",
+      "type": "\"fade\" | \"flip\" | \"scale\" | \"slide-up\" | \"slide-down\" | \"slide-left\" | \"slide-right\" | \"slide-start\" | \"slide-end\""
+    },
+    "TAccordion": { "kind": "component" },
+    "TAccordionItem": {
+      "kind": "interface",
+      "members": [
+        { "name": "disabled", "type": "boolean | undefined", "optional": true },
+        { "name": "title", "type": "string", "optional": false },
+        { "name": "value", "type": "string", "optional": false }
+      ]
+    },
+    "TAlert": { "kind": "component" },
+    "TAsyncState": { "kind": "component" },
+    "TAvatar": { "kind": "component" },
+    "TAvatarList": { "kind": "component" },
+    "TBadge": { "kind": "component" },
+    "TBreadcrumb": { "kind": "component" },
+    "TButton": { "kind": "component" },
+    "TButtonList": { "kind": "component" },
+    "TCard": { "kind": "component" },
+    "TCardActions": { "kind": "component" },
+    "TCardBody": { "kind": "component" },
+    "TCardFooter": { "kind": "component" },
+    "TCardHeader": { "kind": "component" },
+    "TCardTitle": { "kind": "component" },
+    "TCarousel": { "kind": "component" },
+    "TCarouselSlide": {
+      "kind": "interface",
+      "members": [
+        { "name": "alt", "type": "string | undefined", "optional": true },
+        { "name": "caption", "type": "string | undefined", "optional": true },
+        { "name": "src", "type": "string | undefined", "optional": true },
+        { "name": "thumbnail", "type": "string | undefined", "optional": true },
+        { "name": "title", "type": "string | undefined", "optional": true }
+      ]
+    },
+    "TCheck": { "kind": "component" },
+    "TChoiceOption": {
+      "kind": "interface",
+      "members": [
+        { "name": "description", "type": "string | undefined", "optional": true },
+        { "name": "disabled", "type": "boolean | undefined", "optional": true },
+        { "name": "label", "type": "string", "optional": false },
+        { "name": "value", "type": "string", "optional": false }
+      ]
+    },
+    "TClipboard": { "kind": "component" },
+    "TCollapse": { "kind": "component" },
+    "TColorInput": { "kind": "component" },
+    "TColorInputColor": {
+      "kind": "type",
+      "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | \"white\""
+    },
+    "TColorInputOption": {
+      "kind": "interface",
+      "members": [
+        {
+          "name": "color",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | \"white\"",
+          "optional": false
+        },
+        { "name": "disabled", "type": "boolean | undefined", "optional": true },
+        { "name": "label", "type": "string", "optional": false },
+        { "name": "value", "type": "string", "optional": false }
+      ]
+    },
+    "TConfigProvider": { "kind": "component" },
+    "TConfirm": { "kind": "component" },
+    "TConfirmHost": { "kind": "component" },
+    "TCountUp": { "kind": "component" },
+    "TDatagrid": { "kind": "component" },
+    "TDatagridItem": { "kind": "component" },
+    "TDatepicker": { "kind": "component" },
+    "TDatepickerMode": { "kind": "type", "type": "\"multiple\" | \"single\" | \"range\"" },
+    "TDatepickerPlacement": { "kind": "type", "type": "\"right\" | \"left\" | \"center\"" },
+    "TDivider": { "kind": "component" },
+    "TDropdown": { "kind": "component" },
+    "TDropdownDivider": { "kind": "component" },
+    "TDropdownHeader": { "kind": "component" },
+    "TDropdownItem": { "kind": "component" },
+    "TDropdownPanel": { "kind": "component" },
+    "TEmpty": { "kind": "component" },
+    "TFileInput": { "kind": "component" },
+    "TFilterChips": { "kind": "component" },
+    "TFormField": { "kind": "component" },
+    "TImageCheck": { "kind": "component" },
+    "TImageCheckOption": {
+      "kind": "interface",
+      "members": [
+        { "name": "disabled", "type": "boolean | undefined", "optional": true },
+        { "name": "label", "type": "string", "optional": false },
+        { "name": "src", "type": "string | undefined", "optional": true },
+        { "name": "value", "type": "string", "optional": false }
+      ]
+    },
+    "TInput": { "kind": "component" },
+    "TInputGroup": { "kind": "component" },
+    "TInputGroupText": { "kind": "component" },
+    "TInputType": {
+      "kind": "type",
+      "type": "\"number\" | \"text\" | \"email\" | \"password\" | \"search\" | \"tel\" | \"url\" | \"date\" | \"time\" | \"datetime-local\" | \"month\" | \"week\""
+    },
+    "TLegend": { "kind": "component" },
+    "TLegendList": { "kind": "component" },
+    "TListGroup": { "kind": "component" },
+    "TListGroupItem": { "kind": "component" },
+    "TModal": { "kind": "component" },
+    "TModalHost": { "kind": "component" },
+    "TNavItem": {
+      "kind": "interface",
+      "members": [
+        { "name": "active", "type": "boolean | undefined", "optional": true },
+        {
+          "name": "badge",
+          "type": "{ label: string; color?: \"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined; } | undefined",
+          "optional": true
+        },
+        { "name": "children", "type": "readonly TNavItem[] | undefined", "optional": true },
+        { "name": "disabled", "type": "boolean | undefined", "optional": true },
+        { "name": "href", "type": "string | undefined", "optional": true },
+        { "name": "key", "type": "string", "optional": false },
+        { "name": "label", "type": "string", "optional": false }
+      ]
+    },
+    "TNavOverflow": { "kind": "component" },
+    "TNavOverflowItem": {
+      "kind": "interface",
+      "members": [
+        { "name": "disabled", "type": "boolean | undefined", "optional": true },
+        { "name": "href", "type": "string | undefined", "optional": true },
+        { "name": "label", "type": "string", "optional": false },
+        { "name": "value", "type": "string", "optional": false }
+      ]
+    },
+    "TNavbar": { "kind": "component" },
+    "TOffcanvas": { "kind": "component" },
+    "TOtpInput": { "kind": "component" },
+    "TOtpInputType": { "kind": "type", "type": "\"numeric\" | \"alphanumeric\" | \"alpha\"" },
+    "TPage": { "kind": "component" },
+    "TPageHeader": { "kind": "component" },
+    "TPagination": { "kind": "component" },
+    "TPasswordStrength": { "kind": "component" },
+    "TPasswordStrengthLevel": { "kind": "type", "type": "\"weak\" | \"fair\" | \"good\" | \"strong\"" },
+    "TPlaceholder": { "kind": "component" },
+    "TPopover": { "kind": "component" },
+    "TProgress": { "kind": "component" },
+    "TProgressSteps": { "kind": "component" },
+    "TRadio": { "kind": "component" },
+    "TRange": { "kind": "component" },
+    "TRibbon": { "kind": "component" },
+    "TRowActions": { "kind": "component" },
+    "TSegmentedControl": { "kind": "component" },
+    "TSegmentedOption": {
+      "kind": "interface",
+      "members": [
+        { "name": "disabled", "type": "boolean | undefined", "optional": true },
+        { "name": "label", "type": "string", "optional": false },
+        { "name": "value", "type": "string", "optional": false }
+      ]
+    },
+    "TSelect": { "kind": "component" },
+    "TSelectGroup": { "kind": "component" },
+    "TSelectOption": {
+      "kind": "interface",
+      "members": [
+        { "name": "disabled", "type": "boolean | undefined", "optional": true },
+        { "name": "label", "type": "string", "optional": false },
+        { "name": "value", "type": "string", "optional": false }
+      ]
+    },
+    "TSidebar": { "kind": "component" },
+    "TSignal": { "kind": "component" },
+    "TSortable": { "kind": "component" },
+    "TSparkline": { "kind": "component" },
+    "TSpinner": { "kind": "component" },
+    "TStarRating": { "kind": "component" },
+    "TStatTile": { "kind": "component" },
+    "TStatus": { "kind": "component" },
+    "TStatusDot": { "kind": "component" },
+    "TStep": { "kind": "component" },
+    "TSteps": { "kind": "component" },
+    "TSwitch": { "kind": "component" },
+    "TSwitchIcon": { "kind": "component" },
+    "TSwitchIconToggleEvent": {
+      "kind": "interface",
+      "members": [
+        { "name": "active", "type": "boolean", "optional": false, "readonly": true },
+        { "name": "preventDefault", "type": "() => void", "optional": false },
+        { "name": "wait", "type": "(promise: Promise<unknown>) => void", "optional": false }
+      ]
+    },
+    "TTable": { "kind": "component" },
+    "TTabs": { "kind": "component" },
+    "TTabsItem": {
+      "kind": "interface",
+      "members": [
+        { "name": "disabled", "type": "boolean | undefined", "optional": true },
+        { "name": "label", "type": "string", "optional": false },
+        { "name": "value", "type": "string", "optional": false }
+      ]
+    },
+    "TTag": { "kind": "component" },
+    "TTagList": { "kind": "component" },
+    "TTextarea": { "kind": "component" },
+    "TTimeline": { "kind": "component" },
+    "TTimelineItem": { "kind": "component" },
+    "TToast": { "kind": "component" },
+    "TToastHost": { "kind": "component" },
+    "TTooltip": { "kind": "component" },
+    "TTracking": { "kind": "component" },
+    "TableColumn": {
+      "kind": "interface",
+      "members": [
+        { "name": "align", "type": "\"start\" | \"end\"", "optional": true },
+        { "name": "hideLabel", "type": "boolean", "optional": true },
+        { "name": "key", "type": "string", "optional": false },
+        { "name": "label", "type": "string", "optional": false },
+        { "name": "sortable", "type": "boolean", "optional": true },
+        { "name": "width", "type": "number", "optional": true }
+      ]
+    },
+    "TableSort": {
+      "kind": "interface",
+      "members": [
+        { "name": "dir", "type": "\"asc\" | \"desc\"", "optional": false },
+        { "name": "key", "type": "string", "optional": false }
+      ]
+    },
+    "TableState": {
+      "kind": "interface",
+      "members": [
+        { "name": "filters", "type": "Ref<FilterClause[], FilterClause[]>", "optional": false },
+        { "name": "page", "type": "Ref<number, number>", "optional": false },
+        { "name": "pageSize", "type": "Ref<number, number>", "optional": false },
+        { "name": "sort", "type": "Ref<TableSort | null, TableSort | null>", "optional": false }
+      ]
+    },
+    "TablerColor": {
+      "kind": "type",
+      "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\""
+    },
+    "TablerDirection": { "kind": "type", "type": "\"ltr\" | \"rtl\"" },
+    "TablerLocale": {
+      "kind": "interface",
+      "members": [
+        { "name": "addFilter", "type": "string", "optional": false },
+        { "name": "applyFilter", "type": "string", "optional": false },
+        { "name": "avatarOverflow", "type": "string", "optional": false },
+        { "name": "breadcrumb", "type": "string", "optional": false },
+        { "name": "cancel", "type": "string", "optional": false },
+        { "name": "carousel", "type": "string", "optional": false },
+        { "name": "clearFilters", "type": "string", "optional": false },
+        { "name": "close", "type": "string", "optional": false },
+        { "name": "copied", "type": "string", "optional": false },
+        { "name": "copy", "type": "string", "optional": false },
+        { "name": "filterAnd", "type": "string", "optional": false },
+        { "name": "filterCondition", "type": "string", "optional": false },
+        { "name": "filterField", "type": "string", "optional": false },
+        { "name": "filterOpAbsent", "type": "string", "optional": false },
+        { "name": "filterOpAfter", "type": "string", "optional": false },
+        { "name": "filterOpBefore", "type": "string", "optional": false },
+        { "name": "filterOpBetween", "type": "string", "optional": false },
+        { "name": "filterOpContains", "type": "string", "optional": false },
+        { "name": "filterOpEq", "type": "string", "optional": false },
+        { "name": "filterOpGt", "type": "string", "optional": false },
+        { "name": "filterOpLt", "type": "string", "optional": false },
+        { "name": "filterOpNeq", "type": "string", "optional": false },
+        { "name": "filterOpPresent", "type": "string", "optional": false },
+        { "name": "filterValue", "type": "string", "optional": false },
+        { "name": "loadFailed", "type": "string", "optional": false },
+        { "name": "loading", "type": "string", "optional": false },
+        { "name": "more", "type": "string", "optional": false },
+        { "name": "navbar", "type": "string", "optional": false },
+        { "name": "navbarToggle", "type": "string", "optional": false },
+        { "name": "next", "type": "string", "optional": false },
+        { "name": "noResults", "type": "string", "optional": false },
+        { "name": "notifications", "type": "string", "optional": false },
+        { "name": "pageLabel", "type": "string", "optional": false },
+        { "name": "pagination", "type": "string", "optional": false },
+        { "name": "passwordStrength", "type": "string", "optional": false },
+        { "name": "pauseSlides", "type": "string", "optional": false },
+        { "name": "playSlides", "type": "string", "optional": false },
+        { "name": "previous", "type": "string", "optional": false },
+        { "name": "progress", "type": "string", "optional": false },
+        { "name": "progressSteps", "type": "string", "optional": false },
+        { "name": "remove", "type": "string", "optional": false },
+        { "name": "removeFilter", "type": "string", "optional": false },
+        { "name": "removeTag", "type": "string", "optional": false },
+        { "name": "retry", "type": "string", "optional": false },
+        { "name": "rowsPerPage", "type": "string", "optional": false },
+        { "name": "showSlide", "type": "string", "optional": false },
+        { "name": "showing", "type": "string", "optional": false },
+        { "name": "sidebar", "type": "string", "optional": false },
+        { "name": "signal", "type": "string", "optional": false },
+        { "name": "skipToContent", "type": "string", "optional": false },
+        { "name": "slideLabel", "type": "string", "optional": false },
+        { "name": "sortableMoved", "type": "string", "optional": false },
+        { "name": "starRating", "type": "string", "optional": false },
+        { "name": "strengthFair", "type": "string", "optional": false },
+        { "name": "strengthGood", "type": "string", "optional": false },
+        { "name": "strengthStrong", "type": "string", "optional": false },
+        { "name": "strengthWeak", "type": "string", "optional": false }
+      ]
+    },
+    "TablerSize": { "kind": "type", "type": "\"md\" | \"sm\" | \"lg\"" },
+    "TablerVueConfig": {
+      "kind": "interface",
+      "members": [
+        { "name": "dir", "type": "ComputedRef<TablerDirection>", "optional": false, "readonly": true },
+        {
+          "name": "locale",
+          "type": "ComputedRef<Readonly<TablerLocale>>",
+          "optional": false,
+          "readonly": true
+        }
+      ]
+    },
+    "TablerVueOptions": {
+      "kind": "interface",
+      "members": [
+        { "name": "dir", "type": "MaybeRefOrGetter<TablerDirection | undefined>", "optional": true },
+        { "name": "locale", "type": "MaybeRefOrGetter<Partial<TablerLocale> | undefined>", "optional": true }
+      ]
+    },
+    "TabsVariant": { "kind": "type", "type": "\"tabs\" | \"pills\"" },
+    "ThemeBase": { "kind": "type", "type": "\"slate\" | \"gray\" | \"zinc\" | \"neutral\" | \"stone\"" },
+    "ThemeController": {
+      "kind": "interface",
+      "members": [
+        {
+          "name": "error",
+          "type": "Readonly<Ref<Error | null, Error | null>>",
+          "optional": false,
+          "readonly": true
+        },
+        {
+          "name": "resolved",
+          "type": "Readonly<Ref<ResolvedThemeMode, ResolvedThemeMode>>",
+          "optional": false,
+          "readonly": true
+        },
+        { "name": "start", "type": "() => Promise<void>", "optional": false },
+        { "name": "stop", "type": "() => void", "optional": false },
+        {
+          "name": "theme",
+          "type": "Readonly<Ref<Readonly<ThemeState>, Readonly<ThemeState>>>",
+          "optional": false,
+          "readonly": true
+        },
+        { "name": "update", "type": "(patch: ThemePatch) => void", "optional": false }
+      ]
+    },
+    "ThemeFont": { "kind": "type", "type": "\"sans-serif\" | \"serif\" | \"monospace\" | \"comic\"" },
+    "ThemeMediaQuery": {
+      "kind": "interface",
+      "members": [
+        {
+          "name": "addEventListener",
+          "type": "(type: \"change\", listener: (event: { readonly matches: boolean; }) => void) => void",
+          "optional": false
+        },
+        { "name": "matches", "type": "boolean", "optional": false, "readonly": true },
+        {
+          "name": "removeEventListener",
+          "type": "(type: \"change\", listener: (event: { readonly matches: boolean; }) => void) => void",
+          "optional": false
+        }
+      ]
+    },
+    "ThemeMode": { "kind": "type", "type": "\"light\" | \"dark\" | \"auto\"" },
+    "ThemePatch": {
+      "kind": "type",
+      "type": "{ mode?: \"light\" | \"dark\" | \"auto\"; primary?: \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | \"inverted\" | null; base?: \"slate\" | \"gray\" | \"zinc\" | \"neutral\" | \"stone\" | null; font?: \"sans-serif\" | \"serif\" | \"monospace\" | \"comic\" | null; radius?: \"0\" | \"1\" | \"2\" | \"0.5\" | \"1.5\" | null; }"
+    },
+    "ThemePrimary": {
+      "kind": "type",
+      "type": "\"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | \"inverted\""
+    },
+    "ThemeRadius": { "kind": "type", "type": "\"0\" | \"1\" | \"2\" | \"0.5\" | \"1.5\"" },
+    "ThemeState": {
+      "kind": "interface",
+      "members": [
+        {
+          "name": "base",
+          "type": "\"slate\" | \"gray\" | \"zinc\" | \"neutral\" | \"stone\"",
+          "optional": true
+        },
+        {
+          "name": "font",
+          "type": "\"sans-serif\" | \"serif\" | \"monospace\" | \"comic\"",
+          "optional": true
+        },
+        { "name": "mode", "type": "\"light\" | \"dark\" | \"auto\"", "optional": false },
+        {
+          "name": "primary",
+          "type": "\"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | \"inverted\"",
+          "optional": true
+        },
+        { "name": "radius", "type": "\"0\" | \"1\" | \"2\" | \"0.5\" | \"1.5\"", "optional": true }
+      ]
+    },
+    "ThemeStorage": {
+      "kind": "interface",
+      "members": [
+        { "name": "load", "type": "() => ThemeState | Promise<ThemeState | null> | null", "optional": false },
+        { "name": "save", "type": "(state: ThemeState) => void | Promise<void>", "optional": false }
+      ]
+    },
+    "TimelineHeadingLevel": { "kind": "type", "type": "3 | 2 | 4 | 5 | 6" },
+    "ToastHandle": {
+      "kind": "interface",
+      "members": [
+        { "name": "close", "type": "() => void", "optional": false },
+        { "name": "closed", "type": "Promise<void>", "optional": false }
+      ]
+    },
+    "ToastIntent": { "kind": "type", "type": "\"status\" | \"alert\"" },
+    "ToastOptions": {
+      "kind": "interface",
+      "members": [
+        { "name": "autohide", "type": "boolean | undefined", "optional": true },
+        {
+          "name": "color",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "optional": true
+        },
+        { "name": "delay", "type": "number | undefined", "optional": true },
+        { "name": "dismissible", "type": "boolean | undefined", "optional": true },
+        { "name": "intent", "type": "ToastIntent | undefined", "optional": true },
+        { "name": "message", "type": "string", "optional": false },
+        { "name": "meta", "type": "string | undefined", "optional": true },
+        { "name": "title", "type": "string | undefined", "optional": true }
+      ]
+    },
+    "ToastPlacement": {
+      "kind": "type",
+      "type": "\"top-end\" | \"top-start\" | \"bottom-end\" | \"top-center\" | \"bottom-start\" | \"bottom-center\""
+    },
+    "TooltipPlacement": { "kind": "type", "type": "\"top\" | \"bottom\" | \"right\" | \"left\"" },
+    "TrackingBlock": {
+      "kind": "interface",
+      "members": [
+        {
+          "name": "color",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "optional": true
+        },
+        { "name": "title", "type": "string", "optional": false }
+      ]
+    },
+    "UseConfettiReturn": {
+      "kind": "interface",
+      "members": [
+        { "name": "burst", "type": "() => Promise<void>", "optional": false },
+        { "name": "error", "type": "Readonly<ShallowRef<unknown>>", "optional": false },
+        { "name": "stop", "type": "() => void", "optional": false }
+      ]
+    },
+    "UseTableStateOptions": {
+      "kind": "interface",
+      "members": [
+        { "name": "filters", "type": "readonly FilterClause[]", "optional": true },
+        { "name": "page", "type": "number", "optional": true },
+        { "name": "pageSize", "type": "number", "optional": true },
+        { "name": "sort", "type": "TableSort | null", "optional": true }
+      ]
+    },
+    "createTheme": { "kind": "value", "type": "(options?: CreateThemeOptions) => ThemeController" },
+    "localStorageTheme": {
+      "kind": "value",
+      "type": "(key?: string, store?: Pick<Storage, \"getItem\" | \"setItem\"> | undefined) => ThemeStorage"
+    },
+    "provideTablerVue": {
+      "kind": "value",
+      "type": "(options?: TablerVueOptions, app?: App<any> | undefined) => TablerVueConfig"
+    },
+    "provideTheme": {
+      "kind": "value",
+      "type": "(controller: ThemeController, app?: App<any> | undefined) => ThemeController"
+    },
+    "tablerColors": {
+      "kind": "value",
+      "type": "readonly [\"primary\", \"secondary\", \"success\", \"info\", \"warning\", \"danger\", \"light\", \"dark\", \"muted\", \"blue\", \"azure\", \"indigo\", \"purple\", \"pink\", \"red\", \"orange\", \"yellow\", \"lime\", \"green\", \"teal\", \"cyan\"]"
+    },
+    "tablerSizes": { "kind": "value", "type": "readonly [\"sm\", \"md\", \"lg\"]" },
+    "themeBases": {
+      "kind": "value",
+      "type": "readonly [\"slate\", \"gray\", \"zinc\", \"neutral\", \"stone\"]"
+    },
+    "themeFonts": {
+      "kind": "value",
+      "type": "readonly [\"sans-serif\", \"serif\", \"monospace\", \"comic\"]"
+    },
+    "themeModes": { "kind": "value", "type": "readonly [\"light\", \"dark\", \"auto\"]" },
+    "themePrimaries": {
+      "kind": "value",
+      "type": "readonly [\"blue\", \"azure\", \"indigo\", \"purple\", \"pink\", \"red\", \"orange\", \"yellow\", \"lime\", \"green\", \"teal\", \"cyan\", \"inverted\"]"
+    },
+    "themeRadii": { "kind": "value", "type": "readonly [\"0\", \"0.5\", \"1\", \"1.5\", \"2\"]" },
+    "useConfetti": {
+      "kind": "value",
+      "type": "(options?: MaybeRefOrGetter<ConfettiOptions>) => UseConfettiReturn"
+    },
+    "useConfirm": {
+      "kind": "value",
+      "type": "() => { confirm(options: ConfirmOptions): Promise<boolean>; }"
+    },
+    "useModal": {
+      "kind": "value",
+      "type": "() => { open<R = unknown>(component: Component, options: ModalOptions): ModalHandle<R>; closeAll(): void; }"
+    },
+    "useTableState": { "kind": "value", "type": "(options?: UseTableStateOptions) => TableState" },
+    "useTablerVue": { "kind": "value", "type": "() => TablerVueConfig" },
+    "useTheme": { "kind": "value", "type": "() => ThemeController" },
+    "useToast": {
+      "kind": "value",
+      "type": "() => { show(options: ToastOptions): ToastHandle; clear(): void; }"
+    },
+    "vAutosize": {
+      "kind": "value",
+      "type": "ObjectDirective<HTMLTextAreaElement, boolean | undefined, string, any>"
+    },
+    "vInputMask": {
+      "kind": "value",
+      "type": "ObjectDirective<HTMLInputElement, InputMaskValue, string, any>"
+    }
+  },
+  "components": {
+    "TAccordion": {
+      "props": [
+        { "name": "inverted", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "items", "type": "readonly TAccordionItem[]", "required": true },
+        { "name": "level", "type": "HeadingLevel | undefined", "required": false, "default": "2" },
+        { "name": "modelValue", "type": "string | string[] | undefined", "required": false },
+        { "name": "multiple", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "toggle",
+          "type": "\"chevron\" | \"plus\" | undefined",
+          "required": false,
+          "default": "\"chevron\""
+        },
+        {
+          "name": "variant",
+          "type": "\"tabs\" | \"flush\" | undefined",
+          "required": false,
+          "default": "undefined"
+        }
+      ],
+      "events": [{ "name": "update:modelValue", "type": "[value: string | string[] | undefined]" }],
+      "slots": [
+        { "name": "icon", "type": "{ item: TAccordionItem; open: boolean; }" },
+        { "name": "panel", "type": "{ item: TAccordionItem; open: boolean; }" },
+        { "name": "title", "type": "{ item: TAccordionItem; open: boolean; }" }
+      ],
+      "exposed": []
+    },
+    "TAlert": {
+      "props": [
+        {
+          "name": "color",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        { "name": "dismissible", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "important", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "level", "type": "HeadingLevel | undefined", "required": false, "default": "4" },
+        { "name": "open", "type": "boolean | undefined", "required": false, "default": "true" },
+        { "name": "title", "type": "string | undefined", "required": false, "default": "undefined" }
+      ],
+      "events": [{ "name": "update:open", "type": "[value: boolean]" }],
+      "slots": [
+        { "name": "default", "type": "any" },
+        { "name": "icon", "type": "any" },
+        { "name": "title", "type": "any" }
+      ],
+      "exposed": []
+    },
+    "TAsyncState": {
+      "props": [
+        { "name": "emptyText", "type": "string | undefined", "required": false },
+        { "name": "emptyTitle", "type": "string | undefined", "required": false },
+        { "name": "error", "type": "string | undefined", "required": false },
+        { "name": "keepContent", "type": "boolean | undefined", "required": false },
+        { "name": "retrying", "type": "boolean | undefined", "required": false },
+        { "name": "state", "type": "AsyncState", "required": true }
+      ],
+      "events": [{ "name": "retry", "type": "[]" }],
+      "slots": [
+        { "name": "default", "type": "any" },
+        { "name": "empty", "type": "any" },
+        { "name": "empty-action", "type": "any" },
+        { "name": "error", "type": "{ error: string; retry: () => void; retrying: boolean; }" },
+        { "name": "illustration", "type": "any" },
+        { "name": "loading", "type": "any" }
+      ],
+      "exposed": []
+    },
+    "TAvatar": {
+      "props": [
+        { "name": "as", "type": "\"a\" | \"span\" | undefined", "required": false, "default": "\"span\"" },
+        { "name": "initials", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "label", "type": "string | undefined", "required": false, "default": "undefined" },
+        {
+          "name": "shape",
+          "type": "\"square\" | \"circle\" | undefined",
+          "required": false,
+          "default": "\"circle\""
+        },
+        {
+          "name": "size",
+          "type": "\"md\" | \"sm\" | \"lg\" | \"xl\" | \"xxs\" | \"xs\" | \"2xl\" | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        { "name": "src", "type": "string | undefined", "required": false, "default": "undefined" },
+        {
+          "name": "status",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false,
+          "default": "undefined"
+        }
+      ],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TAvatarList": {
+      "props": [
+        { "name": "overflow", "type": "number | undefined", "required": false },
+        {
+          "name": "size",
+          "type": "\"md\" | \"sm\" | \"lg\" | \"xl\" | \"xxs\" | \"xs\" | \"2xl\" | undefined",
+          "required": false
+        },
+        { "name": "stacked", "type": "boolean | undefined", "required": false }
+      ],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TBadge": {
+      "props": [
+        {
+          "name": "color",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false
+        },
+        { "name": "shape", "type": "\"pill\" | undefined", "required": false },
+        {
+          "name": "size",
+          "type": "\"md\" | \"sm\" | \"lg\" | undefined",
+          "required": false,
+          "default": "\"md\""
+        },
+        { "name": "variant", "type": "BadgeVariant | undefined", "required": false, "default": "\"solid\"" }
+      ],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TBreadcrumb": {
+      "props": [
+        { "name": "items", "type": "readonly BreadcrumbItem[]", "required": true },
+        { "name": "label", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "muted", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "nav", "type": "boolean | undefined", "required": false, "default": "true" },
+        {
+          "name": "separator",
+          "type": "BreadcrumbSeparator | undefined",
+          "required": false,
+          "default": "\"slash\""
+        }
+      ],
+      "events": [],
+      "slots": [{ "name": "item", "type": "{ item: BreadcrumbItem; index: number; current: boolean; }" }],
+      "exposed": []
+    },
+    "TButton": {
+      "props": [
+        {
+          "name": "as",
+          "type": "\"button\" | \"a\" | undefined",
+          "required": false,
+          "default": "\"button\""
+        },
+        {
+          "name": "color",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false
+        },
+        { "name": "disabled", "type": "boolean | undefined", "required": false },
+        { "name": "loading", "type": "boolean | undefined", "required": false },
+        { "name": "shape", "type": "\"pill\" | \"square\" | undefined", "required": false },
+        {
+          "name": "size",
+          "type": "\"md\" | \"sm\" | \"lg\" | undefined",
+          "required": false,
+          "default": "\"md\""
+        },
+        {
+          "name": "type",
+          "type": "\"button\" | \"submit\" | \"reset\" | undefined",
+          "required": false,
+          "default": "\"button\""
+        },
+        { "name": "variant", "type": "ButtonVariant | undefined", "required": false, "default": "\"solid\"" }
+      ],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TButtonList": {
+      "props": [
+        {
+          "name": "align",
+          "type": "\"start\" | \"end\" | \"center\" | undefined",
+          "required": false,
+          "default": "\"start\""
+        }
+      ],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TCard": {
+      "props": [
+        { "name": "active", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "as", "type": "\"a\" | \"div\" | undefined", "required": false, "default": "\"div\"" },
+        {
+          "name": "linkEffect",
+          "type": "\"pop\" | \"rotate\" | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "stampColor",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "stampSize",
+          "type": "\"md\" | \"lg\" | undefined",
+          "required": false,
+          "default": "\"md\""
+        },
+        {
+          "name": "status",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "statusPosition",
+          "type": "\"top\" | \"start\" | \"bottom\" | undefined",
+          "required": false,
+          "default": "\"top\""
+        }
+      ],
+      "events": [],
+      "slots": [
+        { "name": "default", "type": "any" },
+        { "name": "stamp", "type": "any" }
+      ],
+      "exposed": []
+    },
+    "TCardActions": {
+      "props": [],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TCardBody": {
+      "props": [],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TCardFooter": {
+      "props": [],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TCardHeader": {
+      "props": [],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TCardTitle": {
+      "props": [
+        { "name": "level", "type": "HeadingLevel | undefined", "required": false, "default": "3" },
+        { "name": "subtitle", "type": "string | undefined", "required": false, "default": "undefined" }
+      ],
+      "events": [],
+      "slots": [
+        { "name": "default", "type": "any" },
+        { "name": "subtitle", "type": "any" }
+      ],
+      "exposed": []
+    },
+    "TCarousel": {
+      "props": [
+        { "name": "autoplay", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "captionBackground", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "controls", "type": "boolean | undefined", "required": false, "default": "true" },
+        { "name": "dark", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "fade", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "indicators",
+          "type": "\"lines\" | \"none\" | \"dot\" | \"thumb\" | undefined",
+          "required": false,
+          "default": "\"lines\""
+        },
+        {
+          "name": "indicatorsVertical",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        { "name": "interval", "type": "number | undefined", "required": false, "default": "5000" },
+        { "name": "label", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "modelValue", "type": "number | undefined", "required": false, "default": "0" },
+        { "name": "slides", "type": "readonly TCarouselSlide[]", "required": true },
+        { "name": "wrap", "type": "boolean | undefined", "required": false, "default": "true" }
+      ],
+      "events": [{ "name": "update:modelValue", "type": "[value: number]" }],
+      "slots": [
+        { "name": "caption", "type": "{ slide: TCarouselSlide; index: number; }" },
+        { "name": "slide", "type": "{ slide: TCarouselSlide; index: number; active: boolean; }" }
+      ],
+      "exposed": [
+        { "name": "next", "type": "() => void" },
+        { "name": "previous", "type": "() => void" },
+        { "name": "show", "type": "(index: number) => void" }
+      ]
+    },
+    "TCheck": {
+      "props": [
+        { "name": "description", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "disabled", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "inline", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "invalid", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "label", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "modelValue", "type": "boolean | readonly string[] | undefined", "required": false },
+        { "name": "name", "type": "string | undefined", "required": false, "default": "undefined" },
+        {
+          "name": "options",
+          "type": "readonly TChoiceOption[] | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        { "name": "valid", "type": "boolean | undefined", "required": false, "default": "false" }
+      ],
+      "events": [{ "name": "update:modelValue", "type": "[value: boolean | readonly string[] | undefined]" }],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TClipboard": {
+      "props": [
+        {
+          "name": "color",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "delay",
+          "type": "number | undefined",
+          "description": "How long the copied word shows, in milliseconds; 0 keeps it until the text changes.",
+          "required": false,
+          "default": "2000"
+        },
+        {
+          "name": "size",
+          "type": "\"md\" | \"sm\" | \"lg\" | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        { "name": "text", "type": "string", "description": "The text a click copies.", "required": true },
+        { "name": "variant", "type": "ButtonVariant | undefined", "required": false, "default": "\"solid\"" }
+      ],
+      "events": [
+        { "name": "copied", "type": "[]" },
+        { "name": "copy-error", "type": "[]" },
+        { "name": "load-error", "type": "[reason: unknown]" }
+      ],
+      "slots": [
+        { "name": "copied", "type": "any" },
+        { "name": "default", "type": "any" }
+      ],
+      "exposed": []
+    },
+    "TCollapse": {
+      "props": [
+        { "name": "disabled", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "modelValue", "type": "boolean | undefined", "required": false, "default": "false" }
+      ],
+      "events": [{ "name": "update:modelValue", "type": "[value: boolean]" }],
+      "slots": [
+        { "name": "default", "type": "{ open: boolean; }" },
+        { "name": "trigger", "type": "{ open: boolean; }" }
+      ],
+      "exposed": []
+    },
+    "TColorInput": {
+      "props": [
+        { "name": "disabled", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "invalid", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "label", "type": "string", "required": true },
+        { "name": "modelValue", "type": "string | readonly string[] | undefined", "required": false },
+        { "name": "multiple", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "name", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "options", "type": "readonly TColorInputOption[]", "required": true },
+        { "name": "rounded", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "valid", "type": "boolean | undefined", "required": false, "default": "false" }
+      ],
+      "events": [{ "name": "update:modelValue", "type": "[value: string | readonly string[] | undefined]" }],
+      "slots": [],
+      "exposed": []
+    },
+    "TConfigProvider": {
+      "props": [
+        { "name": "dir", "type": "TablerDirection | undefined", "required": false },
+        { "name": "locale", "type": "Partial<TablerLocale> | undefined", "required": false }
+      ],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TConfirm": {
+      "props": [
+        { "name": "busy", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "cancelLabel", "type": "string | undefined", "required": false },
+        { "name": "confirmLabel", "type": "string", "required": true },
+        { "name": "error", "type": "string | undefined", "required": false },
+        { "name": "message", "type": "string | undefined", "required": false },
+        { "name": "open", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "title", "type": "string", "required": true },
+        {
+          "name": "tone",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false
+        }
+      ],
+      "events": [
+        { "name": "cancel", "type": "[]" },
+        { "name": "closed", "type": "[]" },
+        { "name": "confirm", "type": "[]" },
+        { "name": "update:open", "type": "[value: boolean]" }
+      ],
+      "slots": [],
+      "exposed": []
+    },
+    "TConfirmHost": {
+      "props": [],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TCountUp": {
+      "props": [
+        {
+          "name": "decimal",
+          "type": "string | undefined",
+          "description": "The decimal mark.",
+          "required": false,
+          "default": "\".\""
+        },
+        { "name": "decimals", "type": "number | undefined", "required": false, "default": "0" },
+        {
+          "name": "duration",
+          "type": "number | undefined",
+          "description": "How long the count takes, in seconds; 0 shows the number at once.",
+          "required": false,
+          "default": "2"
+        },
+        {
+          "name": "easing",
+          "type": "boolean | undefined",
+          "description": "Slows the count down towards its end.",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "format",
+          "type": "\"number\" | \"time\" | undefined",
+          "description": "`time` shows a value in minutes as `h:mm`.",
+          "required": false,
+          "default": "\"number\""
+        },
+        {
+          "name": "formatter",
+          "type": "((value: number) => string) | undefined",
+          "description": "Writes the number its own way, in place of the options above.",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "grouping",
+          "type": "boolean | undefined",
+          "description": "Groups thousands with `separator`.",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "inView",
+          "type": "boolean | undefined",
+          "description": "Waits until the number scrolls into view before counting.",
+          "required": false,
+          "default": "true"
+        },
+        { "name": "prefix", "type": "string | undefined", "required": false, "default": "\"\"" },
+        { "name": "separator", "type": "string | undefined", "required": false, "default": "\",\"" },
+        {
+          "name": "start",
+          "type": "number | undefined",
+          "description": "The number counting starts from.",
+          "required": false,
+          "default": "0"
+        },
+        { "name": "suffix", "type": "string | undefined", "required": false, "default": "\"\"" },
+        {
+          "name": "value",
+          "type": "number",
+          "description": "The number counted to; in minutes with `format=\"time\"`.",
+          "required": true
+        }
+      ],
+      "events": [
+        { "name": "complete", "type": "[]" },
+        { "name": "load-error", "type": "[reason: unknown]" },
+        { "name": "start", "type": "[]" }
+      ],
+      "slots": [],
+      "exposed": []
+    },
+    "TDatagrid": {
+      "props": [],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TDatagridItem": {
+      "props": [{ "name": "title", "type": "string | undefined", "required": false }],
+      "events": [],
+      "slots": [
+        { "name": "default", "type": "any" },
+        { "name": "title", "type": "any" }
+      ],
+      "exposed": []
+    },
+    "TDatepicker": {
+      "props": [
+        { "name": "disabled", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "firstWeekday",
+          "type": "0 | 1 | 3 | 2 | 4 | 5 | 6 | undefined",
+          "description": "The first day of the week: 0 is Sunday, 1 is Monday.",
+          "required": false,
+          "default": "1"
+        },
+        {
+          "name": "format",
+          "type": "string | Intl.DateTimeFormatOptions | undefined",
+          "description": "How the field shows a date: a pattern of `YYYY`, `MM`, `M`, `DD` and `D` (`'DD.MM.YYYY'`), `'iso'`, or\n`Intl.DateTimeFormat` options. Without it, the locale's own short date.",
+          "required": false,
+          "default": "undefined"
+        },
+        { "name": "invalid", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "locale",
+          "type": "string | undefined",
+          "description": "A BCP 47 language tag for the month and weekday names; `'default'` is the browser's.",
+          "required": false,
+          "default": "\"default\""
+        },
+        {
+          "name": "max",
+          "type": "string | undefined",
+          "description": "The last date that can be picked, as `YYYY-MM-DD`.",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "min",
+          "type": "string | undefined",
+          "description": "The first date that can be picked, as `YYYY-MM-DD`.",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "mode",
+          "type": "TDatepickerMode | undefined",
+          "description": "One date (`v-model` is a string or `null`), several, or a range of two (`v-model` is an array).",
+          "required": false,
+          "default": "\"single\""
+        },
+        { "name": "modelValue", "type": "string | string[] | null | undefined", "required": false },
+        {
+          "name": "placement",
+          "type": "TDatepickerPlacement | undefined",
+          "required": false,
+          "default": "\"left\""
+        },
+        {
+          "name": "size",
+          "type": "\"md\" | \"sm\" | \"lg\" | undefined",
+          "required": false,
+          "default": "\"md\""
+        },
+        { "name": "valid", "type": "boolean | undefined", "required": false, "default": "false" }
+      ],
+      "events": [
+        { "name": "load-error", "type": "[reason: unknown]" },
+        { "name": "update:modelValue", "type": "[value: string | string[] | null | undefined]" }
+      ],
+      "slots": [],
+      "exposed": []
+    },
+    "TDivider": {
+      "props": [
+        { "name": "align", "type": "DividerAlign | undefined", "required": false, "default": "\"center\"" },
+        { "name": "label", "type": "string | undefined", "required": false, "default": "undefined" }
+      ],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TDropdown": {
+      "props": [
+        {
+          "name": "align",
+          "type": "\"start\" | \"end\" | undefined",
+          "required": false,
+          "default": "\"start\""
+        },
+        { "name": "label", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "open", "type": "boolean | undefined", "required": false, "default": "false" }
+      ],
+      "events": [{ "name": "update:open", "type": "[value: boolean]" }],
+      "slots": [
+        { "name": "default", "type": "{ close: () => void; }" },
+        { "name": "trigger", "type": "{ open: boolean; }" }
+      ],
+      "exposed": []
+    },
+    "TDropdownDivider": { "props": [], "events": [], "slots": [], "exposed": [] },
+    "TDropdownHeader": {
+      "props": [],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TDropdownItem": {
+      "props": [
+        { "name": "active", "type": "boolean | undefined", "required": false },
+        { "name": "disabled", "type": "boolean | undefined", "required": false },
+        { "name": "hint", "type": "string | undefined", "required": false },
+        {
+          "name": "tone",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false
+        }
+      ],
+      "events": [{ "name": "select", "type": "[event: Event]" }],
+      "slots": [
+        { "name": "default", "type": "any" },
+        { "name": "icon", "type": "any" }
+      ],
+      "exposed": []
+    },
+    "TDropdownPanel": {
+      "props": [
+        {
+          "name": "align",
+          "type": "\"start\" | \"end\" | undefined",
+          "required": false,
+          "default": "\"start\""
+        },
+        { "name": "label", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "open", "type": "boolean | undefined", "required": false, "default": "false" }
+      ],
+      "events": [
+        { "name": "closeAutoFocus", "type": "[event: Event]" },
+        { "name": "update:open", "type": "[value: boolean]" }
+      ],
+      "slots": [
+        { "name": "default", "type": "{ close: () => void; }" },
+        { "name": "trigger", "type": "{ open: boolean; }" }
+      ],
+      "exposed": []
+    },
+    "TEmpty": {
+      "props": [
+        { "name": "bordered", "type": "boolean | undefined", "required": false },
+        { "name": "header", "type": "string | undefined", "required": false },
+        { "name": "subtitle", "type": "string | undefined", "required": false },
+        { "name": "title", "type": "string | undefined", "required": false }
+      ],
+      "events": [],
+      "slots": [
+        { "name": "action", "type": "any" },
+        { "name": "header", "type": "any" },
+        { "name": "icon", "type": "any" },
+        { "name": "illustration", "type": "any" },
+        { "name": "subtitle", "type": "any" },
+        { "name": "title", "type": "any" }
+      ],
+      "exposed": []
+    },
+    "TFileInput": {
+      "props": [
+        { "name": "accept", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "disabled", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "invalid", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "modelValue", "type": "readonly File[] | undefined", "required": false },
+        { "name": "multiple", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "size",
+          "type": "\"md\" | \"sm\" | \"lg\" | undefined",
+          "required": false,
+          "default": "\"md\""
+        },
+        { "name": "valid", "type": "boolean | undefined", "required": false, "default": "false" }
+      ],
+      "events": [{ "name": "update:modelValue", "type": "[value: readonly File[] | undefined]" }],
+      "slots": [],
+      "exposed": []
+    },
+    "TFilterChips": {
+      "props": [
+        { "name": "fields", "type": "readonly FilterField[]", "required": true },
+        { "name": "modelValue", "type": "FilterClause[] | undefined", "required": false, "default": "[]" }
+      ],
+      "events": [{ "name": "update:modelValue", "type": "[value: FilterClause[]]" }],
+      "slots": [],
+      "exposed": []
+    },
+    "TFormField": {
+      "props": [
+        { "name": "controlId", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "feedback", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "hint", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "invalid", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "label", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "required", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "valid", "type": "boolean | undefined", "required": false, "default": "false" }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{ id: string; describedBy: string | undefined; invalid: boolean; valid: boolean; required: boolean; }"
+        },
+        { "name": "label", "type": "any" }
+      ],
+      "exposed": []
+    },
+    "TImageCheck": {
+      "props": [
+        { "name": "captions", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "columns",
+          "type": "3 | 2 | 4 | 6 | \"auto\" | undefined",
+          "required": false,
+          "default": "\"auto\""
+        },
+        { "name": "disabled", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "invalid", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "label", "type": "string", "required": true },
+        { "name": "modelValue", "type": "string | readonly string[] | undefined", "required": false },
+        { "name": "multiple", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "name", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "options", "type": "readonly TImageCheckOption[]", "required": true },
+        { "name": "valid", "type": "boolean | undefined", "required": false, "default": "false" }
+      ],
+      "events": [{ "name": "update:modelValue", "type": "[value: string | readonly string[] | undefined]" }],
+      "slots": [{ "name": "image", "type": "{ option: TImageCheckOption; }" }],
+      "exposed": []
+    },
+    "TInput": {
+      "props": [
+        { "name": "disabled", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "invalid", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "modelValue", "type": "string | undefined", "required": false },
+        { "name": "plaintext", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "readonly", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "size",
+          "type": "\"md\" | \"sm\" | \"lg\" | undefined",
+          "required": false,
+          "default": "\"md\""
+        },
+        { "name": "type", "type": "TInputType | undefined", "required": false, "default": "\"text\"" },
+        { "name": "valid", "type": "boolean | undefined", "required": false, "default": "false" }
+      ],
+      "events": [{ "name": "update:modelValue", "type": "[value: string | undefined]" }],
+      "slots": [],
+      "exposed": []
+    },
+    "TInputGroup": {
+      "props": [
+        { "name": "append", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "flat", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "prepend", "type": "string | undefined", "required": false, "default": "undefined" },
+        {
+          "name": "size",
+          "type": "\"md\" | \"sm\" | \"lg\" | undefined",
+          "required": false,
+          "default": "\"md\""
+        }
+      ],
+      "events": [],
+      "slots": [
+        { "name": "append", "type": "any" },
+        { "name": "default", "type": "any" },
+        { "name": "prepend", "type": "any" }
+      ],
+      "exposed": []
+    },
+    "TInputGroupText": {
+      "props": [],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TLegend": {
+      "props": [
+        {
+          "name": "color",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        { "name": "label", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "off", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "size", "type": "LegendSize | undefined", "required": false, "default": "\"md\"" },
+        { "name": "unit", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "value", "type": "string | number | undefined", "required": false, "default": "undefined" }
+      ],
+      "events": [],
+      "slots": [
+        { "name": "default", "type": "any" },
+        { "name": "value", "type": "any" }
+      ],
+      "exposed": []
+    },
+    "TLegendList": {
+      "props": [
+        { "name": "divided", "type": "boolean | undefined", "required": false },
+        { "name": "vertical", "type": "boolean | undefined", "required": false }
+      ],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TListGroup": {
+      "props": [
+        { "name": "flush", "type": "boolean | undefined", "required": false },
+        { "name": "hoverable", "type": "boolean | undefined", "required": false }
+      ],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TListGroupItem": {
+      "props": [
+        { "name": "active", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "as",
+          "type": "\"button\" | \"a\" | \"div\" | undefined",
+          "required": false,
+          "default": "\"div\""
+        },
+        {
+          "name": "color",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        { "name": "disabled", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "type",
+          "type": "\"button\" | \"submit\" | \"reset\" | undefined",
+          "required": false,
+          "default": "\"button\""
+        }
+      ],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TModal": {
+      "props": [
+        { "name": "blur", "type": "boolean | undefined", "required": false, "default": "true" },
+        { "name": "centered", "type": "boolean | undefined", "required": false },
+        { "name": "describedBy", "type": "string | undefined", "required": false },
+        { "name": "dismissible", "type": "boolean | undefined", "required": false, "default": "true" },
+        { "name": "initialFocus", "type": "string | HTMLElement | null | undefined", "required": false },
+        { "name": "open", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "scrollable", "type": "boolean | undefined", "required": false },
+        {
+          "name": "size",
+          "type": "\"md\" | \"sm\" | \"lg\" | \"xl\" | \"full\" | undefined",
+          "required": false,
+          "default": "\"md\""
+        },
+        {
+          "name": "status",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false
+        },
+        { "name": "title", "type": "string", "required": true }
+      ],
+      "events": [
+        { "name": "closed", "type": "[]" },
+        { "name": "update:open", "type": "[value: boolean]" }
+      ],
+      "slots": [
+        { "name": "default", "type": "{ close: () => void; }" },
+        { "name": "footer", "type": "{ close: () => void; }" },
+        { "name": "header", "type": "any" }
+      ],
+      "exposed": []
+    },
+    "TModalHost": {
+      "props": [],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TNavOverflow": {
+      "props": [
+        { "name": "items", "type": "readonly TNavOverflowItem[]", "required": true },
+        { "name": "label", "type": "string", "required": true },
+        { "name": "modelValue", "type": "string | undefined", "required": false },
+        {
+          "name": "variant",
+          "type": "\"tabs\" | \"pills\" | undefined",
+          "required": false,
+          "default": "\"tabs\""
+        }
+      ],
+      "events": [
+        { "name": "select", "type": "[value: string, event: Event]" },
+        { "name": "update:modelValue", "type": "[value: string | undefined]" }
+      ],
+      "slots": [{ "name": "item", "type": "{ item: TNavOverflowItem; active: boolean; menu: boolean; }" }],
+      "exposed": []
+    },
+    "TNavbar": {
+      "props": [
+        {
+          "name": "container",
+          "type": "false | PageHeaderContainer | undefined",
+          "required": false,
+          "default": "\"xl\""
+        },
+        { "name": "dark", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "expand", "type": "NavbarExpand | undefined", "required": false, "default": "\"md\"" },
+        { "name": "items", "type": "readonly TNavItem[] | undefined", "required": false, "default": "[]" },
+        { "name": "label", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "open", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "overlap", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "sticky", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "tag",
+          "type": "\"div\" | \"header\" | undefined",
+          "required": false,
+          "default": "\"header\""
+        },
+        { "name": "transparent", "type": "boolean | undefined", "required": false, "default": "false" }
+      ],
+      "events": [{ "name": "update:open", "type": "[value: boolean]" }],
+      "slots": [
+        { "name": "brand", "type": "any" },
+        { "name": "end", "type": "any" },
+        { "name": "icon", "type": "{ item: TNavItem; }" },
+        {
+          "name": "item",
+          "type": "{ item: TNavItem; active: boolean; menu: boolean; linkClass: string; attrs: NavLinkAttrs; }"
+        }
+      ],
+      "exposed": []
+    },
+    "TOffcanvas": {
+      "props": [
+        { "name": "dismissible", "type": "boolean | undefined", "required": false, "default": "true" },
+        { "name": "modal", "type": "boolean | undefined", "required": false, "default": "true" },
+        { "name": "open", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "placement",
+          "type": "\"top\" | \"start\" | \"bottom\" | \"end\" | undefined",
+          "required": false,
+          "default": "\"end\""
+        },
+        { "name": "title", "type": "string", "required": true },
+        { "name": "width", "type": "number | undefined", "required": false }
+      ],
+      "events": [
+        { "name": "closed", "type": "[]" },
+        { "name": "update:open", "type": "[value: boolean]" }
+      ],
+      "slots": [
+        { "name": "default", "type": "{ close: () => void; }" },
+        { "name": "footer", "type": "{ close: () => void; }" },
+        { "name": "header", "type": "any" }
+      ],
+      "exposed": []
+    },
+    "TOtpInput": {
+      "props": [
+        {
+          "name": "autocomplete",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"one-time-code\""
+        },
+        {
+          "name": "connected",
+          "type": "boolean | undefined",
+          "description": "Draws the cells joined, with no gap between them.",
+          "required": false,
+          "default": "false"
+        },
+        { "name": "disabled", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "groups",
+          "type": "readonly number[] | undefined",
+          "description": "Splits the cells into groups of these sizes, with `separator` between them.",
+          "required": false,
+          "default": "undefined"
+        },
+        { "name": "invalid", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "length",
+          "type": "number | undefined",
+          "description": "How many characters, 1 to 32. Default: the sum of `groups`, else 6.",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "mask",
+          "type": "boolean | undefined",
+          "description": "Shows a dot in each filled cell instead of its character.",
+          "required": false,
+          "default": "false"
+        },
+        { "name": "modelValue", "type": "string | undefined", "required": false },
+        { "name": "readonly", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "separator", "type": "string | undefined", "required": false, "default": "\"·\"" },
+        {
+          "name": "size",
+          "type": "\"md\" | \"sm\" | \"lg\" | undefined",
+          "required": false,
+          "default": "\"md\""
+        },
+        {
+          "name": "type",
+          "type": "TOtpInputType | undefined",
+          "description": "Which characters the code takes.",
+          "required": false,
+          "default": "\"numeric\""
+        },
+        { "name": "valid", "type": "boolean | undefined", "required": false, "default": "false" }
+      ],
+      "events": [
+        { "name": "complete", "type": "[value: string]" },
+        { "name": "load-error", "type": "[reason: unknown]" },
+        { "name": "update:modelValue", "type": "[value: string | undefined]" }
+      ],
+      "slots": [],
+      "exposed": []
+    },
+    "TPage": {
+      "props": [
+        { "name": "centered", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "container",
+          "type": "false | PageHeaderContainer | undefined",
+          "required": false,
+          "default": "\"xl\""
+        },
+        { "name": "layout", "type": "PageLayout | undefined", "required": false, "default": "undefined" }
+      ],
+      "events": [],
+      "slots": [
+        { "name": "default", "type": "any" },
+        { "name": "footer", "type": "any" },
+        { "name": "header", "type": "any" },
+        { "name": "navbar", "type": "any" },
+        { "name": "sidebar", "type": "any" }
+      ],
+      "exposed": []
+    },
+    "TPageHeader": {
+      "props": [
+        {
+          "name": "container",
+          "type": "false | PageHeaderContainer | undefined",
+          "required": false,
+          "default": "\"xl\""
+        },
+        { "name": "level", "type": "PageHeaderLevel | undefined", "required": false, "default": "2" },
+        { "name": "pretitle", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "subtitle", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "title", "type": "string", "required": true }
+      ],
+      "events": [],
+      "slots": [
+        { "name": "actions", "type": "any" },
+        { "name": "breadcrumb", "type": "any" },
+        { "name": "pretitle", "type": "any" },
+        { "name": "subtitle", "type": "any" },
+        { "name": "title-end", "type": "any" }
+      ],
+      "exposed": []
+    },
+    "TPagination": {
+      "props": [
+        { "name": "page", "type": "number | undefined", "required": false, "default": "1" },
+        { "name": "pageSize", "type": "number | undefined", "required": false, "default": "20" },
+        {
+          "name": "pageSizeOptions",
+          "type": "readonly number[] | undefined",
+          "required": false,
+          "default": "[10, 20, 50, 100]"
+        },
+        { "name": "summary", "type": "boolean | undefined", "required": false, "default": "true" },
+        { "name": "total", "type": "number", "required": true }
+      ],
+      "events": [
+        { "name": "update:page", "type": "[value: number]" },
+        { "name": "update:pageSize", "type": "[value: number]" }
+      ],
+      "slots": [],
+      "exposed": []
+    },
+    "TPasswordStrength": {
+      "props": [
+        { "name": "disabled", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "invalid", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "minLength",
+          "type": "string | number | undefined",
+          "description": "The length a password needs before its length scores; a numeric string counts as its number.",
+          "required": false,
+          "default": "8"
+        },
+        { "name": "modelValue", "type": "string | undefined", "required": false },
+        { "name": "readonly", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "size",
+          "type": "\"md\" | \"sm\" | \"lg\" | undefined",
+          "required": false,
+          "default": "\"md\""
+        },
+        { "name": "valid", "type": "boolean | undefined", "required": false, "default": "false" }
+      ],
+      "events": [
+        { "name": "load-error", "type": "[reason: unknown]" },
+        { "name": "strength", "type": "[level: TPasswordStrengthLevel | null]" },
+        { "name": "update:modelValue", "type": "[value: string | undefined]" }
+      ],
+      "slots": [],
+      "exposed": []
+    },
+    "TPlaceholder": {
+      "props": [
+        {
+          "name": "animation",
+          "type": "\"glow\" | \"wave\" | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "color",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "size",
+          "type": "\"md\" | \"sm\" | \"lg\" | \"xs\" | undefined",
+          "required": false,
+          "default": "\"md\""
+        },
+        {
+          "name": "width",
+          "type": "1 | 3 | 2 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | undefined",
+          "required": false,
+          "default": "12"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "exposed": []
+    },
+    "TPopover": {
+      "props": [
+        { "name": "content", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "label", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "open", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "placement",
+          "type": "\"top\" | \"bottom\" | \"right\" | \"left\" | undefined",
+          "required": false,
+          "default": "\"right\""
+        },
+        { "name": "title", "type": "string | undefined", "required": false, "default": "undefined" }
+      ],
+      "events": [{ "name": "update:open", "type": "[value: boolean]" }],
+      "slots": [
+        { "name": "default", "type": "{ close: () => void; }" },
+        { "name": "title", "type": "any" },
+        { "name": "trigger", "type": "{ open: boolean; }" }
+      ],
+      "exposed": []
+    },
+    "TProgress": {
+      "props": [
+        { "name": "animated", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "color",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        { "name": "indeterminate", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "label", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "max", "type": "number | undefined", "required": false, "default": "100" },
+        {
+          "name": "segments",
+          "type": "readonly ProgressSegment[] | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "size",
+          "type": "\"md\" | \"sm\" | \"lg\" | \"xl\" | undefined",
+          "required": false,
+          "default": "\"md\""
+        },
+        { "name": "striped", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "value", "type": "number | undefined", "required": false, "default": "0" }
+      ],
+      "events": [],
+      "slots": [],
+      "exposed": []
+    },
+    "TProgressSteps": {
+      "props": [
+        {
+          "name": "color",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false,
+          "default": "\"primary\""
+        },
+        { "name": "label", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "total", "type": "number", "required": true },
+        { "name": "value", "type": "number", "required": true }
+      ],
+      "events": [],
+      "slots": [],
+      "exposed": []
+    },
+    "TRadio": {
+      "props": [
+        { "name": "disabled", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "inline", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "invalid", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "label", "type": "string", "required": true },
+        { "name": "modelValue", "type": "string | undefined", "required": false },
+        { "name": "name", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "options", "type": "readonly TChoiceOption[]", "required": true },
+        { "name": "valid", "type": "boolean | undefined", "required": false, "default": "false" }
+      ],
+      "events": [{ "name": "update:modelValue", "type": "[value: string | undefined]" }],
+      "slots": [],
+      "exposed": []
+    },
+    "TRange": {
+      "props": [
+        { "name": "disabled", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "invalid", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "max", "type": "number | undefined", "required": false, "default": "undefined" },
+        { "name": "min", "type": "number | undefined", "required": false, "default": "undefined" },
+        { "name": "modelValue", "type": "number | undefined", "required": false },
+        { "name": "step", "type": "number | \"any\" | undefined", "required": false, "default": "undefined" },
+        { "name": "valid", "type": "boolean | undefined", "required": false, "default": "false" }
+      ],
+      "events": [{ "name": "update:modelValue", "type": "[value: number | undefined]" }],
+      "slots": [],
+      "exposed": []
+    },
+    "TRibbon": {
+      "props": [
+        { "name": "bookmark", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "color",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        { "name": "label", "type": "string | undefined", "required": false, "default": "undefined" },
+        {
+          "name": "position",
+          "type": "\"start\" | \"end\" | \"end-bottom\" | \"start-bottom\" | \"top-end\" | \"top-start\" | undefined",
+          "required": false,
+          "default": "\"end\""
+        }
+      ],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TRowActions": {
+      "props": [
+        {
+          "name": "align",
+          "type": "\"start\" | \"end\" | undefined",
+          "required": false,
+          "default": "\"end\""
+        },
+        { "name": "items", "type": "readonly RowActionItem[]", "required": true },
+        { "name": "label", "type": "string", "required": true }
+      ],
+      "events": [{ "name": "select", "type": "[key: string]" }],
+      "slots": [{ "name": "icon", "type": "any" }],
+      "exposed": []
+    },
+    "TSegmentedControl": {
+      "props": [
+        { "name": "disabled", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "fill", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "label", "type": "string", "required": true },
+        { "name": "modelValue", "type": "string | undefined", "required": false },
+        { "name": "options", "type": "readonly TSegmentedOption[]", "required": true },
+        {
+          "name": "size",
+          "type": "\"md\" | \"sm\" | \"lg\" | undefined",
+          "required": false,
+          "default": "\"md\""
+        },
+        { "name": "vertical", "type": "boolean | undefined", "required": false, "default": "false" }
+      ],
+      "events": [{ "name": "update:modelValue", "type": "[value: string | undefined]" }],
+      "slots": [{ "name": "option", "type": "{ option: TSegmentedOption; checked: boolean; }" }],
+      "exposed": []
+    },
+    "TSelect": {
+      "props": [
+        { "name": "disabled", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "invalid", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "modelValue", "type": "string | undefined", "required": false },
+        {
+          "name": "options",
+          "type": "readonly TSelectOption[] | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        { "name": "placeholder", "type": "string | undefined", "required": false, "default": "undefined" },
+        {
+          "name": "size",
+          "type": "\"md\" | \"sm\" | \"lg\" | undefined",
+          "required": false,
+          "default": "\"md\""
+        },
+        { "name": "valid", "type": "boolean | undefined", "required": false, "default": "false" }
+      ],
+      "events": [{ "name": "update:modelValue", "type": "[value: string | undefined]" }],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TSelectGroup": {
+      "props": [
+        { "name": "disabled", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "invalid", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "label", "type": "string", "required": true },
+        { "name": "modelValue", "type": "string | readonly string[] | undefined", "required": false },
+        { "name": "multiple", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "name", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "options", "type": "readonly TChoiceOption[]", "required": true },
+        { "name": "valid", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "variant",
+          "type": "\"default\" | \"pills\" | \"boxes\" | undefined",
+          "required": false,
+          "default": "\"default\""
+        },
+        { "name": "vertical", "type": "boolean | undefined", "required": false, "default": "false" }
+      ],
+      "events": [{ "name": "update:modelValue", "type": "[value: string | readonly string[] | undefined]" }],
+      "slots": [],
+      "exposed": []
+    },
+    "TSidebar": {
+      "props": [
+        { "name": "dark", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "end", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "expand", "type": "SidebarExpand | undefined", "required": false, "default": "\"lg\"" },
+        { "name": "items", "type": "readonly TNavItem[] | undefined", "required": false, "default": "[]" },
+        { "name": "label", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "open", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "tag",
+          "type": "\"div\" | \"aside\" | undefined",
+          "required": false,
+          "default": "\"aside\""
+        }
+      ],
+      "events": [{ "name": "update:open", "type": "[value: boolean]" }],
+      "slots": [
+        { "name": "brand", "type": "any" },
+        { "name": "icon", "type": "{ item: TNavItem; }" },
+        {
+          "name": "item",
+          "type": "{ item: TNavItem; active: boolean; menu: boolean; linkClass: string; attrs: NavLinkAttrs; }"
+        }
+      ],
+      "exposed": []
+    },
+    "TSignal": {
+      "props": [
+        { "name": "bars", "type": "3 | 2 | 4 | 5 | undefined", "required": false, "default": "3" },
+        {
+          "name": "color",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        { "name": "label", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "level", "type": "number", "required": true }
+      ],
+      "events": [],
+      "slots": [],
+      "exposed": []
+    },
+    "TSortable": {
+      "props": [
+        {
+          "name": "animation",
+          "type": "number | undefined",
+          "description": "How long the other items slide aside, in milliseconds; 0 when the user prefers reduced motion.",
+          "required": false,
+          "default": "150"
+        },
+        { "name": "disabled", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "handle",
+          "type": "string | undefined",
+          "description": "A selector inside each item that starts a drag; without one the whole item does.",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "itemKey",
+          "type": "string | undefined",
+          "description": "The property that tells items apart; an item that is not an object is its own key.",
+          "required": false,
+          "default": "\"id\""
+        },
+        { "name": "label", "type": "string", "description": "The list's accessible name.", "required": true },
+        {
+          "name": "modelValue",
+          "type": "readonly T[]",
+          "description": "The items, in their order; a drag or a keyboard move emits the new order.",
+          "required": true
+        },
+        {
+          "name": "tag",
+          "type": "\"div\" | \"ul\" | \"ol\" | undefined",
+          "required": false,
+          "default": "\"div\""
+        },
+        {
+          "name": "variant",
+          "type": "SortableVariant | undefined",
+          "required": false,
+          "default": "\"plain\""
+        }
+      ],
+      "events": [
+        { "name": "load-error", "type": "[reason: unknown]" },
+        { "name": "sort", "type": "[move: { from: number; to: number; }]" },
+        { "name": "update:modelValue", "type": "[value: T[]]" }
+      ],
+      "slots": [{ "name": "item", "type": "{ item: T; index: number; }" }],
+      "exposed": []
+    },
+    "TSparkline": {
+      "props": [
+        {
+          "name": "animation",
+          "type": "number | undefined",
+          "description": "How long a redraw tweens, in milliseconds; 0 redraws at once.",
+          "required": false,
+          "default": "300"
+        },
+        { "name": "barGap", "type": "number | undefined", "required": false, "default": "2" },
+        { "name": "barRadius", "type": "number | undefined", "required": false, "default": "2" },
+        {
+          "name": "color",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        { "name": "disabled", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "fill",
+          "type": "boolean | undefined",
+          "description": "Fills the area under a line.",
+          "required": false,
+          "default": "false"
+        },
+        { "name": "height", "type": "number | undefined", "required": false, "default": "24" },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "What the chart shows; with the values, its accessible name.",
+          "required": true
+        },
+        { "name": "max", "type": "number | undefined", "required": false, "default": "undefined" },
+        { "name": "min", "type": "number | undefined", "required": false, "default": "undefined" },
+        { "name": "pad", "type": "number | undefined", "required": false, "default": "2" },
+        {
+          "name": "size",
+          "type": "\"md\" | \"sm\" | \"lg\" | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "spot",
+          "type": "SparklineSpot | undefined",
+          "description": "Marks one point of a line.",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "square",
+          "type": "boolean | undefined",
+          "description": "Equal width and height, for a circle.",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "text",
+          "type": "string | number | undefined",
+          "description": "A text over the chart; `'auto'` shows the last value, or a circle's share.",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "threshold",
+          "type": "number | undefined",
+          "description": "A dashed guide at this value; bars below it take the negative colour.",
+          "required": false,
+          "default": "undefined"
+        },
+        { "name": "type", "type": "SparklineType | undefined", "required": false, "default": "\"line\"" },
+        { "name": "values", "type": "readonly number[]", "required": true },
+        {
+          "name": "valuesText",
+          "type": "string | undefined",
+          "description": "Replaces the values in the accessible name, for a long series.",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "width",
+          "type": "number | undefined",
+          "description": "The chart's drawing width and height, in SVG units; the box takes its size from `size`.",
+          "required": false,
+          "default": "80"
+        }
+      ],
+      "events": [{ "name": "load-error", "type": "[reason: unknown]" }],
+      "slots": [],
+      "exposed": []
+    },
+    "TSpinner": {
+      "props": [
+        {
+          "name": "color",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        { "name": "decorative", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "label", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "size", "type": "SpinnerSize | undefined", "required": false, "default": "\"md\"" },
+        {
+          "name": "variant",
+          "type": "\"border\" | \"grow\" | undefined",
+          "required": false,
+          "default": "\"border\""
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "exposed": []
+    },
+    "TStarRating": {
+      "props": [
+        {
+          "name": "color",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false,
+          "default": "\"yellow\""
+        },
+        { "name": "label", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "max", "type": "number | undefined", "required": false, "default": "5" },
+        { "name": "value", "type": "number", "required": true }
+      ],
+      "events": [],
+      "slots": [],
+      "exposed": []
+    },
+    "TStatTile": {
+      "props": [
+        { "name": "change", "type": "StatTileChange | undefined", "required": false },
+        { "name": "label", "type": "string", "required": true },
+        { "name": "loading", "type": "boolean | undefined", "required": false },
+        { "name": "sub", "type": "string | undefined", "required": false },
+        {
+          "name": "tone",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false
+        },
+        { "name": "value", "type": "string | number", "required": true }
+      ],
+      "events": [],
+      "slots": [
+        { "name": "breakdown", "type": "any" },
+        { "name": "icon", "type": "any" },
+        { "name": "sparkline", "type": "any" }
+      ],
+      "exposed": []
+    },
+    "TStatus": {
+      "props": [
+        { "name": "animated", "type": "boolean | undefined", "required": false },
+        {
+          "name": "color",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false
+        },
+        { "name": "dot", "type": "boolean | undefined", "required": false },
+        { "name": "lite", "type": "boolean | undefined", "required": false }
+      ],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TStatusDot": {
+      "props": [
+        { "name": "animated", "type": "boolean | undefined", "required": false },
+        {
+          "name": "color",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false
+        },
+        { "name": "label", "type": "string | undefined", "required": false }
+      ],
+      "events": [],
+      "slots": [],
+      "exposed": []
+    },
+    "TStep": {
+      "props": [{ "name": "active", "type": "boolean | undefined", "required": false }],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TSteps": {
+      "props": [
+        {
+          "name": "color",
+          "type": "\"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false
+        },
+        { "name": "counter", "type": "boolean | undefined", "required": false },
+        { "name": "label", "type": "string | undefined", "required": false },
+        { "name": "vertical", "type": "boolean | undefined", "required": false }
+      ],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TSwitch": {
+      "props": [
+        { "name": "description", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "disabled", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "inline", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "invalid", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "label", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "modelValue", "type": "boolean | undefined", "required": false },
+        { "name": "name", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "valid", "type": "boolean | undefined", "required": false, "default": "false" }
+      ],
+      "events": [{ "name": "update:modelValue", "type": "[value: boolean | undefined]" }],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TSwitchIcon": {
+      "props": [
+        { "name": "disabled", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "The button's accessible name; the icons carry no text.",
+          "required": true
+        },
+        { "name": "modelValue", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "variant",
+          "type": "SwitchIconVariant | undefined",
+          "required": false,
+          "default": "undefined"
+        }
+      ],
+      "events": [
+        { "name": "load-error", "type": "[reason: unknown]" },
+        { "name": "toggle", "type": "[event: TSwitchIconToggleEvent]" },
+        { "name": "update:modelValue", "type": "[value: boolean]" }
+      ],
+      "slots": [
+        { "name": "off", "type": "any" },
+        { "name": "on", "type": "any" }
+      ],
+      "exposed": []
+    },
+    "TTable": {
+      "props": [
+        { "name": "card", "type": "boolean | undefined", "required": false },
+        { "name": "clickableRows", "type": "boolean | undefined", "required": false },
+        { "name": "columns", "type": "readonly TableColumn[]", "required": true },
+        { "name": "emptyText", "type": "string | undefined", "required": false },
+        { "name": "emptyTitle", "type": "string | undefined", "required": false },
+        { "name": "error", "type": "string | undefined", "required": false },
+        { "name": "keepContent", "type": "boolean | undefined", "required": false },
+        { "name": "responsive", "type": "boolean | undefined", "required": false },
+        { "name": "retrying", "type": "boolean | undefined", "required": false },
+        { "name": "rowKey", "type": "string | undefined", "required": false, "default": "\"id\"" },
+        { "name": "rows", "type": "readonly object[]", "required": true },
+        { "name": "sort", "type": "TableSort | null | undefined", "required": false, "default": "null" },
+        { "name": "state", "type": "AsyncState | undefined", "required": false, "default": "\"ready\"" },
+        { "name": "stickyHeader", "type": "boolean | undefined", "required": false }
+      ],
+      "events": [
+        { "name": "retry", "type": "[]" },
+        { "name": "row-click", "type": "[row: Readonly<Record<string, unknown>>, index: number]" },
+        { "name": "update:sort", "type": "[value: TableSort | null]" }
+      ],
+      "slots": [
+        { "name": "empty", "type": "any" },
+        { "name": "empty-action", "type": "any" },
+        { "name": "footer", "type": "any" },
+        { "name": "illustration", "type": "any" },
+        { "name": "toolbar", "type": "any" }
+      ],
+      "exposed": []
+    },
+    "TTabs": {
+      "props": [
+        { "name": "card", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "fill", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "items", "type": "readonly TTabsItem[]", "required": true },
+        { "name": "keepMounted", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "label", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "modelValue", "type": "string | undefined", "required": false },
+        {
+          "name": "variant",
+          "type": "\"tabs\" | \"pills\" | undefined",
+          "required": false,
+          "default": "\"tabs\""
+        }
+      ],
+      "events": [{ "name": "update:modelValue", "type": "[value: string | undefined]" }],
+      "slots": [
+        { "name": "panel", "type": "{ item: TTabsItem; active: boolean; }" },
+        { "name": "tab", "type": "{ item: TTabsItem; active: boolean; }" }
+      ],
+      "exposed": []
+    },
+    "TTag": {
+      "props": [
+        { "name": "label", "type": "string | undefined", "required": false },
+        { "name": "removable", "type": "boolean | undefined", "required": false },
+        { "name": "removeLabel", "type": "string | undefined", "required": false }
+      ],
+      "events": [{ "name": "remove", "type": "[]" }],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TTagList": { "props": [], "events": [], "slots": [{ "name": "default", "type": "any" }], "exposed": [] },
+    "TTextarea": {
+      "props": [
+        { "name": "disabled", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "invalid", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "modelValue", "type": "string | undefined", "required": false },
+        { "name": "readonly", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "rows", "type": "number | undefined", "required": false, "default": "undefined" },
+        {
+          "name": "size",
+          "type": "\"md\" | \"sm\" | \"lg\" | undefined",
+          "required": false,
+          "default": "\"md\""
+        },
+        { "name": "valid", "type": "boolean | undefined", "required": false, "default": "false" }
+      ],
+      "events": [{ "name": "update:modelValue", "type": "[value: string | undefined]" }],
+      "slots": [],
+      "exposed": []
+    },
+    "TTimeline": {
+      "props": [
+        { "name": "label", "type": "string | undefined", "required": false },
+        { "name": "simple", "type": "boolean | undefined", "required": false }
+      ],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TTimelineItem": {
+      "props": [
+        {
+          "name": "color",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        { "name": "datetime", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "description", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "level", "type": "HeadingLevel | undefined", "required": false, "default": "3" },
+        { "name": "time", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "title", "type": "string | undefined", "required": false, "default": "undefined" }
+      ],
+      "events": [],
+      "slots": [
+        { "name": "default", "type": "any" },
+        { "name": "icon", "type": "any" },
+        { "name": "time", "type": "any" },
+        { "name": "title", "type": "any" }
+      ],
+      "exposed": []
+    },
+    "TToast": {
+      "props": [
+        { "name": "autohide", "type": "boolean | undefined", "required": false, "default": "true" },
+        {
+          "name": "color",
+          "type": "\"primary\" | \"secondary\" | \"success\" | \"info\" | \"warning\" | \"danger\" | \"light\" | \"dark\" | \"muted\" | \"blue\" | \"azure\" | \"indigo\" | \"purple\" | \"pink\" | \"red\" | \"orange\" | \"yellow\" | \"lime\" | \"green\" | \"teal\" | \"cyan\" | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        { "name": "delay", "type": "number | undefined", "required": false, "default": "5000" },
+        { "name": "dismissible", "type": "boolean | undefined", "required": false, "default": "true" },
+        { "name": "intent", "type": "ToastIntent | undefined", "required": false, "default": "\"status\"" },
+        { "name": "message", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "meta", "type": "string | undefined", "required": false, "default": "undefined" },
+        { "name": "open", "type": "boolean | undefined", "required": false, "default": "false" },
+        { "name": "title", "type": "string | undefined", "required": false, "default": "undefined" }
+      ],
+      "events": [
+        { "name": "closed", "type": "[]" },
+        { "name": "update:open", "type": "[value: boolean]" }
+      ],
+      "slots": [
+        { "name": "default", "type": "any" },
+        { "name": "header", "type": "any" }
+      ],
+      "exposed": []
+    },
+    "TToastHost": {
+      "props": [
+        { "name": "max", "type": "number | undefined", "required": false, "default": "3" },
+        {
+          "name": "placement",
+          "type": "\"top-end\" | \"top-start\" | \"bottom-end\" | \"top-center\" | \"bottom-start\" | \"bottom-center\" | undefined",
+          "required": false,
+          "default": "\"bottom-end\""
+        }
+      ],
+      "events": [],
+      "slots": [{ "name": "default", "type": "any" }],
+      "exposed": []
+    },
+    "TTooltip": {
+      "props": [
+        { "name": "open", "type": "boolean | undefined", "required": false, "default": "false" },
+        {
+          "name": "placement",
+          "type": "\"top\" | \"bottom\" | \"right\" | \"left\" | undefined",
+          "required": false,
+          "default": "\"top\""
+        },
+        { "name": "text", "type": "string | undefined", "required": false, "default": "undefined" }
+      ],
+      "events": [{ "name": "update:open", "type": "[value: boolean]" }],
+      "slots": [
+        { "name": "default", "type": "any" },
+        { "name": "trigger", "type": "any" }
+      ],
+      "exposed": []
+    },
+    "TTracking": {
+      "props": [
+        { "name": "blocks", "type": "readonly TrackingBlock[]", "required": true },
+        { "name": "label", "type": "string", "required": true },
+        { "name": "squares", "type": "boolean | undefined", "required": false }
+      ],
+      "events": [],
+      "slots": [],
+      "exposed": []
+    }
+  }
+}

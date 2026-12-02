@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "version": "1.0.0",
+  "source": "fixture",
+  "colors": ["blue", "green"],
+  "components": {
+    "widget": {
+      "title": "Widget",
+      "source": "fixture.scss",
+      "entries": [
+        { "group": "component", "class": "widget", "desc": "Container", "default": true },
+        { "group": "part", "class": "widget-label", "desc": "Label", "default": false },
+        {
+          "group": "color",
+          "class": "widget-{color}",
+          "desc": "Palette",
+          "default": false,
+          "expands": ["widget-blue"]
+        },
+        { "group": "size", "class": "widget-{size}", "desc": "Sizes", "default": false }
+      ],
+      "classes": ["widget", "widget-blue", "widget-label"],
+      "templates": ["widget-{size}"]
+    }
+  }
+}

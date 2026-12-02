@@ -1,0 +1,3248 @@
+{
+  "schema": 2,
+  "version": "1.6.0",
+  "source": "https://github.com/tabler/tabler/tree/@tabler/core@1.6.0",
+  "colors": [
+    "primary",
+    "secondary",
+    "success",
+    "warning",
+    "danger",
+    "info",
+    "dark",
+    "light",
+    "blue",
+    "azure",
+    "indigo",
+    "purple",
+    "pink",
+    "red",
+    "orange",
+    "yellow",
+    "lime",
+    "green",
+    "teal",
+    "cyan",
+    "facebook",
+    "twitter",
+    "x",
+    "linkedin",
+    "google",
+    "youtube",
+    "vimeo",
+    "dribbble",
+    "github",
+    "instagram",
+    "pinterest",
+    "vk",
+    "rss",
+    "flickr",
+    "bitbucket",
+    "tabler",
+    "white",
+    "gray"
+  ],
+  "components": {
+    "accordion": {
+      "title": "Accordion",
+      "source": "core/scss/ui/_accordion.scss",
+      "entries": [
+        { "group": "component", "class": "accordion", "desc": "Container element", "default": false },
+        { "group": "part", "class": "accordion-item", "desc": "One collapsible section", "default": false },
+        {
+          "group": "part",
+          "class": "accordion-header",
+          "desc": "Heading that holds the toggle button",
+          "default": false
+        },
+        { "group": "part", "class": "accordion-button", "desc": "The toggle itself", "default": false },
+        {
+          "group": "part",
+          "class": "accordion-body",
+          "desc": "Panel revealed when the section opens",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "accordion-button-toggle",
+          "desc": "Chevron indicator on the toggle",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "accordion-button-toggle-plus",
+          "desc": "Plus indicator that turns into a close icon when open",
+          "default": false
+        },
+        {
+          "group": "modifier",
+          "class": "accordion-flush",
+          "desc": "Removes the outer border and rounding, to sit flush in a parent",
+          "default": false
+        },
+        {
+          "group": "modifier",
+          "class": "accordion-inverted",
+          "desc": "Moves the toggle indicator to the start of the header",
+          "default": false
+        },
+        {
+          "group": "modifier",
+          "class": "accordion-tabs",
+          "desc": "Styles the headers as a row of tabs",
+          "default": false
+        }
+      ],
+      "classes": [
+        "accordion",
+        "accordion-body",
+        "accordion-button",
+        "accordion-button-toggle",
+        "accordion-button-toggle-plus",
+        "accordion-flush",
+        "accordion-header",
+        "accordion-inverted",
+        "accordion-item",
+        "accordion-tabs"
+      ],
+      "templates": []
+    },
+    "alert": {
+      "title": "Alert",
+      "source": "core/scss/ui/_alerts.scss",
+      "entries": [
+        { "group": "component", "class": "alert", "desc": "Container element", "default": false },
+        {
+          "group": "part",
+          "class": "alert-heading",
+          "desc": "Title line above the message",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "alert-description",
+          "desc": "Secondary text under the title",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "alert-icon",
+          "desc": "Icon slot, sized and colored with the alert",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "alert-link",
+          "desc": "Link inside the message, matched to the alert color",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "alert-action",
+          "desc": "Underlined link on its own line, for the next step",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "alert-list",
+          "desc": "List inside the alert, with the default list margin removed",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "alert-important",
+          "desc": "Solid fill in the alert color, with white text",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "alert-minor",
+          "desc": "Drops the tinted background, keeps a plain border",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "alert-dismissible",
+          "desc": "Reserves room on the trailing edge for the close button",
+          "default": false
+        },
+        {
+          "group": "color",
+          "class": "alert-{color}",
+          "desc": "Any base color, for example alert-success, alert-blue or alert-muted",
+          "default": false,
+          "expands": [
+            "alert-azure",
+            "alert-blue",
+            "alert-cyan",
+            "alert-danger",
+            "alert-dark",
+            "alert-green",
+            "alert-indigo",
+            "alert-info",
+            "alert-light",
+            "alert-lime",
+            "alert-orange",
+            "alert-pink",
+            "alert-primary",
+            "alert-purple",
+            "alert-red",
+            "alert-secondary",
+            "alert-success",
+            "alert-teal",
+            "alert-warning",
+            "alert-yellow"
+          ]
+        }
+      ],
+      "classes": [
+        "alert",
+        "alert-action",
+        "alert-azure",
+        "alert-blue",
+        "alert-cyan",
+        "alert-danger",
+        "alert-dark",
+        "alert-description",
+        "alert-dismissible",
+        "alert-green",
+        "alert-heading",
+        "alert-icon",
+        "alert-important",
+        "alert-indigo",
+        "alert-info",
+        "alert-light",
+        "alert-lime",
+        "alert-link",
+        "alert-list",
+        "alert-minor",
+        "alert-orange",
+        "alert-pink",
+        "alert-primary",
+        "alert-purple",
+        "alert-red",
+        "alert-secondary",
+        "alert-success",
+        "alert-teal",
+        "alert-warning",
+        "alert-yellow"
+      ],
+      "templates": []
+    },
+    "avatar": {
+      "title": "Avatar",
+      "source": "core/scss/ui/_avatars.scss",
+      "entries": [
+        { "group": "component", "class": "avatar", "desc": "Container element", "default": false },
+        {
+          "group": "part",
+          "class": "avatar-brand",
+          "desc": "Small brand mark in the bottom corner",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "avatar-cover",
+          "desc": "Pulls the avatar over the element above it, with a ring",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "avatar-upload-text",
+          "desc": "Label inside an empty upload slot",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "avatar-list",
+          "desc": "Wrapper that spaces several avatars in a row",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "avatar-square",
+          "desc": "Rounded corners instead of a circle",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "avatar-rounded",
+          "desc": "Fully round, the default shape",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "avatar-upload",
+          "desc": "Dashed empty slot for a picture that is not set yet",
+          "default": false
+        },
+        {
+          "group": "modifier",
+          "class": "avatar-list-stacked",
+          "desc": "Overlaps the avatars in the list",
+          "default": false
+        },
+        {
+          "group": "color",
+          "class": "bg-{color}",
+          "desc": "Any base color for an avatar with initials, for example bg-azure-lt",
+          "default": false,
+          "expands": [
+            "bg-azure",
+            "bg-bitbucket",
+            "bg-blue",
+            "bg-cyan",
+            "bg-danger",
+            "bg-dark",
+            "bg-dribbble",
+            "bg-facebook",
+            "bg-flickr",
+            "bg-github",
+            "bg-google",
+            "bg-green",
+            "bg-indigo",
+            "bg-info",
+            "bg-instagram",
+            "bg-light",
+            "bg-lime",
+            "bg-linkedin",
+            "bg-orange",
+            "bg-pink",
+            "bg-pinterest",
+            "bg-primary",
+            "bg-purple",
+            "bg-red",
+            "bg-rss",
+            "bg-secondary",
+            "bg-success",
+            "bg-tabler",
+            "bg-teal",
+            "bg-twitter",
+            "bg-vimeo",
+            "bg-vk",
+            "bg-warning",
+            "bg-white",
+            "bg-x",
+            "bg-yellow",
+            "bg-youtube"
+          ]
+        },
+        {
+          "group": "size",
+          "class": "avatar-{size}",
+          "desc": "From avatar-xxs to avatar-2xl; avatar-list-{size} sizes a whole list",
+          "default": false
+        }
+      ],
+      "classes": [
+        "avatar",
+        "avatar-brand",
+        "avatar-cover",
+        "avatar-list",
+        "avatar-list-stacked",
+        "avatar-rounded",
+        "avatar-square",
+        "avatar-upload",
+        "avatar-upload-text",
+        "bg-azure",
+        "bg-bitbucket",
+        "bg-blue",
+        "bg-cyan",
+        "bg-danger",
+        "bg-dark",
+        "bg-dribbble",
+        "bg-facebook",
+        "bg-flickr",
+        "bg-github",
+        "bg-google",
+        "bg-green",
+        "bg-indigo",
+        "bg-info",
+        "bg-instagram",
+        "bg-light",
+        "bg-lime",
+        "bg-linkedin",
+        "bg-orange",
+        "bg-pink",
+        "bg-pinterest",
+        "bg-primary",
+        "bg-purple",
+        "bg-red",
+        "bg-rss",
+        "bg-secondary",
+        "bg-success",
+        "bg-tabler",
+        "bg-teal",
+        "bg-twitter",
+        "bg-vimeo",
+        "bg-vk",
+        "bg-warning",
+        "bg-white",
+        "bg-x",
+        "bg-yellow",
+        "bg-youtube"
+      ],
+      "templates": ["avatar-{size}"]
+    },
+    "badge": {
+      "title": "Badge",
+      "source": "core/scss/ui/_badges.scss",
+      "entries": [
+        { "group": "component", "class": "badge", "desc": "Container element", "default": false },
+        {
+          "group": "part",
+          "class": "badge-dot",
+          "desc": "Small dot with no text, for a status marker",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "badge-icononly",
+          "desc": "Square badge holding only an icon",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "badge-notification",
+          "desc": "Positions the badge over the corner of its parent",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "badge-list",
+          "desc": "Wrapper that spaces several badges in a row",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "badge-outline",
+          "desc": "Transparent fill with a colored border",
+          "default": false
+        },
+        { "group": "modifier", "class": "badge-pill", "desc": "Fully rounded ends", "default": false },
+        {
+          "group": "behavior",
+          "class": "badge-blink",
+          "desc": "Pulsing animation, for a live counter",
+          "default": false
+        },
+        {
+          "group": "color",
+          "class": "bg-{color}",
+          "desc": "Any base color, for example bg-green or bg-red",
+          "default": false,
+          "expands": [
+            "bg-azure",
+            "bg-bitbucket",
+            "bg-blue",
+            "bg-cyan",
+            "bg-danger",
+            "bg-dark",
+            "bg-dribbble",
+            "bg-facebook",
+            "bg-flickr",
+            "bg-github",
+            "bg-google",
+            "bg-green",
+            "bg-indigo",
+            "bg-info",
+            "bg-instagram",
+            "bg-light",
+            "bg-lime",
+            "bg-linkedin",
+            "bg-orange",
+            "bg-pink",
+            "bg-pinterest",
+            "bg-primary",
+            "bg-purple",
+            "bg-red",
+            "bg-rss",
+            "bg-secondary",
+            "bg-success",
+            "bg-tabler",
+            "bg-teal",
+            "bg-twitter",
+            "bg-vimeo",
+            "bg-vk",
+            "bg-warning",
+            "bg-white",
+            "bg-x",
+            "bg-yellow",
+            "bg-youtube"
+          ]
+        },
+        { "group": "size", "class": "badge-sm", "desc": "Small size", "default": false },
+        { "group": "size", "class": "badge-lg", "desc": "Large size", "default": false }
+      ],
+      "classes": [
+        "badge",
+        "badge-blink",
+        "badge-dot",
+        "badge-icononly",
+        "badge-lg",
+        "badge-list",
+        "badge-notification",
+        "badge-outline",
+        "badge-pill",
+        "badge-sm",
+        "bg-azure",
+        "bg-bitbucket",
+        "bg-blue",
+        "bg-cyan",
+        "bg-danger",
+        "bg-dark",
+        "bg-dribbble",
+        "bg-facebook",
+        "bg-flickr",
+        "bg-github",
+        "bg-google",
+        "bg-green",
+        "bg-indigo",
+        "bg-info",
+        "bg-instagram",
+        "bg-light",
+        "bg-lime",
+        "bg-linkedin",
+        "bg-orange",
+        "bg-pink",
+        "bg-pinterest",
+        "bg-primary",
+        "bg-purple",
+        "bg-red",
+        "bg-rss",
+        "bg-secondary",
+        "bg-success",
+        "bg-tabler",
+        "bg-teal",
+        "bg-twitter",
+        "bg-vimeo",
+        "bg-vk",
+        "bg-warning",
+        "bg-white",
+        "bg-x",
+        "bg-yellow",
+        "bg-youtube"
+      ],
+      "templates": []
+    },
+    "breadcrumb": {
+      "title": "Breadcrumb",
+      "source": "core/scss/ui/_breadcrumbs.scss",
+      "entries": [
+        {
+          "group": "component",
+          "class": "breadcrumb",
+          "desc": "Container element, an ordered list",
+          "default": false
+        },
+        { "group": "part", "class": "breadcrumb-item", "desc": "One step in the trail", "default": false },
+        {
+          "group": "style",
+          "class": "breadcrumb-arrows",
+          "desc": "Chevron between the items",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "breadcrumb-bullets",
+          "desc": "Bullet between the items",
+          "default": false
+        },
+        { "group": "style", "class": "breadcrumb-dots", "desc": "Dot between the items", "default": false },
+        {
+          "group": "style",
+          "class": "breadcrumb-muted",
+          "desc": "Quieter text color for the whole trail",
+          "default": false
+        }
+      ],
+      "classes": [
+        "breadcrumb",
+        "breadcrumb-arrows",
+        "breadcrumb-bullets",
+        "breadcrumb-dots",
+        "breadcrumb-item",
+        "breadcrumb-muted"
+      ],
+      "templates": []
+    },
+    "button": {
+      "title": "Button",
+      "source": "core/scss/ui/_buttons.scss",
+      "entries": [
+        {
+          "group": "component",
+          "class": "btn",
+          "desc": "Container element, on a button or a link",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "btn-action",
+          "desc": "Quiet icon button for a card or a table row",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "btn-actions",
+          "desc": "Wrapper that groups action buttons",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "btn-list",
+          "desc": "Spaces several buttons in a row; add btn-list-center to center them",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "btn-group",
+          "desc": "Joins buttons into one control; btn-group-vertical stacks them",
+          "default": false
+        },
+        { "group": "part", "class": "btn-toolbar", "desc": "Groups several button groups", "default": false },
+        {
+          "group": "part",
+          "class": "btn-check",
+          "desc": "Hidden input that turns a label into a toggle button",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "btn-outline",
+          "desc": "Transparent fill with a colored border",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "btn-ghost",
+          "desc": "No fill and no border until hovered",
+          "default": false
+        },
+        { "group": "style", "class": "btn-link", "desc": "Renders as a plain link", "default": false },
+        { "group": "modifier", "class": "btn-pill", "desc": "Fully rounded ends", "default": false },
+        { "group": "modifier", "class": "btn-square", "desc": "Sharp corners", "default": false },
+        {
+          "group": "modifier",
+          "class": "btn-icon",
+          "desc": "Square button holding only an icon; it still needs an aria-label",
+          "default": false
+        },
+        {
+          "group": "modifier",
+          "class": "btn-floating",
+          "desc": "Pins the button to the bottom corner of the viewport",
+          "default": false
+        },
+        {
+          "group": "behavior",
+          "class": "btn-loading",
+          "desc": "Hides the label and draws a spinner; pair it with disabled and aria-busy",
+          "default": false
+        },
+        {
+          "group": "behavior",
+          "class": "btn-animate-icon",
+          "desc": "Animates the icon on hover, with -pulse, -rotate, -shake, -tada or -move-start",
+          "default": false
+        },
+        {
+          "group": "color",
+          "class": "btn-{color}",
+          "desc": "Any base or social color, for example btn-primary or btn-facebook",
+          "default": false,
+          "expands": [
+            "btn-azure",
+            "btn-bitbucket",
+            "btn-blue",
+            "btn-cyan",
+            "btn-danger",
+            "btn-dark",
+            "btn-dribbble",
+            "btn-facebook",
+            "btn-flickr",
+            "btn-github",
+            "btn-google",
+            "btn-green",
+            "btn-indigo",
+            "btn-info",
+            "btn-instagram",
+            "btn-light",
+            "btn-lime",
+            "btn-linkedin",
+            "btn-orange",
+            "btn-pink",
+            "btn-pinterest",
+            "btn-primary",
+            "btn-purple",
+            "btn-red",
+            "btn-rss",
+            "btn-secondary",
+            "btn-success",
+            "btn-tabler",
+            "btn-teal",
+            "btn-twitter",
+            "btn-vimeo",
+            "btn-vk",
+            "btn-warning",
+            "btn-x",
+            "btn-yellow",
+            "btn-youtube"
+          ]
+        },
+        { "group": "size", "class": "btn-sm", "desc": "Small size", "default": false },
+        { "group": "size", "class": "btn-lg", "desc": "Large size", "default": false },
+        { "group": "size", "class": "btn-xl", "desc": "Extra large size", "default": false }
+      ],
+      "classes": [
+        "btn",
+        "btn-action",
+        "btn-actions",
+        "btn-animate-icon",
+        "btn-azure",
+        "btn-bitbucket",
+        "btn-blue",
+        "btn-check",
+        "btn-cyan",
+        "btn-danger",
+        "btn-dark",
+        "btn-dribbble",
+        "btn-facebook",
+        "btn-flickr",
+        "btn-floating",
+        "btn-ghost",
+        "btn-github",
+        "btn-google",
+        "btn-green",
+        "btn-group",
+        "btn-icon",
+        "btn-indigo",
+        "btn-info",
+        "btn-instagram",
+        "btn-lg",
+        "btn-light",
+        "btn-lime",
+        "btn-link",
+        "btn-linkedin",
+        "btn-list",
+        "btn-loading",
+        "btn-orange",
+        "btn-outline",
+        "btn-pill",
+        "btn-pink",
+        "btn-pinterest",
+        "btn-primary",
+        "btn-purple",
+        "btn-red",
+        "btn-rss",
+        "btn-secondary",
+        "btn-sm",
+        "btn-square",
+        "btn-success",
+        "btn-tabler",
+        "btn-teal",
+        "btn-toolbar",
+        "btn-twitter",
+        "btn-vimeo",
+        "btn-vk",
+        "btn-warning",
+        "btn-x",
+        "btn-xl",
+        "btn-yellow",
+        "btn-youtube"
+      ],
+      "templates": []
+    },
+    "card": {
+      "title": "Card",
+      "source": "core/scss/ui/_cards.scss",
+      "entries": [
+        { "group": "component", "class": "card", "desc": "Container element", "default": false },
+        { "group": "part", "class": "card-header", "desc": "Title bar at the top", "default": false },
+        {
+          "group": "part",
+          "class": "card-title",
+          "desc": "Heading, inside the header or the body",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "card-subtitle",
+          "desc": "Small label above the title",
+          "default": false
+        },
+        { "group": "part", "class": "card-body", "desc": "Content area", "default": false },
+        { "group": "part", "class": "card-footer", "desc": "Row at the bottom", "default": false },
+        {
+          "group": "part",
+          "class": "card-meta",
+          "desc": "Muted secondary line, for a role or a date",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "card-actions",
+          "desc": "Slot for controls on the trailing edge of the header",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "card-btn",
+          "desc": "Full width action along the bottom edge",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "card-img-top",
+          "desc": "Image above the body; card-img-end rounds the trailing corners instead",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "card-img-overlay",
+          "desc": "Content laid over an image; add card-img-overlay-dark for a scrim",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "card-cover",
+          "desc": "Header with a background photo and an overlay; card-cover-blurred blurs it",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "card-stamp",
+          "desc": "Large decorative mark in the corner",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "card-status-top",
+          "desc": "Colored bar on an edge; also -bottom and -start",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "card-progress",
+          "desc": "Progress bar attached to the card edge",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "card-tabs",
+          "desc": "Wrapper for a card whose header is a row of tabs",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "card-header-tabs",
+          "desc": "Tabs inside the header; card-header-pills for the pill style",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "card-table",
+          "desc": "Table that sits flush inside the card",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "card-code",
+          "desc": "Replaces the body for a code block, removing the padding",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "card-list-group",
+          "desc": "List group that sits flush inside the card",
+          "default": false
+        },
+        { "group": "style", "class": "card-borderless", "desc": "Removes the border", "default": false },
+        {
+          "group": "style",
+          "class": "card-transparent",
+          "desc": "Removes the background and the border",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "card-dashed",
+          "desc": "Dashed border, for an empty or a placeholder card",
+          "default": false
+        },
+        {
+          "group": "modifier",
+          "class": "card-stacked",
+          "desc": "Draws a second card behind this one",
+          "default": false
+        },
+        {
+          "group": "modifier",
+          "class": "card-rotate-start",
+          "desc": "Tilts the card; also -end, -left and -right",
+          "default": false
+        },
+        {
+          "group": "modifier",
+          "class": "card-body-scrollable",
+          "desc": "Scrolls the body instead of growing the card",
+          "default": false
+        },
+        {
+          "group": "behavior",
+          "class": "card-active",
+          "desc": "Marks the card as selected",
+          "default": false
+        },
+        { "group": "behavior", "class": "card-inactive", "desc": "Dims the card", "default": false },
+        {
+          "group": "behavior",
+          "class": "card-link",
+          "desc": "Whole card is a link; -pop and -rotate add a hover effect",
+          "default": false
+        },
+        { "group": "size", "class": "card-sm", "desc": "Tighter padding", "default": false },
+        { "group": "size", "class": "card-md", "desc": "Default padding", "default": false },
+        { "group": "size", "class": "card-lg", "desc": "Roomier padding", "default": false }
+      ],
+      "classes": [
+        "card",
+        "card-actions",
+        "card-active",
+        "card-body",
+        "card-body-scrollable",
+        "card-borderless",
+        "card-btn",
+        "card-code",
+        "card-cover",
+        "card-dashed",
+        "card-footer",
+        "card-header",
+        "card-header-tabs",
+        "card-img-overlay",
+        "card-img-top",
+        "card-inactive",
+        "card-lg",
+        "card-link",
+        "card-list-group",
+        "card-md",
+        "card-meta",
+        "card-progress",
+        "card-rotate-start",
+        "card-sm",
+        "card-stacked",
+        "card-stamp",
+        "card-status-top",
+        "card-subtitle",
+        "card-table",
+        "card-tabs",
+        "card-title",
+        "card-transparent"
+      ],
+      "templates": []
+    },
+    "card-gradient": {
+      "title": "Card gradient",
+      "source": "core/scss/ui/_cards.scss",
+      "entries": [
+        {
+          "group": "component",
+          "class": "card-gradient",
+          "desc": "Applied with card, fills the card with a gradient",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "card-gradient-{preset}",
+          "desc": "Ready-made blends - disco, gold, love, mellow, ocean, psychedelic, rainbow, snow, sun",
+          "default": false
+        },
+        {
+          "group": "behavior",
+          "class": "card-gradient-animated",
+          "desc": "Slowly shifts the gradient",
+          "default": false
+        },
+        {
+          "group": "direction",
+          "class": "card-gradient-bottom",
+          "desc": "Starts the gradient at the bottom edge",
+          "default": false
+        },
+        {
+          "group": "color",
+          "class": "card-gradient-{color}",
+          "desc": "Any base color as the gradient start",
+          "default": false,
+          "expands": [
+            "card-gradient-azure",
+            "card-gradient-blue",
+            "card-gradient-cyan",
+            "card-gradient-danger",
+            "card-gradient-dark",
+            "card-gradient-gray",
+            "card-gradient-green",
+            "card-gradient-indigo",
+            "card-gradient-info",
+            "card-gradient-light",
+            "card-gradient-lime",
+            "card-gradient-orange",
+            "card-gradient-pink",
+            "card-gradient-primary",
+            "card-gradient-purple",
+            "card-gradient-red",
+            "card-gradient-secondary",
+            "card-gradient-success",
+            "card-gradient-teal",
+            "card-gradient-warning",
+            "card-gradient-white",
+            "card-gradient-yellow"
+          ]
+        },
+        {
+          "group": "color",
+          "class": "card-gradient-start",
+          "desc": "Sets the first color stop with a CSS custom property",
+          "default": false
+        },
+        {
+          "group": "color",
+          "class": "card-gradient-end",
+          "desc": "Sets the second color stop",
+          "default": false
+        }
+      ],
+      "classes": [
+        "card-gradient",
+        "card-gradient-animated",
+        "card-gradient-azure",
+        "card-gradient-blue",
+        "card-gradient-bottom",
+        "card-gradient-cyan",
+        "card-gradient-danger",
+        "card-gradient-dark",
+        "card-gradient-end",
+        "card-gradient-gray",
+        "card-gradient-green",
+        "card-gradient-indigo",
+        "card-gradient-info",
+        "card-gradient-light",
+        "card-gradient-lime",
+        "card-gradient-orange",
+        "card-gradient-pink",
+        "card-gradient-primary",
+        "card-gradient-purple",
+        "card-gradient-red",
+        "card-gradient-secondary",
+        "card-gradient-start",
+        "card-gradient-success",
+        "card-gradient-teal",
+        "card-gradient-warning",
+        "card-gradient-white",
+        "card-gradient-yellow"
+      ],
+      "templates": ["card-gradient-{preset}"]
+    },
+    "carousel": {
+      "title": "Carousel",
+      "source": "core/scss/ui/_carousel.scss",
+      "entries": [
+        { "group": "component", "class": "carousel", "desc": "Container element", "default": false },
+        { "group": "part", "class": "carousel-inner", "desc": "Wrapper around the slides", "default": false },
+        { "group": "part", "class": "carousel-item", "desc": "One slide", "default": false },
+        { "group": "part", "class": "carousel-caption", "desc": "Text block over a slide", "default": false },
+        {
+          "group": "part",
+          "class": "carousel-indicators",
+          "desc": "Row of buttons that jump to a slide",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "carousel-control-prev",
+          "desc": "Previous control; use a button so it can take focus",
+          "default": false
+        },
+        { "group": "part", "class": "carousel-control-next", "desc": "Next control", "default": false },
+        {
+          "group": "style",
+          "class": "carousel-caption-background",
+          "desc": "Adds a scrim behind the caption",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "carousel-indicators-dot",
+          "desc": "Round dot indicators",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "carousel-indicators-thumb",
+          "desc": "Thumbnail indicators",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "carousel-indicators-vertical",
+          "desc": "Stacks the indicators down the side",
+          "default": false
+        },
+        {
+          "group": "behavior",
+          "class": "carousel-fade",
+          "desc": "Crossfades between slides instead of sliding",
+          "default": false
+        }
+      ],
+      "classes": [
+        "carousel",
+        "carousel-caption",
+        "carousel-caption-background",
+        "carousel-control-next",
+        "carousel-control-prev",
+        "carousel-fade",
+        "carousel-indicators",
+        "carousel-indicators-dot",
+        "carousel-indicators-thumb",
+        "carousel-indicators-vertical",
+        "carousel-inner",
+        "carousel-item"
+      ],
+      "templates": []
+    },
+    "chat": {
+      "title": "Chat",
+      "source": "core/scss/ui/_chat.scss",
+      "entries": [
+        { "group": "component", "class": "chat", "desc": "Container element", "default": false },
+        {
+          "group": "part",
+          "class": "chat-bubbles",
+          "desc": "Wrapper around a group of messages from one author",
+          "default": false
+        },
+        { "group": "part", "class": "chat-bubble", "desc": "A single message", "default": false },
+        {
+          "group": "part",
+          "class": "chat-bubble-title",
+          "desc": "Header line of a message, holding the author and the time",
+          "default": false
+        },
+        { "group": "part", "class": "chat-bubble-author", "desc": "Author name", "default": false },
+        { "group": "part", "class": "chat-bubble-date", "desc": "Timestamp", "default": false },
+        { "group": "part", "class": "chat-bubble-body", "desc": "Message text", "default": false },
+        {
+          "group": "style",
+          "class": "chat-bubble-me",
+          "desc": "Marks the message as sent by the current user",
+          "default": false
+        }
+      ],
+      "classes": [
+        "chat",
+        "chat-bubble",
+        "chat-bubble-author",
+        "chat-bubble-body",
+        "chat-bubble-date",
+        "chat-bubble-me",
+        "chat-bubble-title",
+        "chat-bubbles"
+      ],
+      "templates": []
+    },
+    "confetti": {
+      "title": "Confetti",
+      "source": "core/js/src/confetti.ts",
+      "entries": [],
+      "classes": [],
+      "templates": []
+    },
+    "datagrid": {
+      "title": "Data grid",
+      "source": "core/scss/ui/_datagrid.scss",
+      "entries": [
+        {
+          "group": "component",
+          "class": "datagrid",
+          "desc": "Container element, a responsive grid of label and value pairs",
+          "default": false
+        },
+        { "group": "part", "class": "datagrid-title", "desc": "Label above a value", "default": false }
+      ],
+      "classes": ["datagrid", "datagrid-title"],
+      "templates": []
+    },
+    "divider": {
+      "title": "Divider",
+      "source": "core/scss/ui/_type.scss",
+      "entries": [
+        { "group": "component", "class": "hr", "desc": "Applied to the hr element", "default": false },
+        {
+          "group": "part",
+          "class": "hr-text",
+          "desc": "Divider with a label; the text sits in a child element",
+          "default": false
+        },
+        {
+          "group": "modifier",
+          "class": "hr-text-spaceless",
+          "desc": "Removes the vertical margin",
+          "default": false
+        },
+        {
+          "group": "direction",
+          "class": "hr-text-start",
+          "desc": "Moves the label to the leading edge",
+          "default": false
+        },
+        {
+          "group": "direction",
+          "class": "hr-text-end",
+          "desc": "Moves the label to the trailing edge",
+          "default": false
+        },
+        {
+          "group": "color",
+          "class": "text-{color}",
+          "desc": "Any base color for a labelled divider",
+          "default": false,
+          "expands": [
+            "text-azure",
+            "text-blue",
+            "text-cyan",
+            "text-danger",
+            "text-dark",
+            "text-green",
+            "text-indigo",
+            "text-info",
+            "text-light",
+            "text-lime",
+            "text-orange",
+            "text-pink",
+            "text-primary",
+            "text-purple",
+            "text-red",
+            "text-secondary",
+            "text-success",
+            "text-teal",
+            "text-warning",
+            "text-white",
+            "text-yellow"
+          ]
+        }
+      ],
+      "classes": [
+        "hr",
+        "hr-text",
+        "hr-text-end",
+        "hr-text-spaceless",
+        "hr-text-start",
+        "text-azure",
+        "text-blue",
+        "text-cyan",
+        "text-danger",
+        "text-dark",
+        "text-green",
+        "text-indigo",
+        "text-info",
+        "text-light",
+        "text-lime",
+        "text-orange",
+        "text-pink",
+        "text-primary",
+        "text-purple",
+        "text-red",
+        "text-secondary",
+        "text-success",
+        "text-teal",
+        "text-warning",
+        "text-white",
+        "text-yellow"
+      ],
+      "templates": []
+    },
+    "dropdown": {
+      "title": "Dropdown",
+      "source": "core/scss/ui/_dropdowns.scss",
+      "entries": [
+        {
+          "group": "component",
+          "class": "dropdown",
+          "desc": "Wrapper around the trigger and the menu",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "dropdown-toggle",
+          "desc": "The trigger; Bootstrap keeps aria-expanded in sync",
+          "default": false
+        },
+        { "group": "part", "class": "dropdown-menu", "desc": "The menu itself", "default": false },
+        { "group": "part", "class": "dropdown-item", "desc": "One entry", "default": false },
+        {
+          "group": "part",
+          "class": "dropdown-item-icon",
+          "desc": "Icon at the start of an entry",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "dropdown-item-indicator",
+          "desc": "Marker slot, for a checkbox or a radio",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "dropdown-item-text",
+          "desc": "Plain text that is not an action",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "dropdown-header",
+          "desc": "Section label between entries",
+          "default": false
+        },
+        { "group": "part", "class": "dropdown-divider", "desc": "Separator line", "default": false },
+        {
+          "group": "part",
+          "class": "dropdown-menu-columns",
+          "desc": "Splits a long menu into columns, holding dropdown-menu-column elements",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "dropdown-menu-card",
+          "desc": "Lets the menu hold card content instead of a list",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "dropdown-menu-arrow",
+          "desc": "Adds a pointer towards the trigger",
+          "default": false
+        },
+        { "group": "style", "class": "dropdown-menu-dark", "desc": "Dark menu", "default": false },
+        {
+          "group": "style",
+          "class": "dropdown-toggle-split",
+          "desc": "Separates the caret into its own button",
+          "default": false
+        },
+        {
+          "group": "behavior",
+          "class": "dropdown-menu-scrollable",
+          "desc": "Scrolls a long menu instead of growing it",
+          "default": false
+        },
+        {
+          "group": "direction",
+          "class": "dropdown-menu-end",
+          "desc": "Aligns the menu to the trailing edge; -{breakpoint}- variants apply above a width",
+          "default": false
+        },
+        {
+          "group": "direction",
+          "class": "dropend",
+          "desc": "Opens a nested menu to the side, for a submenu",
+          "default": false
+        }
+      ],
+      "classes": [
+        "dropdown",
+        "dropdown-divider",
+        "dropdown-header",
+        "dropdown-item",
+        "dropdown-item-icon",
+        "dropdown-item-indicator",
+        "dropdown-item-text",
+        "dropdown-menu",
+        "dropdown-menu-arrow",
+        "dropdown-menu-card",
+        "dropdown-menu-columns",
+        "dropdown-menu-dark",
+        "dropdown-menu-end",
+        "dropdown-menu-scrollable",
+        "dropdown-toggle",
+        "dropdown-toggle-split",
+        "dropend"
+      ],
+      "templates": []
+    },
+    "empty": {
+      "title": "Empty state",
+      "source": "core/scss/ui/_empty.scss",
+      "entries": [
+        { "group": "component", "class": "empty", "desc": "Container element", "default": false },
+        {
+          "group": "part",
+          "class": "empty-header",
+          "desc": "Large muted text above the title, usually an error code",
+          "default": false
+        },
+        { "group": "part", "class": "empty-img", "desc": "Illustration slot", "default": false },
+        {
+          "group": "part",
+          "class": "empty-icon",
+          "desc": "Icon slot, an alternative to the illustration",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "empty-title",
+          "desc": "Heading that says what is missing",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "empty-subtitle",
+          "desc": "Explanation under the title",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "empty-action",
+          "desc": "Row holding the call to action",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "empty-bordered",
+          "desc": "Adds a dashed border around the whole block",
+          "default": false
+        }
+      ],
+      "classes": [
+        "empty",
+        "empty-action",
+        "empty-bordered",
+        "empty-header",
+        "empty-icon",
+        "empty-img",
+        "empty-subtitle",
+        "empty-title"
+      ],
+      "templates": []
+    },
+    "icon": {
+      "title": "Icon",
+      "source": "core/scss/ui/_icons.scss",
+      "entries": [
+        { "group": "component", "class": "icon", "desc": "Applied to the svg element", "default": false },
+        {
+          "group": "style",
+          "class": "icon-filled",
+          "desc": "Fills the shape with the current text color",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "icon-inline",
+          "desc": "Aligns the icon with the surrounding line of text",
+          "default": false
+        },
+        { "group": "behavior", "class": "icon-pulse", "desc": "Pulsing animation", "default": false },
+        { "group": "behavior", "class": "icon-tada", "desc": "Shake animation", "default": false },
+        { "group": "behavior", "class": "icon-rotate", "desc": "Continuous rotation", "default": false },
+        { "group": "size", "class": "icon-sm", "desc": "1rem", "default": false },
+        { "group": "size", "class": "icon-md", "desc": "1.5rem, with a thinner stroke", "default": false },
+        { "group": "size", "class": "icon-lg", "desc": "2.5rem", "default": false }
+      ],
+      "classes": [
+        "icon",
+        "icon-filled",
+        "icon-inline",
+        "icon-lg",
+        "icon-md",
+        "icon-pulse",
+        "icon-rotate",
+        "icon-sm",
+        "icon-tada"
+      ],
+      "templates": []
+    },
+    "legend": {
+      "title": "Legend",
+      "source": "core/scss/ui/_legend.scss",
+      "entries": [
+        {
+          "group": "component",
+          "class": "legend-dot",
+          "desc": "Small square marker in the series color",
+          "default": false
+        },
+        {
+          "group": "component",
+          "class": "legend",
+          "desc": "A marker with a label, on a span, link or button",
+          "default": false
+        },
+        {
+          "group": "component",
+          "class": "legend-list",
+          "desc": "Wraps legend items in a row",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "legend-value",
+          "desc": "Muted value next to the label",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "legend-unit",
+          "desc": "Small unit after the value, for example ms or GB",
+          "default": false
+        },
+        {
+          "group": "size",
+          "class": "legend-lg",
+          "desc": "Label on the first line and a big value below",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "legend-list-vertical",
+          "desc": "Stacks the items in a column",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "legend-list-divided",
+          "desc": "Draws a line between the items, for large legends",
+          "default": false
+        },
+        {
+          "group": "state",
+          "class": "active",
+          "desc": "Keeps the hover background on a link or button",
+          "default": false
+        },
+        {
+          "group": "state",
+          "class": "legend-off",
+          "desc": "Dims the item and greys the marker, for a hidden series",
+          "default": false
+        },
+        {
+          "group": "color",
+          "class": "legend-{color}",
+          "desc": "Any base color, for example legend-blue or legend-primary, on an item or on a marker",
+          "default": false,
+          "expands": [
+            "legend-azure",
+            "legend-bitbucket",
+            "legend-blue",
+            "legend-cyan",
+            "legend-danger",
+            "legend-dark",
+            "legend-dribbble",
+            "legend-facebook",
+            "legend-flickr",
+            "legend-github",
+            "legend-google",
+            "legend-green",
+            "legend-indigo",
+            "legend-info",
+            "legend-instagram",
+            "legend-light",
+            "legend-lime",
+            "legend-linkedin",
+            "legend-orange",
+            "legend-pink",
+            "legend-pinterest",
+            "legend-primary",
+            "legend-purple",
+            "legend-red",
+            "legend-rss",
+            "legend-secondary",
+            "legend-success",
+            "legend-tabler",
+            "legend-teal",
+            "legend-twitter",
+            "legend-vimeo",
+            "legend-vk",
+            "legend-warning",
+            "legend-x",
+            "legend-yellow",
+            "legend-youtube"
+          ]
+        }
+      ],
+      "classes": [
+        "active",
+        "legend",
+        "legend-azure",
+        "legend-bitbucket",
+        "legend-blue",
+        "legend-cyan",
+        "legend-danger",
+        "legend-dark",
+        "legend-dot",
+        "legend-dribbble",
+        "legend-facebook",
+        "legend-flickr",
+        "legend-github",
+        "legend-google",
+        "legend-green",
+        "legend-indigo",
+        "legend-info",
+        "legend-instagram",
+        "legend-lg",
+        "legend-light",
+        "legend-lime",
+        "legend-linkedin",
+        "legend-list",
+        "legend-list-divided",
+        "legend-list-vertical",
+        "legend-off",
+        "legend-orange",
+        "legend-pink",
+        "legend-pinterest",
+        "legend-primary",
+        "legend-purple",
+        "legend-red",
+        "legend-rss",
+        "legend-secondary",
+        "legend-success",
+        "legend-tabler",
+        "legend-teal",
+        "legend-twitter",
+        "legend-unit",
+        "legend-value",
+        "legend-vimeo",
+        "legend-vk",
+        "legend-warning",
+        "legend-x",
+        "legend-yellow",
+        "legend-youtube"
+      ],
+      "templates": []
+    },
+    "list-group": {
+      "title": "List group",
+      "source": "core/scss/ui/_lists.scss",
+      "entries": [
+        { "group": "component", "class": "list-group", "desc": "Container element", "default": false },
+        { "group": "part", "class": "list-group-item", "desc": "One entry", "default": false },
+        {
+          "group": "part",
+          "class": "list-group-header",
+          "desc": "Section label between entries",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "list-group-item-actions",
+          "desc": "Slot for controls on the trailing edge of an entry",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "list-group-flush",
+          "desc": "Removes the outer border, to sit flush in a card",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "list-group-transparent",
+          "desc": "Removes the background and the borders",
+          "default": false
+        },
+        { "group": "style", "class": "list-group-numbered", "desc": "Numbers the entries", "default": false },
+        {
+          "group": "style",
+          "class": "list-separated",
+          "desc": "Spaces the entries apart instead of joining them with borders",
+          "default": false
+        },
+        {
+          "group": "behavior",
+          "class": "list-group-hoverable",
+          "desc": "Highlights the entry under the cursor",
+          "default": false
+        },
+        {
+          "group": "behavior",
+          "class": "list-group-item-action",
+          "desc": "Marks an entry as a link or a button",
+          "default": false
+        },
+        {
+          "group": "direction",
+          "class": "list-group-horizontal",
+          "desc": "Lays the entries out in a row; -{breakpoint} only above that width",
+          "default": false
+        },
+        {
+          "group": "color",
+          "class": "list-group-item-{color}",
+          "desc": "Tints one entry, for example list-group-item-success",
+          "default": false,
+          "expands": [
+            "list-group-item-azure",
+            "list-group-item-blue",
+            "list-group-item-cyan",
+            "list-group-item-danger",
+            "list-group-item-dark",
+            "list-group-item-green",
+            "list-group-item-indigo",
+            "list-group-item-info",
+            "list-group-item-light",
+            "list-group-item-lime",
+            "list-group-item-orange",
+            "list-group-item-pink",
+            "list-group-item-primary",
+            "list-group-item-purple",
+            "list-group-item-red",
+            "list-group-item-secondary",
+            "list-group-item-success",
+            "list-group-item-teal",
+            "list-group-item-warning",
+            "list-group-item-yellow"
+          ]
+        }
+      ],
+      "classes": [
+        "list-group",
+        "list-group-flush",
+        "list-group-header",
+        "list-group-horizontal",
+        "list-group-hoverable",
+        "list-group-item",
+        "list-group-item-action",
+        "list-group-item-actions",
+        "list-group-item-azure",
+        "list-group-item-blue",
+        "list-group-item-cyan",
+        "list-group-item-danger",
+        "list-group-item-dark",
+        "list-group-item-green",
+        "list-group-item-indigo",
+        "list-group-item-info",
+        "list-group-item-light",
+        "list-group-item-lime",
+        "list-group-item-orange",
+        "list-group-item-pink",
+        "list-group-item-primary",
+        "list-group-item-purple",
+        "list-group-item-red",
+        "list-group-item-secondary",
+        "list-group-item-success",
+        "list-group-item-teal",
+        "list-group-item-warning",
+        "list-group-item-yellow",
+        "list-group-numbered",
+        "list-group-transparent",
+        "list-separated"
+      ],
+      "templates": []
+    },
+    "map": {
+      "title": "Map",
+      "source": "core/scss/_utilities.scss",
+      "entries": [
+        {
+          "group": "component",
+          "class": "ratio",
+          "desc": "Wrapper that keeps the embed at a fixed aspect ratio",
+          "default": false
+        },
+        {
+          "group": "size",
+          "class": "ratio-{ratio}",
+          "desc": "The aspect to hold, for example ratio-16x9 or ratio-21x9",
+          "default": false
+        }
+      ],
+      "classes": ["ratio"],
+      "templates": ["ratio-{ratio}"]
+    },
+    "mention": {
+      "title": "Mention",
+      "source": "core/scss/ui/_type.scss",
+      "entries": [
+        {
+          "group": "component",
+          "class": "mention",
+          "desc": "The chip itself, on a span or on an a",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "mention-avatar",
+          "desc": "Round picture of a person at the start of the chip",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "mention-app",
+          "desc": "Square logo of an app or a brand",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "mention-color",
+          "desc": "Color swatch, tinted with any bg-{color} utility",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "mention-count",
+          "desc": "Muted number at the end, for example how many posts carry a tag",
+          "default": false
+        }
+      ],
+      "classes": ["mention", "mention-app", "mention-avatar", "mention-color", "mention-count"],
+      "templates": []
+    },
+    "modal": {
+      "title": "Modal",
+      "source": "core/scss/ui/_modals.scss",
+      "entries": [
+        {
+          "group": "component",
+          "class": "modal",
+          "desc": "Container element, hidden until Bootstrap opens it",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "modal-dialog",
+          "desc": "Positions and sizes the dialog inside the container",
+          "default": false
+        },
+        { "group": "part", "class": "modal-content", "desc": "The visible panel", "default": false },
+        {
+          "group": "part",
+          "class": "modal-header",
+          "desc": "Title bar, usually with the close button",
+          "default": false
+        },
+        { "group": "part", "class": "modal-title", "desc": "Heading inside the header", "default": false },
+        { "group": "part", "class": "modal-body", "desc": "Content area", "default": false },
+        {
+          "group": "part",
+          "class": "modal-footer",
+          "desc": "Row of actions at the bottom",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "modal-status",
+          "desc": "Colored bar across the top edge, tinted with a bg-{color} utility",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "modal-blur",
+          "desc": "Blurs the page behind the dialog instead of only dimming it",
+          "default": false
+        },
+        {
+          "group": "modifier",
+          "class": "modal-dialog-centered",
+          "desc": "Centers the dialog vertically",
+          "default": false
+        },
+        {
+          "group": "modifier",
+          "class": "modal-dialog-scrollable",
+          "desc": "Scrolls the body instead of the whole page",
+          "default": false
+        },
+        {
+          "group": "modifier",
+          "class": "modal-full-width",
+          "desc": "Lets the dialog use the full viewport width",
+          "default": false
+        },
+        {
+          "group": "modifier",
+          "class": "modal-fullscreen",
+          "desc": "Fills the viewport; modal-fullscreen-{breakpoint}-down only below that width",
+          "default": false
+        },
+        { "group": "size", "class": "modal-sm", "desc": "Small dialog", "default": false },
+        { "group": "size", "class": "modal-lg", "desc": "Large dialog", "default": false },
+        { "group": "size", "class": "modal-xl", "desc": "Extra large dialog", "default": false }
+      ],
+      "classes": [
+        "modal",
+        "modal-blur",
+        "modal-body",
+        "modal-content",
+        "modal-dialog",
+        "modal-dialog-centered",
+        "modal-dialog-scrollable",
+        "modal-footer",
+        "modal-full-width",
+        "modal-fullscreen",
+        "modal-header",
+        "modal-lg",
+        "modal-sm",
+        "modal-status",
+        "modal-title",
+        "modal-xl"
+      ],
+      "templates": []
+    },
+    "offcanvas": {
+      "title": "Offcanvas",
+      "source": "core/scss/ui/_offcanvas.scss",
+      "entries": [
+        {
+          "group": "component",
+          "class": "offcanvas",
+          "desc": "Container element, hidden until Bootstrap opens it",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "offcanvas-header",
+          "desc": "Title bar with a bottom border",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "offcanvas-title",
+          "desc": "Heading inside the header",
+          "default": false
+        },
+        { "group": "part", "class": "offcanvas-body", "desc": "Content area", "default": false },
+        {
+          "group": "part",
+          "class": "offcanvas-footer",
+          "desc": "Row of actions at the bottom",
+          "default": false
+        },
+        {
+          "group": "modifier",
+          "class": "offcanvas-narrow",
+          "desc": "Narrower panel, 20rem instead of the default width",
+          "default": false
+        },
+        {
+          "group": "modifier",
+          "class": "offcanvas-floating",
+          "desc": "Keeps a 0.5rem gap between the panel and the viewport edges",
+          "default": false
+        },
+        {
+          "group": "direction",
+          "class": "offcanvas-start",
+          "desc": "Slides in from the leading edge",
+          "default": false
+        },
+        {
+          "group": "direction",
+          "class": "offcanvas-end",
+          "desc": "Slides in from the trailing edge",
+          "default": false
+        },
+        {
+          "group": "direction",
+          "class": "offcanvas-top",
+          "desc": "Slides in from the top",
+          "default": false
+        },
+        {
+          "group": "direction",
+          "class": "offcanvas-bottom",
+          "desc": "Slides in from the bottom",
+          "default": false
+        },
+        {
+          "group": "size",
+          "class": "offcanvas-{breakpoint}",
+          "desc": "Behaves as an offcanvas below the breakpoint and as normal content above it",
+          "default": false
+        }
+      ],
+      "classes": [
+        "offcanvas",
+        "offcanvas-body",
+        "offcanvas-bottom",
+        "offcanvas-end",
+        "offcanvas-floating",
+        "offcanvas-footer",
+        "offcanvas-header",
+        "offcanvas-narrow",
+        "offcanvas-start",
+        "offcanvas-title",
+        "offcanvas-top"
+      ],
+      "templates": ["offcanvas-{breakpoint}"]
+    },
+    "pagination": {
+      "title": "Pagination",
+      "source": "core/scss/ui/_pagination.scss",
+      "entries": [
+        {
+          "group": "component",
+          "class": "pagination",
+          "desc": "Container element, an unordered list",
+          "default": false
+        },
+        { "group": "part", "class": "page-item", "desc": "One entry in the pager", "default": false },
+        {
+          "group": "part",
+          "class": "page-link",
+          "desc": "The clickable element inside an entry",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "page-item-title",
+          "desc": "Page name, for a pager that names pages instead of numbering them",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "page-item-subtitle",
+          "desc": "Small uppercase label above the title",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "pagination-outline",
+          "desc": "Outlined entries instead of filled ones",
+          "default": false
+        },
+        { "group": "style", "class": "pagination-circle", "desc": "Round entries", "default": false },
+        { "group": "size", "class": "pagination-sm", "desc": "Small size", "default": false },
+        { "group": "size", "class": "pagination-lg", "desc": "Large size", "default": false }
+      ],
+      "classes": [
+        "page-item",
+        "page-item-subtitle",
+        "page-item-title",
+        "page-link",
+        "pagination",
+        "pagination-circle",
+        "pagination-lg",
+        "pagination-outline",
+        "pagination-sm"
+      ],
+      "templates": []
+    },
+    "placeholder": {
+      "title": "Placeholder",
+      "source": "core/scss/ui/_placeholder.scss",
+      "entries": [
+        {
+          "group": "component",
+          "class": "placeholder",
+          "desc": "Grey block standing in for content that is still loading",
+          "default": false
+        },
+        {
+          "group": "behavior",
+          "class": "placeholder-glow",
+          "desc": "Fades the placeholders inside it, applied to the wrapper",
+          "default": false
+        },
+        {
+          "group": "behavior",
+          "class": "placeholder-wave",
+          "desc": "Sweeps a highlight across them, applied to the wrapper",
+          "default": false
+        },
+        {
+          "group": "size",
+          "class": "placeholder-xs",
+          "desc": "Extra small, for a caption line",
+          "default": false
+        },
+        { "group": "size", "class": "placeholder-sm", "desc": "Small", "default": false },
+        { "group": "size", "class": "placeholder-lg", "desc": "Large, for a heading line", "default": false }
+      ],
+      "classes": [
+        "placeholder",
+        "placeholder-glow",
+        "placeholder-lg",
+        "placeholder-sm",
+        "placeholder-wave",
+        "placeholder-xs"
+      ],
+      "templates": []
+    },
+    "popover": {
+      "title": "Popover",
+      "source": "core/scss/ui/_popovers.scss",
+      "entries": [
+        {
+          "group": "component",
+          "class": "popover",
+          "desc": "Container element, positioned by Bootstrap",
+          "default": false
+        },
+        { "group": "part", "class": "popover-header", "desc": "Title bar", "default": false },
+        { "group": "part", "class": "popover-body", "desc": "Content area", "default": false },
+        {
+          "group": "part",
+          "class": "popover-arrow",
+          "desc": "Pointer towards the trigger, positioned by Bootstrap",
+          "default": false
+        }
+      ],
+      "classes": ["popover", "popover-arrow", "popover-body", "popover-header"],
+      "templates": []
+    },
+    "progress": {
+      "title": "Progress bar",
+      "source": "core/scss/ui/_progress.scss",
+      "entries": [
+        { "group": "component", "class": "progress", "desc": "Track element", "default": false },
+        {
+          "group": "part",
+          "class": "progress-bar",
+          "desc": "The filled part; set its width and the ARIA value on it",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "progress-bar-striped",
+          "desc": "Diagonal stripes over the fill",
+          "default": false
+        },
+        {
+          "group": "modifier",
+          "class": "progress-stacked",
+          "desc": "Wrapper for several tracks shown as one bar",
+          "default": false
+        },
+        {
+          "group": "modifier",
+          "class": "progress-separated",
+          "desc": "Adds a gap between stacked segments",
+          "default": false
+        },
+        {
+          "group": "behavior",
+          "class": "progress-bar-animated",
+          "desc": "Animates the stripes",
+          "default": false
+        },
+        {
+          "group": "behavior",
+          "class": "progress-bar-indeterminate",
+          "desc": "Looping animation for an unknown amount of progress",
+          "default": false
+        },
+        {
+          "group": "color",
+          "class": "bg-{color}",
+          "desc": "Any base color on the bar, for example bg-success",
+          "default": false,
+          "expands": [
+            "bg-azure",
+            "bg-bitbucket",
+            "bg-blue",
+            "bg-cyan",
+            "bg-danger",
+            "bg-dark",
+            "bg-dribbble",
+            "bg-facebook",
+            "bg-flickr",
+            "bg-github",
+            "bg-google",
+            "bg-green",
+            "bg-indigo",
+            "bg-info",
+            "bg-instagram",
+            "bg-light",
+            "bg-lime",
+            "bg-linkedin",
+            "bg-orange",
+            "bg-pink",
+            "bg-pinterest",
+            "bg-primary",
+            "bg-purple",
+            "bg-red",
+            "bg-rss",
+            "bg-secondary",
+            "bg-success",
+            "bg-tabler",
+            "bg-teal",
+            "bg-twitter",
+            "bg-vimeo",
+            "bg-vk",
+            "bg-warning",
+            "bg-white",
+            "bg-x",
+            "bg-yellow",
+            "bg-youtube"
+          ]
+        },
+        { "group": "size", "class": "progress-sm", "desc": "Thin track", "default": false },
+        { "group": "size", "class": "progress-lg", "desc": "Thick track", "default": false },
+        { "group": "size", "class": "progress-xl", "desc": "Extra thick track", "default": false }
+      ],
+      "classes": [
+        "bg-azure",
+        "bg-bitbucket",
+        "bg-blue",
+        "bg-cyan",
+        "bg-danger",
+        "bg-dark",
+        "bg-dribbble",
+        "bg-facebook",
+        "bg-flickr",
+        "bg-github",
+        "bg-google",
+        "bg-green",
+        "bg-indigo",
+        "bg-info",
+        "bg-instagram",
+        "bg-light",
+        "bg-lime",
+        "bg-linkedin",
+        "bg-orange",
+        "bg-pink",
+        "bg-pinterest",
+        "bg-primary",
+        "bg-purple",
+        "bg-red",
+        "bg-rss",
+        "bg-secondary",
+        "bg-success",
+        "bg-tabler",
+        "bg-teal",
+        "bg-twitter",
+        "bg-vimeo",
+        "bg-vk",
+        "bg-warning",
+        "bg-white",
+        "bg-x",
+        "bg-yellow",
+        "bg-youtube",
+        "progress",
+        "progress-bar",
+        "progress-bar-animated",
+        "progress-bar-indeterminate",
+        "progress-bar-striped",
+        "progress-lg",
+        "progress-separated",
+        "progress-sm",
+        "progress-stacked",
+        "progress-xl"
+      ],
+      "templates": []
+    },
+    "progress-step": {
+      "title": "Progress steps",
+      "source": "core/scss/ui/_progress.scss",
+      "entries": [
+        { "group": "component", "class": "progress-steps", "desc": "Container element", "default": false },
+        {
+          "group": "part",
+          "class": "progress-steps-item",
+          "desc": "One step; mark the reached ones as active",
+          "default": false
+        }
+      ],
+      "classes": ["progress-steps", "progress-steps-item"],
+      "templates": []
+    },
+    "ribbon": {
+      "title": "Ribbon",
+      "source": "core/scss/ui/_ribbons.scss",
+      "entries": [
+        {
+          "group": "component",
+          "class": "ribbon",
+          "desc": "Container element, positioned over its parent",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "ribbon-bookmark",
+          "desc": "Notched bookmark shape instead of a plain band",
+          "default": false
+        },
+        {
+          "group": "direction",
+          "class": "ribbon-top",
+          "desc": "Places the ribbon along the top edge",
+          "default": false
+        },
+        {
+          "group": "direction",
+          "class": "ribbon-bottom",
+          "desc": "Places the ribbon along the bottom edge",
+          "default": false
+        },
+        {
+          "group": "direction",
+          "class": "ribbon-start",
+          "desc": "Places the ribbon on the leading edge",
+          "default": false
+        },
+        {
+          "group": "color",
+          "class": "bg-{color}",
+          "desc": "Any base color, for example bg-red or bg-green",
+          "default": false,
+          "expands": [
+            "bg-azure",
+            "bg-bitbucket",
+            "bg-blue",
+            "bg-cyan",
+            "bg-danger",
+            "bg-dark",
+            "bg-dribbble",
+            "bg-facebook",
+            "bg-flickr",
+            "bg-github",
+            "bg-google",
+            "bg-green",
+            "bg-indigo",
+            "bg-info",
+            "bg-instagram",
+            "bg-light",
+            "bg-lime",
+            "bg-linkedin",
+            "bg-orange",
+            "bg-pink",
+            "bg-pinterest",
+            "bg-primary",
+            "bg-purple",
+            "bg-red",
+            "bg-rss",
+            "bg-secondary",
+            "bg-success",
+            "bg-tabler",
+            "bg-teal",
+            "bg-twitter",
+            "bg-vimeo",
+            "bg-vk",
+            "bg-warning",
+            "bg-white",
+            "bg-x",
+            "bg-yellow",
+            "bg-youtube"
+          ]
+        }
+      ],
+      "classes": [
+        "bg-azure",
+        "bg-bitbucket",
+        "bg-blue",
+        "bg-cyan",
+        "bg-danger",
+        "bg-dark",
+        "bg-dribbble",
+        "bg-facebook",
+        "bg-flickr",
+        "bg-github",
+        "bg-google",
+        "bg-green",
+        "bg-indigo",
+        "bg-info",
+        "bg-instagram",
+        "bg-light",
+        "bg-lime",
+        "bg-linkedin",
+        "bg-orange",
+        "bg-pink",
+        "bg-pinterest",
+        "bg-primary",
+        "bg-purple",
+        "bg-red",
+        "bg-rss",
+        "bg-secondary",
+        "bg-success",
+        "bg-tabler",
+        "bg-teal",
+        "bg-twitter",
+        "bg-vimeo",
+        "bg-vk",
+        "bg-warning",
+        "bg-white",
+        "bg-x",
+        "bg-yellow",
+        "bg-youtube",
+        "ribbon",
+        "ribbon-bookmark",
+        "ribbon-bottom",
+        "ribbon-start",
+        "ribbon-top"
+      ],
+      "templates": []
+    },
+    "segmented-control": {
+      "title": "Segmented control",
+      "source": "core/scss/ui/_segmented.scss",
+      "entries": [
+        {
+          "group": "component",
+          "class": "nav-segmented",
+          "desc": "Applied together with nav, turns it into a segmented control",
+          "default": false
+        },
+        {
+          "group": "direction",
+          "class": "nav-segmented-vertical",
+          "desc": "Stacks the segments in a column",
+          "default": false
+        },
+        { "group": "size", "class": "nav-sm", "desc": "Small size", "default": false },
+        { "group": "size", "class": "nav-lg", "desc": "Large size", "default": false }
+      ],
+      "classes": ["nav-lg", "nav-segmented", "nav-segmented-vertical", "nav-sm"],
+      "templates": []
+    },
+    "signal": {
+      "title": "Signal",
+      "source": "core/scss/ui/_signal.scss",
+      "entries": [
+        { "group": "component", "class": "signal", "desc": "Container element", "default": false },
+        {
+          "group": "part",
+          "class": "signal-bar",
+          "desc": "One bar; from two to five bars are supported",
+          "default": false
+        },
+        { "group": "state", "class": "active", "desc": "Lights a bar, set on signal-bar", "default": false },
+        {
+          "group": "color",
+          "class": "signal-{color}",
+          "desc": "Colors the bars with a theme color",
+          "default": false,
+          "expands": [
+            "signal-azure",
+            "signal-blue",
+            "signal-cyan",
+            "signal-danger",
+            "signal-dark",
+            "signal-green",
+            "signal-indigo",
+            "signal-info",
+            "signal-light",
+            "signal-lime",
+            "signal-orange",
+            "signal-pink",
+            "signal-primary",
+            "signal-purple",
+            "signal-red",
+            "signal-secondary",
+            "signal-success",
+            "signal-teal",
+            "signal-warning",
+            "signal-yellow"
+          ]
+        }
+      ],
+      "classes": [
+        "active",
+        "signal",
+        "signal-azure",
+        "signal-bar",
+        "signal-blue",
+        "signal-cyan",
+        "signal-danger",
+        "signal-dark",
+        "signal-green",
+        "signal-indigo",
+        "signal-info",
+        "signal-light",
+        "signal-lime",
+        "signal-orange",
+        "signal-pink",
+        "signal-primary",
+        "signal-purple",
+        "signal-red",
+        "signal-secondary",
+        "signal-success",
+        "signal-teal",
+        "signal-warning",
+        "signal-yellow"
+      ],
+      "templates": []
+    },
+    "sparkline": {
+      "title": "Sparkline",
+      "source": "core/scss/ui/_sparkline.scss",
+      "entries": [
+        {
+          "group": "component",
+          "class": "sparkline",
+          "desc": "Inline box that holds the chart, sized by --tblr-sparkline-width and --tblr-sparkline-height",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "sparkline-svg",
+          "desc": "The rendered SVG, added by JavaScript",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "sparkline-label",
+          "desc": "Text centered over the chart, added by JavaScript for data-bs-label",
+          "default": false
+        },
+        {
+          "group": "state",
+          "class": "sparkline-disabled",
+          "desc": "Greys out the chart, the label and the area fill",
+          "default": false
+        },
+        { "group": "size", "class": "sparkline-sm", "desc": "Small chart, 3rem by 1rem", "default": false },
+        { "group": "size", "class": "sparkline-lg", "desc": "Large chart, 8rem by 2.5rem", "default": false },
+        {
+          "group": "size",
+          "class": "sparkline-square",
+          "desc": "Width equal to the height, for the circle type",
+          "default": false
+        }
+      ],
+      "classes": [
+        "sparkline",
+        "sparkline-disabled",
+        "sparkline-label",
+        "sparkline-lg",
+        "sparkline-sm",
+        "sparkline-square",
+        "sparkline-svg"
+      ],
+      "templates": []
+    },
+    "spinner": {
+      "title": "Spinner",
+      "source": "core/scss/ui/_loaders.scss",
+      "entries": [
+        { "group": "component", "class": "spinner-border", "desc": "Rotating ring", "default": false },
+        {
+          "group": "component",
+          "class": "spinner-grow",
+          "desc": "Pulsing dot, a quieter alternative",
+          "default": false
+        },
+        {
+          "group": "color",
+          "class": "text-{color}",
+          "desc": "Any base color, for example text-primary",
+          "default": false,
+          "expands": [
+            "text-azure",
+            "text-blue",
+            "text-cyan",
+            "text-danger",
+            "text-dark",
+            "text-green",
+            "text-indigo",
+            "text-info",
+            "text-light",
+            "text-lime",
+            "text-orange",
+            "text-pink",
+            "text-primary",
+            "text-purple",
+            "text-red",
+            "text-secondary",
+            "text-success",
+            "text-teal",
+            "text-warning",
+            "text-white",
+            "text-yellow"
+          ]
+        },
+        { "group": "size", "class": "spinner-border-sm", "desc": "Small ring", "default": false },
+        { "group": "size", "class": "spinner-grow-sm", "desc": "Small dot", "default": false }
+      ],
+      "classes": [
+        "spinner-border",
+        "spinner-border-sm",
+        "spinner-grow",
+        "spinner-grow-sm",
+        "text-azure",
+        "text-blue",
+        "text-cyan",
+        "text-danger",
+        "text-dark",
+        "text-green",
+        "text-indigo",
+        "text-info",
+        "text-light",
+        "text-lime",
+        "text-orange",
+        "text-pink",
+        "text-primary",
+        "text-purple",
+        "text-red",
+        "text-secondary",
+        "text-success",
+        "text-teal",
+        "text-warning",
+        "text-white",
+        "text-yellow"
+      ],
+      "templates": []
+    },
+    "star-rating": {
+      "title": "Star rating",
+      "source": "core/scss/ui/_stars.scss",
+      "entries": [
+        {
+          "group": "component",
+          "class": "stars",
+          "desc": "Container element, holding one icon per star",
+          "default": false
+        }
+      ],
+      "classes": ["stars"],
+      "templates": []
+    },
+    "status": {
+      "title": "Status",
+      "source": "core/scss/ui/_status.scss",
+      "entries": [
+        {
+          "group": "component",
+          "class": "status",
+          "desc": "Container element, a label with a marker",
+          "default": false
+        },
+        { "group": "part", "class": "status-dot", "desc": "Small dot marker", "default": false },
+        {
+          "group": "part",
+          "class": "status-indicator",
+          "desc": "Larger marker, usually on its own",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "status-lite",
+          "desc": "Transparent background, keeps only the marker and the text",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "status-indicator-circle",
+          "desc": "Solid circle inside the indicator",
+          "default": false
+        },
+        {
+          "group": "behavior",
+          "class": "status-dot-animated",
+          "desc": "Pulsing dot, for a live state",
+          "default": false
+        },
+        {
+          "group": "behavior",
+          "class": "status-indicator-animated",
+          "desc": "Pulsing indicator",
+          "default": false
+        },
+        {
+          "group": "color",
+          "class": "status-{color}",
+          "desc": "Any base color, for example status-green or status-danger",
+          "default": false,
+          "expands": [
+            "status-azure",
+            "status-bitbucket",
+            "status-blue",
+            "status-cyan",
+            "status-danger",
+            "status-dark",
+            "status-dribbble",
+            "status-facebook",
+            "status-flickr",
+            "status-github",
+            "status-google",
+            "status-green",
+            "status-indigo",
+            "status-info",
+            "status-instagram",
+            "status-light",
+            "status-lime",
+            "status-linkedin",
+            "status-orange",
+            "status-pink",
+            "status-pinterest",
+            "status-primary",
+            "status-purple",
+            "status-red",
+            "status-rss",
+            "status-secondary",
+            "status-success",
+            "status-tabler",
+            "status-teal",
+            "status-twitter",
+            "status-vimeo",
+            "status-vk",
+            "status-warning",
+            "status-x",
+            "status-yellow",
+            "status-youtube"
+          ]
+        }
+      ],
+      "classes": [
+        "status",
+        "status-azure",
+        "status-bitbucket",
+        "status-blue",
+        "status-cyan",
+        "status-danger",
+        "status-dark",
+        "status-dot",
+        "status-dot-animated",
+        "status-dribbble",
+        "status-facebook",
+        "status-flickr",
+        "status-github",
+        "status-google",
+        "status-green",
+        "status-indicator",
+        "status-indicator-animated",
+        "status-indicator-circle",
+        "status-indigo",
+        "status-info",
+        "status-instagram",
+        "status-light",
+        "status-lime",
+        "status-linkedin",
+        "status-lite",
+        "status-orange",
+        "status-pink",
+        "status-pinterest",
+        "status-primary",
+        "status-purple",
+        "status-red",
+        "status-rss",
+        "status-secondary",
+        "status-success",
+        "status-tabler",
+        "status-teal",
+        "status-twitter",
+        "status-vimeo",
+        "status-vk",
+        "status-warning",
+        "status-x",
+        "status-yellow",
+        "status-youtube"
+      ],
+      "templates": []
+    },
+    "step": {
+      "title": "Step",
+      "source": "core/scss/ui/_steps.scss",
+      "entries": [
+        { "group": "component", "class": "steps", "desc": "Container element", "default": false },
+        {
+          "group": "part",
+          "class": "step-item",
+          "desc": "One step; mark the current one with aria-current=\"step\"",
+          "default": false
+        },
+        { "group": "modifier", "class": "steps-counter", "desc": "Numbers the steps", "default": false },
+        {
+          "group": "direction",
+          "class": "steps-vertical",
+          "desc": "Stacks the steps in a column",
+          "default": false
+        },
+        {
+          "group": "color",
+          "class": "steps-{color}",
+          "desc": "Any base color for the completed steps; -lt variants use the soft tint",
+          "default": false,
+          "expands": [
+            "steps-azure",
+            "steps-blue",
+            "steps-cyan",
+            "steps-green",
+            "steps-indigo",
+            "steps-lime",
+            "steps-orange",
+            "steps-pink",
+            "steps-purple",
+            "steps-red",
+            "steps-teal",
+            "steps-yellow"
+          ]
+        }
+      ],
+      "classes": [
+        "step-item",
+        "steps",
+        "steps-azure",
+        "steps-blue",
+        "steps-counter",
+        "steps-cyan",
+        "steps-green",
+        "steps-indigo",
+        "steps-lime",
+        "steps-orange",
+        "steps-pink",
+        "steps-purple",
+        "steps-red",
+        "steps-teal",
+        "steps-vertical",
+        "steps-yellow"
+      ],
+      "templates": []
+    },
+    "switch-icon": {
+      "title": "Switch icon",
+      "source": "core/scss/ui/_switch-icon.scss",
+      "entries": [
+        {
+          "group": "component",
+          "class": "switch-icon",
+          "desc": "Button that swaps between two icons",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "switch-icon-a",
+          "desc": "Icon shown in the off state",
+          "default": false
+        },
+        { "group": "part", "class": "switch-icon-b", "desc": "Icon shown in the on state", "default": false },
+        {
+          "group": "state",
+          "class": "active",
+          "desc": "Switched on; Tabler toggles it on click",
+          "default": false
+        },
+        {
+          "group": "state",
+          "class": "switch-icon-loading",
+          "desc": "Spinner instead of the icons, clicks ignored",
+          "default": false
+        },
+        {
+          "group": "behavior",
+          "class": "switch-icon-fade",
+          "desc": "Crossfades between the icons",
+          "default": false
+        },
+        { "group": "behavior", "class": "switch-icon-flip", "desc": "Flips the icon over", "default": false },
+        {
+          "group": "behavior",
+          "class": "switch-icon-scale",
+          "desc": "Scales one icon out and the other in",
+          "default": false
+        },
+        {
+          "group": "behavior",
+          "class": "switch-icon-slide-{direction}",
+          "desc": "Slides the icons; up, down, left, right, start or end",
+          "default": false
+        }
+      ],
+      "classes": [
+        "active",
+        "switch-icon",
+        "switch-icon-a",
+        "switch-icon-b",
+        "switch-icon-fade",
+        "switch-icon-flip",
+        "switch-icon-loading",
+        "switch-icon-scale"
+      ],
+      "templates": ["switch-icon-slide-{direction}"]
+    },
+    "tab": {
+      "title": "Tab",
+      "source": "core/scss/ui/_nav.scss",
+      "entries": [
+        {
+          "group": "component",
+          "class": "nav-tabs",
+          "desc": "Applied with nav, styles the triggers as tabs",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "nav-link",
+          "desc": "One tab trigger; needs role=\"tab\" and aria-controls",
+          "default": false
+        },
+        { "group": "part", "class": "tab-content", "desc": "Wrapper around the panels", "default": false },
+        {
+          "group": "part",
+          "class": "tab-pane",
+          "desc": "One panel; needs role=\"tabpanel\"",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "nav-underline",
+          "desc": "Underline marker instead of a filled tab",
+          "default": false
+        },
+        { "group": "style", "class": "nav-bordered", "desc": "Bordered tab style", "default": false },
+        {
+          "group": "modifier",
+          "class": "nav-fill",
+          "desc": "Spreads the tabs across the full width",
+          "default": false
+        }
+      ],
+      "classes": [
+        "nav-bordered",
+        "nav-fill",
+        "nav-link",
+        "nav-tabs",
+        "nav-underline",
+        "tab-content",
+        "tab-pane"
+      ],
+      "templates": []
+    },
+    "table": {
+      "title": "Table",
+      "source": "core/scss/ui/_tables.scss",
+      "entries": [
+        { "group": "component", "class": "table", "desc": "Container element", "default": false },
+        {
+          "group": "part",
+          "class": "td-truncate",
+          "desc": "Cell whose content is cut with an ellipsis instead of stretching the table",
+          "default": false
+        },
+        { "group": "style", "class": "table-striped", "desc": "Shades every other row", "default": false },
+        { "group": "style", "class": "table-bordered", "desc": "Border on every cell", "default": false },
+        { "group": "style", "class": "table-borderless", "desc": "Removes all borders", "default": false },
+        {
+          "group": "style",
+          "class": "table-transparent",
+          "desc": "Removes the background",
+          "default": false
+        },
+        {
+          "group": "modifier",
+          "class": "table-responsive",
+          "desc": "Scrolls sideways; table-responsive-{breakpoint} only below that width",
+          "default": false
+        },
+        {
+          "group": "modifier",
+          "class": "table-mobile-{breakpoint}",
+          "desc": "Stacks rows into blocks below the breakpoint, using data-label on each cell",
+          "default": false
+        },
+        {
+          "group": "modifier",
+          "class": "table-vcenter",
+          "desc": "Centers cell content vertically",
+          "default": false
+        },
+        {
+          "group": "modifier",
+          "class": "table-center",
+          "desc": "Centers cell content horizontally",
+          "default": false
+        },
+        {
+          "group": "modifier",
+          "class": "table-nowrap",
+          "desc": "Stops cell text from wrapping",
+          "default": false
+        },
+        {
+          "group": "behavior",
+          "class": "table-hover",
+          "desc": "Highlights the row under the cursor",
+          "default": false
+        },
+        {
+          "group": "behavior",
+          "class": "table-selectable",
+          "desc": "Rows with a checkbox, highlighted when checked",
+          "default": false
+        },
+        { "group": "behavior", "class": "table-sort", "desc": "Sortable header cell", "default": false },
+        {
+          "group": "color",
+          "class": "table-{color}",
+          "desc": "Tints a row or a cell, for example table-success",
+          "default": false,
+          "expands": [
+            "table-danger",
+            "table-dark",
+            "table-info",
+            "table-light",
+            "table-primary",
+            "table-secondary",
+            "table-success",
+            "table-warning"
+          ]
+        },
+        { "group": "size", "class": "table-sm", "desc": "Tighter cell padding", "default": false }
+      ],
+      "classes": [
+        "table",
+        "table-bordered",
+        "table-borderless",
+        "table-center",
+        "table-danger",
+        "table-dark",
+        "table-hover",
+        "table-info",
+        "table-light",
+        "table-nowrap",
+        "table-primary",
+        "table-responsive",
+        "table-secondary",
+        "table-selectable",
+        "table-sm",
+        "table-sort",
+        "table-striped",
+        "table-success",
+        "table-transparent",
+        "table-vcenter",
+        "table-warning",
+        "td-truncate"
+      ],
+      "templates": ["table-mobile-{breakpoint}"]
+    },
+    "tag": {
+      "title": "Tag",
+      "source": "core/scss/ui/_tags.scss",
+      "entries": [
+        { "group": "component", "class": "tag", "desc": "Container element", "default": false },
+        {
+          "group": "part",
+          "class": "tag-avatar",
+          "desc": "Avatar at the start of the tag",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "tag-flag",
+          "desc": "Country flag at the start of the tag",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "tag-payment",
+          "desc": "Payment provider logo at the start of the tag",
+          "default": false
+        },
+        { "group": "part", "class": "tag-icon", "desc": "Icon slot inside the tag", "default": false },
+        {
+          "group": "part",
+          "class": "tag-check",
+          "desc": "Checkbox inside the tag, for a removable filter",
+          "default": false
+        },
+        { "group": "part", "class": "tag-badge", "desc": "Badge appended to the tag", "default": false },
+        {
+          "group": "part",
+          "class": "tag-list",
+          "desc": "Wrapper that spaces several tags in a row",
+          "default": false
+        }
+      ],
+      "classes": [
+        "tag",
+        "tag-avatar",
+        "tag-badge",
+        "tag-check",
+        "tag-flag",
+        "tag-icon",
+        "tag-list",
+        "tag-payment"
+      ],
+      "templates": []
+    },
+    "timeline": {
+      "title": "Timeline",
+      "source": "core/scss/ui/_timeline.scss",
+      "entries": [
+        { "group": "component", "class": "timeline", "desc": "Container element", "default": false },
+        { "group": "part", "class": "timeline-event", "desc": "One entry on the timeline", "default": false },
+        {
+          "group": "part",
+          "class": "timeline-event-icon",
+          "desc": "Marker on the line, next to the entry",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "timeline-event-card",
+          "desc": "Card holding the content of the entry",
+          "default": false
+        },
+        {
+          "group": "style",
+          "class": "timeline-simple",
+          "desc": "Drops the cards and the connecting line for a plain list",
+          "default": false
+        }
+      ],
+      "classes": [
+        "timeline",
+        "timeline-event",
+        "timeline-event-card",
+        "timeline-event-icon",
+        "timeline-simple"
+      ],
+      "templates": []
+    },
+    "toast": {
+      "title": "Toast",
+      "source": "core/scss/ui/_toasts.scss",
+      "entries": [
+        { "group": "component", "class": "toast", "desc": "Container element", "default": false },
+        {
+          "group": "part",
+          "class": "toast-container",
+          "desc": "Positions the toasts on the page",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "toast-header",
+          "desc": "Title bar with the close button",
+          "default": false
+        },
+        { "group": "part", "class": "toast-body", "desc": "Message area", "default": false },
+        {
+          "group": "color",
+          "class": "toast-{color}",
+          "desc": "Any base color, for example toast-success or toast-azure",
+          "default": false,
+          "expands": [
+            "toast-azure",
+            "toast-blue",
+            "toast-cyan",
+            "toast-danger",
+            "toast-dark",
+            "toast-green",
+            "toast-indigo",
+            "toast-info",
+            "toast-light",
+            "toast-lime",
+            "toast-orange",
+            "toast-pink",
+            "toast-primary",
+            "toast-purple",
+            "toast-red",
+            "toast-secondary",
+            "toast-success",
+            "toast-teal",
+            "toast-warning",
+            "toast-yellow"
+          ]
+        }
+      ],
+      "classes": [
+        "toast",
+        "toast-azure",
+        "toast-blue",
+        "toast-body",
+        "toast-container",
+        "toast-cyan",
+        "toast-danger",
+        "toast-dark",
+        "toast-green",
+        "toast-header",
+        "toast-indigo",
+        "toast-info",
+        "toast-light",
+        "toast-lime",
+        "toast-orange",
+        "toast-pink",
+        "toast-primary",
+        "toast-purple",
+        "toast-red",
+        "toast-secondary",
+        "toast-success",
+        "toast-teal",
+        "toast-warning",
+        "toast-yellow"
+      ],
+      "templates": []
+    },
+    "tooltip": {
+      "title": "Tooltip",
+      "source": "core/scss/bootstrap/_tooltip.scss",
+      "entries": [
+        {
+          "group": "component",
+          "class": "tooltip",
+          "desc": "Container element, positioned by Bootstrap",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "tooltip-inner",
+          "desc": "The bubble holding the text",
+          "default": false
+        },
+        {
+          "group": "part",
+          "class": "tooltip-arrow",
+          "desc": "Pointer towards the trigger, positioned by Bootstrap",
+          "default": false
+        }
+      ],
+      "classes": ["tooltip", "tooltip-arrow", "tooltip-inner"],
+      "templates": []
+    },
+    "tracking": {
+      "title": "Tracking",
+      "source": "core/scss/ui/_tracking.scss",
+      "entries": [
+        { "group": "component", "class": "tracking", "desc": "Container element", "default": false },
+        {
+          "group": "part",
+          "class": "tracking-block",
+          "desc": "One block in the strip, colored with a bg-{color} utility",
+          "default": false
+        },
+        {
+          "group": "modifier",
+          "class": "tracking-squares",
+          "desc": "Draws the blocks as equal squares instead of tall bars",
+          "default": false
+        }
+      ],
+      "classes": ["tracking", "tracking-block", "tracking-squares"],
+      "templates": []
+    },
+    "trending": {
+      "title": "Trending",
+      "source": "shared/ui/Trending.astro",
+      "entries": [
+        {
+          "group": "component",
+          "class": "d-inline-flex align-items-center lh-1",
+          "desc": "Utilities that lay out the value and its arrow on one line",
+          "default": false,
+          "expands": ["align-items-center", "d-inline-flex", "lh-1"]
+        },
+        {
+          "group": "color",
+          "class": "text-green",
+          "desc": "Rising value, paired with an arrow-up icon",
+          "default": false
+        },
+        {
+          "group": "color",
+          "class": "text-red",
+          "desc": "Falling value, paired with an arrow-down icon",
+          "default": false
+        },
+        {
+          "group": "color",
+          "class": "text-muted",
+          "desc": "No change, paired with a minus icon",
+          "default": false
+        }
+      ],
+      "classes": ["align-items-center", "d-inline-flex", "lh-1", "text-green", "text-muted", "text-red"],
+      "templates": []
+    }
+  }
+}
