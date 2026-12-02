@@ -4,7 +4,7 @@ import type { TablerColor } from '../tokens/colors.js'
 /**
  * One nav entry. `key` is unique among its siblings. An item with `children` opens a menu of links and takes no
  * `href`; only one level of children is rendered, so a child's own `children` are ignored. A child in a menu renders
- * its label only: its `badge` and the `icon` slot show on items in the bar.
+ * its label and its `badge`; the `icon` slot shows on items in the bar.
  */
 export interface TNavItem {
   key: string

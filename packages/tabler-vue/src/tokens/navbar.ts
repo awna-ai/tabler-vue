@@ -23,6 +23,28 @@ export const navbarEndOrders = {
   never: '',
 } as const satisfies Record<NavbarExpand, string>
 
+// The brand's end padding in a two-row header's top bar from the expand width, as Tabler's demo header has it.
+export const navbarBrandPads = {
+  sm: 'pe-sm-3',
+  md: 'pe-md-3',
+  lg: 'pe-lg-3',
+  xl: 'pe-xl-3',
+  xxl: 'pe-xxl-3',
+  always: 'pe-3',
+  never: '',
+} as const satisfies Record<NavbarExpand, string>
+
+// Lays a two-row header's lower menu out in a row from the expand width; under it the menu stacks.
+export const navbarRowDirections = {
+  sm: 'flex-sm-row',
+  md: 'flex-md-row',
+  lg: 'flex-lg-row',
+  xl: 'flex-xl-row',
+  xxl: 'flex-xxl-row',
+  always: 'flex-row',
+  never: '',
+} as const satisfies Record<NavbarExpand, string>
+
 export type NavbarFlag = 'sticky' | 'transparent' | 'overlap'
 export const navbarFlags = {
   sticky: 'sticky-top',

@@ -569,7 +569,7 @@ test('page header with container false leaves a bare inner div', async () => {
   expect(warn).not.toHaveBeenCalled()
 })
 
-test.each([{}, { expand: 'always' as const, dark: true, container: false as const }])(
+test.each([{}, { expand: 'always' as const, dark: true, container: false as const }, { stacked: true }])(
   'navbar %o renders its toggler, items, a dropdown parent and both slots without warnings',
   async (props) => {
     expect(library).toHaveProperty('TNavbar')
@@ -582,7 +582,11 @@ test.each([{}, { expand: 'always' as const, dark: true, container: false as cons
             ...props,
             items: [
               { key: 'home', label: 'Home', href: '/', active: true },
-              { key: 'more', label: 'More', children: [{ key: 'a', label: 'A', href: '/a' }] },
+              {
+                key: 'more',
+                label: 'More',
+                children: [{ key: 'a', label: 'A', href: '/a', badge: { label: 'New', color: 'green' } }],
+              },
               { key: 'raw', label: '<b>x</b>', badge: { label: 'New', color: 'primary' } },
             ],
           },
@@ -606,6 +610,10 @@ test.each([{}, { expand: 'always' as const, dark: true, container: false as cons
     expect(html).not.toContain('<b>x</b>')
     expect(html.includes('data-bs-theme="dark"')).toBe(props.dark === true)
     expect(html.includes('container-xl')).toBe(props.container === undefined)
+    if (props.stacked) {
+      expect(html).toContain('navbar-brand navbar-brand-autodark pe-0 pe-md-3')
+      expect(html).toContain('row flex-column flex-md-row flex-fill align-items-center')
+    }
     expect(warn).not.toHaveBeenCalled()
   },
 )

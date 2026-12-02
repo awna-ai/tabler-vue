@@ -8,7 +8,7 @@ const items: TNavItem[] = [
     key: 'settings',
     label: 'Settings',
     children: [
-      { key: 'profile', label: 'Profile', href: '#' },
+      { key: 'profile', label: 'Profile', href: '#', badge: { label: 'New', color: 'green' } },
       { key: 'billing', label: 'Billing', href: '#' },
     ],
   },
@@ -18,7 +18,7 @@ const items: TNavItem[] = [
 <template>
   <TPage>
     <template #navbar>
-      <TNavbar :items="items">
+      <TNavbar :items="items" stacked>
         <template #brand>
           <a href="#">Acme</a>
         </template>

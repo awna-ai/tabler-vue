@@ -195,7 +195,7 @@
       "./packages/tabler-vue/dist/index.js": "{ TNavbar }"
     },
     "ignore": ["vue", "@tabler/core"],
-    "limit": "24.5 kB"
+    "limit": "25 kB"
   },
   {
     "name": "tabler-vue (TSidebar)",

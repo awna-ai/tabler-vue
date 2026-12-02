@@ -25,6 +25,29 @@ async function settled(check: () => void): Promise<void> {
     .toBe(true)
 }
 
+async function atWidth(width: number, run: () => Promise<void>): Promise<void> {
+  const previous = { width: window.innerWidth, height: window.innerHeight }
+  try {
+    await page.viewport(width, 800)
+    await run()
+  } finally {
+    window.scrollTo(0, 0)
+    await page.viewport(previous.width, previous.height)
+  }
+}
+
+const badgedItems: TNavItem[] = [
+  {
+    key: 'more',
+    label: 'More',
+    children: [
+      { key: 'new', label: 'Settings', href: '/settings', badge: { label: 'New', color: 'green' } },
+      { key: 'plain', label: 'Billing', href: '/billing' },
+      { key: 'text', label: 'Text', badge: { label: '<b>x</b>' } },
+    ],
+  },
+]
+
 const items: TNavItem[] = [
   { key: 'home', label: 'Home', href: '/home', active: true },
   { key: 'reports', label: 'Reports', href: '/reports', badge: { label: 'New', color: 'red' } },
@@ -52,6 +75,271 @@ describe.each(['light', 'dark'])('%s navbar', (theme) => {
     cleanup()
     document.documentElement.removeAttribute('data-bs-theme')
   })
+
+  test('stacked markup has two rows and root attributes', async () => {
+    const screen = await render(TNavbar, { props: { items, stacked: true, id: 'top' }, slots })
+    const root = element(screen.container, '#top')
+    expect(root.tagName).toBe('DIV')
+    expect([...root.children].map((row) => row.className)).toEqual([
+      'navbar navbar-expand-md',
+      'navbar-expand-md',
+    ])
+    expect(root.children[0]?.tagName).toBe('HEADER')
+    expect(root.children[1]?.tagName).toBe('DIV')
+    const top = element(root, ':scope > header')
+    expect([...element(top, '.container-xl').children].map((child) => child.className)).toEqual([
+      'navbar-toggler',
+      'navbar-brand navbar-brand-autodark pe-0 pe-md-3',
+      'navbar-nav flex-row order-md-last',
+    ])
+    expect(top.querySelector('.navbar-collapse')).toBeNull()
+    const list = element(
+      root,
+      ':scope > div > .navbar-collapse > .navbar > .container-xl > .row.flex-column.flex-md-row.flex-fill.align-items-center > .col > nav > ul.navbar-nav',
+    )
+    expect([...list.children].map((child) => child.className)).toEqual([
+      'nav-item active',
+      'nav-item',
+      'nav-item dropdown',
+      'nav-item',
+    ])
+    expect(element(root, 'nav').getAttribute('aria-label')).toBe('Main')
+    expect(root.querySelector('.nav-link-icon')).toBeNull()
+  })
+
+  test('stacked expand maps and runtime fallbacks preserve the two rows', async () => {
+    const props: InstanceType<typeof TNavbar>['$props'] = {
+      stacked: true,
+      items,
+      tag: 'div',
+      container: false,
+    }
+    const screen = await render(TNavbar, { props, slots })
+    const root = element(screen.container, ':scope > div')
+    const expected: Array<[NavbarExpand, string, string, string]> = [
+      ['sm', 'navbar-expand-sm', 'pe-sm-3', 'flex-sm-row'],
+      ['md', 'navbar-expand-md', 'pe-md-3', 'flex-md-row'],
+      ['lg', 'navbar-expand-lg', 'pe-lg-3', 'flex-lg-row'],
+      ['xl', 'navbar-expand-xl', 'pe-xl-3', 'flex-xl-row'],
+      ['xxl', 'navbar-expand-xxl', 'pe-xxl-3', 'flex-xxl-row'],
+      ['always', 'navbar-expand', 'pe-3', 'flex-row'],
+      ['never', '', '', ''],
+    ]
+    for (const [expand, expandClass, pad, direction] of expected) {
+      await screen.rerender({ expand })
+      expect(root.children[0]?.tagName).toBe('DIV')
+      expect(root.children[0]?.className).toBe(['navbar', expandClass].filter(Boolean).join(' '))
+      expect(root.children[1]?.className).toBe(expandClass)
+      expect(root.querySelector('.container-xl')).toBeNull()
+      expect(element(root, '.navbar-brand').className).toBe(
+        ['navbar-brand navbar-brand-autodark pe-0', pad].filter(Boolean).join(' '),
+      )
+      expect(element(root, '.row').className).toBe(
+        ['row flex-column', direction, 'flex-fill align-items-center'].filter(Boolean).join(' '),
+      )
+      expect(root.querySelector('.navbar-toggler') === null).toBe(expand === 'always')
+      await settled(() => {
+        expect(element(root, '.navbar-collapse').classList.contains('show')).toBe(expand === 'always')
+      })
+    }
+    for (const invalid of ['unknown', 'constructor', '__proto__', 'toString']) {
+      await screen.rerender({
+        expand: invalid as NavbarExpand,
+        tag: invalid as 'div',
+        container: invalid as 'xl',
+      })
+      expect(root.children[0]?.tagName).toBe('HEADER')
+      expect(root.children[0]?.className).toBe('navbar navbar-expand-md')
+      expect(root.children[1]?.className).toBe('navbar-expand-md')
+      expect(root.querySelectorAll('.container-xl')).toHaveLength(2)
+      expect(element(root, '.navbar-brand').classList.contains('pe-md-3')).toBe(true)
+    }
+  })
+
+  test('stacked variants apply to their intended rows', async () => {
+    const screen = await render(TNavbar, {
+      props: { stacked: true, items, dark: true, sticky: true, transparent: true, overlap: true },
+      slots,
+    })
+    const root = element(screen.container, ':scope > div')
+    expect(root.className).toBe('sticky-top')
+    expect(root.children[0]?.className).toBe('navbar navbar-expand-md navbar-transparent navbar-overlap')
+    expect(element(root, '.navbar-collapse > .navbar').className).toBe('navbar navbar-transparent')
+    expect([...root.querySelectorAll('[data-bs-theme]')].map((node) => node.className)).toEqual([
+      'navbar navbar-expand-md navbar-transparent navbar-overlap',
+      'navbar navbar-transparent',
+    ])
+    expect(root.querySelectorAll('[data-bs-theme="dark"]')).toHaveLength(2)
+    expect(root.querySelectorAll('.sticky-top')).toHaveLength(0)
+  })
+
+  test('stacked sticky rows stay together at the viewport top', async () => {
+    await atWidth(1280, async () => {
+      const screen = await render({
+        render: () =>
+          h('div', { style: 'min-height: 3000px' }, [
+            h(TNavbar, { stacked: true, sticky: true, items }, slots),
+          ]),
+      })
+      window.scrollTo(0, 400)
+      await settled(() => {
+        expect(window.scrollY).toBeGreaterThan(0)
+        const top = element(screen.container, 'header').getBoundingClientRect()
+        const lower = element(screen.container, '.navbar-collapse > .navbar').getBoundingClientRect()
+        expect(Math.abs(top.top)).toBeLessThanOrEqual(1)
+        expect(Math.abs(lower.top - top.bottom)).toBeLessThanOrEqual(1)
+      })
+    })
+  })
+
+  test('stacked dark backgrounds match on a light page', async () => {
+    await atWidth(1280, async () => {
+      document.documentElement.setAttribute('data-bs-theme', 'light')
+      const screen = await render(TNavbar, { props: { stacked: true, dark: true, items }, slots })
+      const light = await render(TNavbar, { props: { items }, slots })
+      const color = getComputedStyle(element(screen.container, 'header')).backgroundColor
+      expect(getComputedStyle(element(screen.container, '.navbar-collapse > .navbar')).backgroundColor).toBe(
+        color,
+      )
+      expect(color).not.toBe(getComputedStyle(element(light.container, 'header')).backgroundColor)
+    })
+  })
+
+  test('stacked toggler controls only the lower collapse at mobile and desktop widths', async () => {
+    await atWidth(500, async () => {
+      const screen = await render(TNavbar, { props: { stacked: true, items }, slots })
+      const top = element(screen.container, 'header')
+      const toggler = element(top, '.navbar-toggler')
+      const collapse = element(screen.container, ':scope > div > div > .navbar-collapse')
+      expect(toggler.getAttribute('aria-controls')).toBe(collapse.id)
+      expect(collapse.id).not.toBe('')
+      expect(toggler.getAttribute('aria-expanded')).toBe('false')
+      expect(collapse.getBoundingClientRect().height).toBe(0)
+      await userEvent.click(toggler)
+      await settled(() => {
+        expect(collapse.classList.contains('show')).toBe(true)
+      })
+      expect(collapse.getBoundingClientRect().height).toBeGreaterThan(0)
+      expect(toggler.getAttribute('aria-expanded')).toBe('true')
+      expect(screen.emitted('update:open')?.at(-1)).toEqual([true])
+      await userEvent.click(toggler)
+      await settled(() => {
+        expect(collapse.className).toBe('navbar-collapse collapse')
+      })
+      expect(toggler.getAttribute('aria-expanded')).toBe('false')
+      expect(screen.emitted('update:open')?.at(-1)).toEqual([false])
+      await page.viewport(1280, 800)
+      await settled(() => {
+        expect(getComputedStyle(toggler).display).toBe('none')
+      })
+      expect(collapse.getBoundingClientRect().height).toBeGreaterThan(0)
+      expect(collapse.getBoundingClientRect().top).toBeGreaterThanOrEqual(top.getBoundingClientRect().bottom)
+    })
+  })
+
+  test.each([false, true])(
+    'dropdown children render end badges and literal text (stacked: %s)',
+    async (stacked) => {
+      const screen = await render(TNavbar, { props: { stacked, items: badgedItems, expand: 'always' } })
+      await userEvent.click(element(screen.container, 'li.dropdown button'))
+      await expect.element(page.getByRole('menu')).toBeVisible()
+      const menu = element(document, '.dropdown-menu')
+      const link = element(menu, 'a.dropdown-item')
+      const badge = element(link, 'span.badge.badge-sm.ms-auto')
+      expect(badge.className).toBe('badge bg-green text-green-fg badge-sm ms-auto')
+      expect(badge.textContent).toBe('New')
+      expect(link.firstChild?.textContent).toBe('Settings')
+      expect(link.lastElementChild).toBe(badge)
+      const style = getComputedStyle(link)
+      expect(
+        Math.abs(
+          badge.getBoundingClientRect().right -
+            (link.getBoundingClientRect().right -
+              parseFloat(style.paddingRight) -
+              parseFloat(style.borderRightWidth)),
+        ),
+      ).toBeLessThanOrEqual(1)
+      expect(element(menu, 'a:nth-child(2)').querySelector('.badge')).toBeNull()
+      expect(element(menu, 'a:nth-child(3) .badge').textContent).toBe('<b>x</b>')
+      expect(menu.querySelector('b')).toBeNull()
+      await userEvent.keyboard('{Escape}')
+    },
+  )
+
+  test.each([false, true])('item slots replace badged child links (stacked: %s)', async (stacked) => {
+    const screen = await render(TNavbar, {
+      props: { stacked, items: badgedItems, expand: 'always' },
+      slots: {
+        icon: ({ item }: { item: TNavItem }) => h('svg', { class: 'icon', 'data-key': item.key }),
+        item: ({ item, linkClass }: { item: TNavItem; linkClass: string }) =>
+          h('a', { class: linkClass, href: '#custom' }, item.label),
+      },
+    })
+    expect(element(screen.container, '.nav-link-icon > svg').dataset['key']).toBe('more')
+    await userEvent.click(element(screen.container, 'li.dropdown button'))
+    await expect.element(page.getByRole('menu')).toBeVisible()
+    const menu = element(document, '.dropdown-menu')
+    expect(element(menu, 'a').getAttribute('href')).toBe('#custom')
+    expect(element(menu, 'a').textContent).toBe('Settings')
+    expect(menu.querySelector('.badge')).toBeNull()
+    expect(menu.querySelector('.nav-link-icon')).toBeNull()
+    await userEvent.keyboard('{Escape}')
+  })
+
+  test.each([500, 1280])(
+    'stacked axe and class contract at %s px, closed, open and in a dropdown',
+    async (width) => {
+      await atWidth(width, async () => {
+        const accessibleItems = [
+          {
+            key: 'more',
+            label: 'More',
+            children: [
+              {
+                key: 'a',
+                label: 'Settings',
+                href: '/settings',
+                badge: { label: 'New', color: 'primary' as const },
+              },
+            ],
+          },
+        ]
+        // Each variant renders fresh, its menu uncontrolled so the toggler opens it: switching the theme on a mounted
+        // bar runs Tabler's colour transitions, and axe would measure the colours half-way.
+        for (const variant of ['plain', 'dark', 'sticky', 'transparent', 'overlap']) {
+          cleanup()
+          const props: InstanceType<typeof TNavbar>['$props'] = {
+            stacked: true,
+            items: accessibleItems,
+            dark: variant === 'dark',
+            sticky: variant === 'sticky',
+            transparent: variant === 'transparent',
+            overlap: variant === 'overlap',
+          }
+          const screen = await render(TNavbar, { props, slots })
+          await settled(() => {
+            expect(element(screen.container, '.navbar-collapse').className).toBe('navbar-collapse collapse')
+          })
+          await expectNoAxeViolations(screen.container)
+          expectClassContract(screen.container)
+          if (width === 500) await userEvent.click(element(screen.container, '.navbar-toggler'))
+          else await screen.rerender({ open: true })
+          await settled(() => {
+            expect(element(screen.container, '.navbar-collapse').classList.contains('show')).toBe(true)
+          })
+          await expectNoAxeViolations(screen.container)
+          expectClassContract(screen.container)
+          await userEvent.click(element(screen.container, 'li.dropdown button'))
+          await expect.element(page.getByRole('menu')).toBeVisible()
+          const menu = element(document, '.dropdown-menu')
+          await expectNoAxeViolations(menu)
+          expectClassContract(menu)
+          await userEvent.keyboard('{Escape}')
+          await expect.element(page.getByRole('menu')).not.toBeInTheDocument()
+        }
+      })
+    },
+  )
 
   test('markup follows Tabler navbar and omits absent slots', async () => {
     const screen = await render(TNavbar, { props: { items, id: 'top' }, slots })

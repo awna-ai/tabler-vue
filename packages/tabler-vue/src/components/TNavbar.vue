@@ -7,23 +7,14 @@ const Bare: FunctionalComponent = (_props, { slots }) => slots.default?.()
 
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue'
-import { DropdownMenuItem } from 'reka-ui'
 import CollapsePanel from './CollapsePanel.vue'
-import TBadge from './TBadge.vue'
-import TDropdown from './TDropdown.vue'
-import {
-  navBadgeColor,
-  navItemActive,
-  navItemHasChildren,
-  navLinkAttrs,
-  navLinkClass,
-  useNavCollapse,
-  type NavLinkAttrs,
-  type TNavItem,
-} from './navbar.js'
+import NavbarMenu from './NavbarMenu.vue'
+import { useNavCollapse, type NavLinkAttrs, type TNavItem } from './navbar.js'
 import { useTablerVue } from '../config/inject.js'
 import { pageHeaderContainers } from '../tokens/page-header.js'
 import {
+  navbarBrandPads,
+  navbarRowDirections,
   navbarEndOrders,
   navbarExpands,
   navbarFlags,
@@ -37,6 +28,7 @@ const props = withDefaults(
   defineProps<{
     items?: readonly TNavItem[]
     expand?: NavbarExpand
+    stacked?: boolean
     dark?: boolean
     sticky?: boolean
     transparent?: boolean
@@ -48,6 +40,7 @@ const props = withDefaults(
   {
     items: () => [],
     expand: 'md',
+    stacked: false,
     dark: false,
     sticky: false,
     transparent: false,
@@ -78,7 +71,7 @@ const tag = computed(() => (navbarTags.includes(props.tag) ? props.tag : 'header
 const rootClass = computed(() => [
   'navbar',
   navbarExpands[expand.value] || undefined,
-  props.sticky ? navbarFlags.sticky : undefined,
+  props.sticky && !props.stacked ? navbarFlags.sticky : undefined,
   props.transparent ? navbarFlags.transparent : undefined,
   props.overlap ? navbarFlags.overlap : undefined,
 ])
@@ -102,7 +95,59 @@ const wrapperAttrs = computed(() => (containerClass.value ? { class: containerCl
 </script>
 
 <template>
-  <component :is="tag" :class="rootClass" :data-bs-theme="dark ? 'dark' : undefined">
+  <div v-if="stacked" :class="sticky ? navbarFlags.sticky : undefined">
+    <component :is="tag" :class="rootClass" :data-bs-theme="dark ? 'dark' : undefined">
+      <component :is="wrapper" v-bind="wrapperAttrs">
+        <button
+          v-if="toggler"
+          ref="togglerEl"
+          class="navbar-toggler"
+          type="button"
+          :aria-controls="collapseId"
+          :aria-expanded="open ? 'true' : 'false'"
+          :aria-label="locale.navbarToggle"
+          @click="open = !open"
+        >
+          <span class="navbar-toggler-icon" />
+        </button>
+        <div
+          v-if="$slots.brand"
+          :class="['navbar-brand', 'navbar-brand-autodark', 'pe-0', navbarBrandPads[expand] || undefined]"
+        >
+          <slot name="brand" />
+        </div>
+        <div v-if="$slots.end" :class="endClass"><slot name="end" /></div>
+      </component>
+    </component>
+    <div :class="navbarExpands[expand] || undefined">
+      <CollapsePanel :id="collapseId" class="navbar-collapse" :open="shown" :instant="instant">
+        <div
+          :class="['navbar', transparent ? navbarFlags.transparent : undefined]"
+          :data-bs-theme="dark ? 'dark' : undefined"
+        >
+          <component :is="wrapper" v-bind="wrapperAttrs">
+            <div
+              :class="[
+                'row',
+                'flex-column',
+                navbarRowDirections[expand] || undefined,
+                'flex-fill',
+                'align-items-center',
+              ]"
+            >
+              <div class="col">
+                <NavbarMenu :items="items" :label="name">
+                  <template v-if="$slots.icon" #icon="scope"><slot name="icon" v-bind="scope" /></template>
+                  <template v-if="$slots.item" #item="scope"><slot name="item" v-bind="scope" /></template>
+                </NavbarMenu>
+              </div>
+            </div>
+          </component>
+        </div>
+      </CollapsePanel>
+    </div>
+  </div>
+  <component :is="tag" v-else :class="rootClass" :data-bs-theme="dark ? 'dark' : undefined">
     <component :is="wrapper" v-bind="wrapperAttrs">
       <button
         v-if="toggler"
@@ -119,75 +164,10 @@ const wrapperAttrs = computed(() => (containerClass.value ? { class: containerCl
       <div v-if="$slots.brand" class="navbar-brand navbar-brand-autodark"><slot name="brand" /></div>
       <div v-if="$slots.end" :class="endClass"><slot name="end" /></div>
       <CollapsePanel :id="collapseId" class="navbar-collapse" :open="shown" :instant="instant">
-        <nav :aria-label="name">
-          <ul class="navbar-nav">
-            <template v-for="item in items" :key="item.key">
-              <li
-                v-if="navItemHasChildren(item)"
-                class="nav-item dropdown"
-                :class="{ active: navItemActive(item) }"
-              >
-                <TDropdown>
-                  <template #trigger>
-                    <button type="button" class="nav-link dropdown-toggle" :disabled="item.disabled === true">
-                      <span v-if="$slots.icon" class="nav-link-icon"><slot name="icon" :item="item" /></span>
-                      <span class="nav-link-title">{{ item.label }}</span>
-                      <TBadge v-if="item.badge" size="sm" v-bind="navBadgeColor(item)">{{
-                        item.badge.label
-                      }}</TBadge>
-                    </button>
-                  </template>
-                  <DropdownMenuItem
-                    v-for="child in item.children"
-                    :key="child.key"
-                    as-child
-                    :disabled="child.disabled === true"
-                  >
-                    <slot
-                      name="item"
-                      :item="child"
-                      :active="child.active === true"
-                      :menu="true"
-                      :link-class="navLinkClass(child, true)"
-                      :attrs="navLinkAttrs(child)"
-                    >
-                      <a
-                        :class="[
-                          'dropdown-item',
-                          { active: child.active === true, disabled: child.disabled === true },
-                        ]"
-                        v-bind="navLinkAttrs(child)"
-                        >{{ child.label }}</a
-                      >
-                    </slot>
-                  </DropdownMenuItem>
-                </TDropdown>
-              </li>
-              <li v-else class="nav-item" :class="{ active: item.active === true }">
-                <slot
-                  name="item"
-                  :item="item"
-                  :active="item.active === true"
-                  :menu="false"
-                  :link-class="navLinkClass(item, false)"
-                  :attrs="navLinkAttrs(item)"
-                >
-                  <component
-                    :is="item.href !== undefined || item.disabled === true ? 'a' : 'span'"
-                    :class="['nav-link', { disabled: item.disabled === true }]"
-                    v-bind="navLinkAttrs(item)"
-                  >
-                    <span v-if="$slots.icon" class="nav-link-icon"><slot name="icon" :item="item" /></span>
-                    <span class="nav-link-title">{{ item.label }}</span>
-                    <TBadge v-if="item.badge" size="sm" v-bind="navBadgeColor(item)">{{
-                      item.badge.label
-                    }}</TBadge>
-                  </component>
-                </slot>
-              </li>
-            </template>
-          </ul>
-        </nav>
+        <NavbarMenu :items="items" :label="name">
+          <template v-if="$slots.icon" #icon="scope"><slot name="icon" v-bind="scope" /></template>
+          <template v-if="$slots.item" #item="scope"><slot name="item" v-bind="scope" /></template>
+        </NavbarMenu>
       </CollapsePanel>
     </component>
   </component>
