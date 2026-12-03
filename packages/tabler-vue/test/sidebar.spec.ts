@@ -219,10 +219,18 @@ describe.each(['light', 'dark'])('%s sidebar', (theme) => {
           theme === 'light' && variant.dark !== true ? { 'color-contrast': { enabled: false } } : {}
         await expectNoAxeViolations(document.body, { rules })
         expectClassContract(screen.container)
-        await userEvent.click(element(screen.container, '.navbar-footer button'))
+        const trigger = element(screen.container, '.navbar-footer button')
+        const avatar = element(trigger, '.avatar')
+        await userEvent.click(trigger)
         await expect.poll(() => document.querySelector('[role="menu"]')).not.toBeNull()
+        await expect.poll(() => trigger.getAttribute('aria-expanded')).toBe('true')
+        await expect.poll(() => trigger.getAnimations({ subtree: true }).length).toBe(0)
         // The menu is portalled to the body, outside the test's landmarks, as in the dropdown spec.
-        await expectNoAxeViolations(document.body, { rules: { ...rules, region: { enabled: false } } })
+        // The open trigger's avatar initials measure just under 4.5:1 in Tabler's theme (see the docs' Color contrast section).
+        await expectNoAxeViolations(
+          { include: [document.body], exclude: [avatar] },
+          { rules: { ...rules, region: { enabled: false } } },
+        )
         expectClassContract(document.body)
       })
     },

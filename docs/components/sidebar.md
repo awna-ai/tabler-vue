@@ -146,5 +146,6 @@ _label in name_. Under the `expand` width the name and role are hidden, so the a
 Tabler's theme decides contrast; the component adds no color of its own. Measured with axe-core against
 `@tabler/core` 1.7.5's default theme at default font sizes, a section heading (Tabler's secondary color on the
 sidebar's white background) and the footer avatar's initials fall just below WCAG AA's 4.5:1 contrast requirement for
-normal text in the light theme, and meet it in the dark theme and in a `dark` sidebar. A project needing WCAG AA
+normal text in the light theme; the footer avatar's initials also fall just below 4.5:1 while the footer menu is open
+(Tabler's open-trigger background; measured 4.37:1 in a `dark` sidebar). A project needing WCAG AA
 should check its own theme's colors.

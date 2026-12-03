@@ -1,8 +1,8 @@
-import axe, { type RunOptions } from 'axe-core'
+import axe, { type ElementContext, type RunOptions } from 'axe-core'
 import { expect } from 'vitest'
 
 export async function expectNoAxeViolations(
-  element: HTMLElement,
+  element: ElementContext,
   options: RunOptions = {},
   { incomplete = false }: { incomplete?: boolean } = {},
 ): Promise<void> {
