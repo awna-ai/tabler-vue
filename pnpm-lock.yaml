@@ -228,7 +228,7 @@ importers:
         version: 14.3.0
       tabler-core-min:
         specifier: npm:@tabler/core@1.6.0
-        version: '@tabler/core@1.6.0(vanilla-calendar-pro@3.4.1)'
+        version: '@tabler/core@1.6.0(vanilla-calendar-pro@3.4.2)'
       typescript:
         specifier: ~6.0.3
         version: 6.0.3
@@ -264,7 +264,7 @@ importers:
         version: 6.0.11(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1))(vue@3.5.46(typescript@6.0.3))
       tabler-core-min:
         specifier: npm:@tabler/core@1.6.0
-        version: '@tabler/core@1.6.0(vanilla-calendar-pro@3.4.1)'
+        version: '@tabler/core@1.6.0(vanilla-calendar-pro@3.4.2)'
       tabler-vue:
         specifier: workspace:*
         version: link:../packages/tabler-vue
@@ -289,7 +289,7 @@ importers:
     devDependencies:
       '@tabler/core':
         specifier: ^1.7.5
-        version: 1.7.5(vanilla-calendar-pro@3.4.1)
+        version: 1.7.5(vanilla-calendar-pro@3.4.2)
       '@types/sortablejs':
         specifier: ^1.15.9
         version: 1.15.9
@@ -306,8 +306,8 @@ importers:
         specifier: ~6.0.3
         version: 6.0.3
       vanilla-calendar-pro:
-        specifier: ^3.4.1
-        version: 3.4.1
+        specifier: ^3.4.2
+        version: 3.4.2
       vite:
         specifier: ^8.3.8
         version: 8.3.8(@types/node@22.20.5)(jiti@2.7.0)(yaml@2.9.1)
@@ -2739,8 +2739,8 @@ packages:
     resolution: {integrity: sha512-OljLrQ9SQdOUqTaQxqL5dEfZWrXExyyWsozYlAWFawPVNuD83igl7uJD2RTkNMbniIYgt8l81eCJGIdQF7avLQ==}
     engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0}
 
-  vanilla-calendar-pro@3.4.1:
-    resolution: {integrity: sha512-b+e4sQgVrjk8kmeGhV/ZLtSIrJsJ8jwdZ0tEs3UKHvYrcj9ZXwV1jHFERpq+cm3yeJo3p8PX1H4zKFjBrndLag==}
+  vanilla-calendar-pro@3.4.2:
+    resolution: {integrity: sha512-sJpzbjKA+Pkb4fTygETVl2WCU8rKCGvuspbfqWqq9XWZxPzNcF4Z6H2sK6fNPqsfTaamX5mMs9de1W/VlX8DpA==}
 
   vfile-message@4.0.4:
     resolution: {integrity: sha512-66ycRswIkNmHH9PHku7ADtv5RVwgIrOcuv3J8Svz6h4qgGRrKVa+9/neuKyJZUXyOpYwLTvS+whZ4R2urHHgQg==}
@@ -3871,17 +3871,17 @@ snapshots:
 
   '@swc/helpers@0.5.24': {}
 
-  '@tabler/core@1.6.0(vanilla-calendar-pro@3.4.1)':
+  '@tabler/core@1.6.0(vanilla-calendar-pro@3.4.2)':
     dependencies:
       '@popperjs/core': 2.11.8
     optionalDependencies:
-      vanilla-calendar-pro: 3.4.1
+      vanilla-calendar-pro: 3.4.2
 
-  '@tabler/core@1.7.5(vanilla-calendar-pro@3.4.1)':
+  '@tabler/core@1.7.5(vanilla-calendar-pro@3.4.2)':
     dependencies:
       '@popperjs/core': 2.11.8
     optionalDependencies:
-      vanilla-calendar-pro: 3.4.1
+      vanilla-calendar-pro: 3.4.2
 
   '@tanstack/virtual-core@3.19.13': {}
 
@@ -5355,7 +5355,7 @@ snapshots:
 
   validate-npm-package-name@5.0.1: {}
 
-  vanilla-calendar-pro@3.4.1: {}
+  vanilla-calendar-pro@3.4.2: {}
 
   vfile-message@4.0.4:
     dependencies:
