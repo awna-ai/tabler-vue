@@ -37,8 +37,10 @@ jobs:
           path: docs/.vitepress/dist
 
   # Only deployment holds the Pages and OIDC permissions; it runs no repository code.
+  # A manual run from another branch builds but never deploys.
   deploy:
     needs: build
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
