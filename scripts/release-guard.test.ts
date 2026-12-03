@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
@@ -24,12 +24,18 @@ await test('accepts a matching tag and public manifest', () => {
   assert.deepEqual(tagProblems('v1.0.0', text({ private: false })), [])
 })
 
+await test('the real package manifest passes the release guard', () => {
+  const manifestText = readFileSync(new URL('../packages/tabler-vue/package.json', import.meta.url), 'utf8')
+  const { version } = JSON.parse(manifestText) as { version: string }
+  assert.deepEqual(tagProblems(`v${version}`, manifestText), [])
+})
+
 for (const tag of ['v2.0.0', '1.0.0']) {
   await test(`rejects mismatched tag ${tag}`, () => {
     assert.deepEqual(tagProblems(tag, text()), [`tag ${tag} does not match version 1.0.0`])
   })
 }
-for (const version of ['1.0.0-beta.1', 1, null, undefined]) {
+for (const version of ['1.0.0-beta.1', '01.2.3', '1.02.3', 1, null, undefined]) {
   await test(`rejects version ${String(version)}`, () => {
     assert.ok(
       tagProblems(`v${String(version)}`, text({ version })).includes(
@@ -92,7 +98,17 @@ for (const version of ['11.5.1', '11.12.1', '12.0.0']) {
     assert.deepEqual(npmProblems(version), [])
   })
 }
-for (const version of ['11.5.0', '10.99.99', '11.5', 'abc', '11.5.1-pre']) {
+for (const version of [
+  '11.5.0',
+  '10.99.99',
+  '11.5',
+  'abc',
+  '11.5.1-pre',
+  '01.2.3',
+  '1.02.3',
+  '011.5.1',
+  '11.05.1',
+]) {
   await test(`rejects npm ${version}`, () => {
     assert.deepEqual(npmProblems(version), [`npm 11.5.1 or newer is required, got ${version}`])
   })

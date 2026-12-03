@@ -4,6 +4,9 @@ import { test } from 'node:test'
 import { parse } from 'yaml'
 
 type Step = {
+  id?: string
+  name?: string
+  env?: Record<string, string>
   uses?: string
   run?: string
   with?: Record<string, unknown>
@@ -11,6 +14,7 @@ type Step = {
   if?: string
 }
 type Job = {
+  outputs?: Record<string, string>
   steps: Step[]
   permissions: Record<string, string>
   needs?: string | string[]
@@ -55,26 +59,80 @@ await test('only publish holds the OIDC permission', () => {
     )
   }
 })
-await test('publishing waits for every gate and building waits for the guard', () => {
+await test('release jobs run guard, check, build and publish in order', () => {
+  assert.equal(job('check').needs, 'guard')
+  assert.deepEqual([job('build').needs].flat().sort(), ['check', 'guard'])
   assert.deepEqual([job('publish').needs].flat().sort(), ['build', 'check', 'guard'])
-  assert.ok([job('build').needs].flat().includes('guard'))
 })
-await test('release runs exactly the CI check job', () => {
-  assert.deepEqual(job('check'), job('check', ci))
+await test('build returns the uploaded artifact id', () => {
+  assert.deepEqual(job('build').outputs, { 'artifact-id': '${{ steps.upload.outputs.artifact-id }}' })
+  const uploads = job('build').steps.filter((step) => step.uses?.startsWith('actions/upload-artifact@'))
+  assert.equal(uploads.length, 1)
+  assert.equal(uploads[0]?.id, 'upload')
 })
-await test('publish installs no dependencies and publishes once with scripts ignored', () => {
+await test('release runs exactly the CI check job after the guard', () => {
+  const { needs, ...check } = job('check')
+  assert.equal(needs, 'guard')
+  assert.ok(!Object.hasOwn(job('check', ci), 'needs'))
+  assert.deepEqual(check, job('check', ci))
+})
+await test('guard runs only checkout, setup, ancestry and tag validation in order', () => {
+  const steps = job('guard').steps
+  assert.equal(steps.length, 4)
+  const [checkout, setup, ancestry, tag] = steps
+  assert.ok(checkout && setup && ancestry && tag)
+  assert.ok(checkout.uses?.startsWith('actions/checkout@'))
+  assert.deepEqual(checkout, {
+    uses: checkout.uses,
+    with: { 'fetch-depth': 0, 'persist-credentials': false },
+  })
+  assert.ok(setup.uses?.startsWith('actions/setup-node@'))
+  assert.deepEqual(setup, {
+    uses: setup.uses,
+    with: { 'node-version-file': '.nvmrc', 'package-manager-cache': false },
+  })
+  assert.match(ancestry.run ?? '', /git merge-base --is-ancestor "\$GITHUB_SHA" origin\/main/)
+  assert.deepEqual(ancestry, { name: ancestry.name, run: ancestry.run })
+  assert.deepEqual(tag, {
+    name: tag.name,
+    env: { TAG: '${{ github.ref_name }}' },
+    run: 'node scripts/release-guard.ts tag "$TAG"',
+  })
+})
+await test('publish runs only checkout, setup, artifact download, npm guard and publish in order', () => {
   const steps = job('publish').steps
-  for (const step of steps) {
-    assert.ok(!step.uses?.startsWith('pnpm/action-setup@'))
-    assert.doesNotMatch(step.run ?? '', /pnpm|npm install|npm ci|npx/)
-  }
-  const publishes = steps.filter((step) => step.run === 'npm publish --ignore-scripts')
-  assert.equal(publishes.length, 1)
-  assert.ok(publishes[0])
-  assert.equal(publishes[0]['working-directory'], 'packages/tabler-vue')
-  assert.equal(setupNode(job('publish')).with?.['registry-url'], 'https://registry.npmjs.org')
-  assert.equal(setupNode(job('publish')).with?.['package-manager-cache'], false)
-  assert.ok(!Object.hasOwn(setupNode(job('publish')).with ?? {}, 'cache'))
+  assert.equal(steps.length, 5)
+  const [checkout, setup, download, guard, publish] = steps
+  assert.ok(checkout && setup && download && guard && publish)
+  assert.ok(checkout.uses?.startsWith('actions/checkout@'))
+  assert.deepEqual(checkout, {
+    uses: checkout.uses,
+    with: { 'persist-credentials': false },
+  })
+  assert.ok(setup.uses?.startsWith('actions/setup-node@'))
+  assert.deepEqual(setup, {
+    uses: setup.uses,
+    with: {
+      'node-version-file': '.nvmrc',
+      'check-latest': true,
+      'registry-url': 'https://registry.npmjs.org',
+      'package-manager-cache': false,
+    },
+  })
+  assert.ok(download.uses?.startsWith('actions/download-artifact@'))
+  assert.deepEqual(download, {
+    uses: download.uses,
+    with: {
+      'artifact-ids': '${{ needs.build.outputs.artifact-id }}',
+      path: 'packages/tabler-vue/dist',
+      'digest-mismatch': 'error',
+    },
+  })
+  assert.deepEqual(guard, { run: 'node scripts/release-guard.ts npm "$(npm --version)"' })
+  assert.deepEqual(publish, {
+    run: 'npm publish --ignore-scripts',
+    'working-directory': 'packages/tabler-vue',
+  })
 })
 await test('build disables the package manager cache', () => {
   assert.equal(setupNode(job('build')).with?.['package-manager-cache'], false)

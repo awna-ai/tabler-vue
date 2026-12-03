@@ -1,6 +1,6 @@
 import { readFileSync, realpathSync } from 'node:fs'
 
-const plainVersion = /^\d+\.\d+\.\d+$/
+const plainVersion = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
 
 function object(value: unknown): Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
