@@ -1,6 +1,9 @@
+import process from 'node:process'
 import { defineConfig } from 'vitepress'
+import { docsBase } from './base.js'
 
 export default defineConfig({
+  base: docsBase(process.env.TABLER_VUE_DOCS_BASE),
   title: 'tabler-vue',
   description: 'tabler-vue is an unofficial Vue 3 component library for Tabler.',
   cleanUrls: true,

@@ -29,6 +29,8 @@ Run `pnpm docs:dev` to serve the docs site.
 
 Run `pnpm docs:build` to build the docs site; the gate builds it too.
 
+The site deploys to GitHub Pages from `main`, and `TABLER_VUE_DOCS_BASE` sets its base path.
+
 The workflow files under `.github/` run the same checks as the local gate, except the private term list, which is not available on GitHub. Every Action is pinned by a full commit SHA, which `pnpm lint:workflows` checks.
 
 Run `pnpm build` to build the library to `packages/tabler-vue/dist/`.
