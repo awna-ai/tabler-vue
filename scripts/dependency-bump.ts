@@ -79,7 +79,7 @@ export function coreLockSignal(text: string): string[] {
       const prefix = section === 'packages' ? '@tabler/core@' : '@tabler/core'
       if (key && unquote(key[1] ?? '').startsWith(prefix)) {
         const block = [line]
-        while (i + 1 < lines.length && /^ {3,}.*\S/.test(lines[i + 1] ?? '')) {
+        while (i + 1 < lines.length && /^ {3,}\S/.test(lines[i + 1] ?? '')) {
           block.push(lines[++i] ?? '')
         }
         signal.add(`${section === 'packages' ? 'package' : 'patched'}:${block.join('\n')}`)

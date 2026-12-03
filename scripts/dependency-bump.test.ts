@@ -483,6 +483,21 @@ for (const [name, input, expected] of [
     )
   })
 }
+await test('coreLockSignal stops at a long whitespace line within two seconds', (t) => {
+  const fixture = [
+    'packages:',
+    "  '@tabler/core@1.7.5':",
+    ' '.repeat(60_000),
+    '    resolution: {integrity: sha512-original}',
+  ].join('\n')
+  const start = performance.now()
+  const signal = dependencyBump.coreLockSignal(fixture)
+  const elapsed = performance.now() - start
+  t.diagnostic(`coreLockSignal elapsed: ${elapsed.toFixed(3)} ms`)
+  assert.deepEqual(signal, ["package:  '@tabler/core@1.7.5':", 'version:1.7.5'])
+  assert.ok(elapsed < 2_000, `coreLockSignal took ${elapsed.toFixed(3)} ms`)
+})
+
 await test('coreLockSignal reads importers, aliases and complete packages across documents', () => {
   assert.deepEqual(dependencyBump.coreLockSignal(coreFixture), [
     'importer:docs:tabler-core-min:@tabler/core@1.6.0',
