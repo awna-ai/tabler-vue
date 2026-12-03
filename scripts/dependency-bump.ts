@@ -17,7 +17,25 @@ const allowedMode = (entry: Entry) => entry.oldMode === '100644' && entry.newMod
 
 const coreLockReason = "Rule 6: the lockfile's @tabler/core entries changed."
 const unquote = (text: string) => text.replace(/^(['"])(.*)\1$/, '$2')
-const withoutPeers = (text: string) => unquote(text).split('(')[0] ?? ''
+function withoutPeers(text: string): string {
+  const value = unquote(text)
+  let result = ''
+  for (let i = 0; i < value.length; i++) {
+    if (value[i] !== '(') {
+      result += value.charAt(i)
+      continue
+    }
+    const start = i
+    let depth = 1
+    while (depth > 0 && i + 1 < value.length) {
+      const character = value[++i]
+      if (character === '(') depth++
+      else if (character === ')') depth--
+    }
+    if (value.startsWith('(patch_hash=', start)) result += value.slice(start, i + 1)
+  }
+  return result
+}
 
 export function coreLockSignal(text: string): string[] {
   const signal = new Set(
@@ -56,14 +74,15 @@ export function coreLockSignal(text: string): string[] {
         }
       }
     }
-    if (section === 'packages') {
+    if (section === 'packages' || section === 'patchedDependencies') {
       const key = line.match(/^  (\S.*?):(?: |$)/)
-      if (key && unquote(key[1] ?? '').startsWith('@tabler/core@')) {
+      const prefix = section === 'packages' ? '@tabler/core@' : '@tabler/core'
+      if (key && unquote(key[1] ?? '').startsWith(prefix)) {
         const block = [line]
         while (i + 1 < lines.length && /^ {3,}.*\S/.test(lines[i + 1] ?? '')) {
           block.push(lines[++i] ?? '')
         }
-        signal.add(`package:${block.join('\n')}`)
+        signal.add(`${section === 'packages' ? 'package' : 'patched'}:${block.join('\n')}`)
       }
     }
   }

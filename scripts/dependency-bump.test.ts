@@ -384,6 +384,61 @@ for (const [name, after, changed] of [
     )
   })
 }
+const patchedFixture = coreFixture.replace('version: 1.7.5(', 'version: 1.7.5(patch_hash=abc123)(')
+for (const [name, before, after] of [
+  ['added importer patch', coreFixture, patchedFixture],
+  ['changed importer patch hash', patchedFixture, patchedFixture.replace('abc123', 'def456')],
+  ['inline patch entry', coreFixture, coreFixture + "patchedDependencies:\n  '@tabler/core@1.7.5': abc123\n"],
+  [
+    'block patch entry',
+    coreFixture,
+    coreFixture +
+      'patchedDependencies:\n  "@tabler/core@1.7.5":\n    hash: abc123\n    path: patches/core.patch\n',
+  ],
+] as const) {
+  await test(`patch lockfile signal: ${name}`, () => {
+    assert.notDeepEqual(dependencyBump.coreLockSignal(before), dependencyBump.coreLockSignal(after))
+    assert.deepEqual(
+      classifyDependencyRange({
+        changes: [modified('pnpm-lock.yaml')],
+        manifests: [],
+        lockfile: { before, after },
+      }),
+      { exempt: false, reason: "Rule 6: the lockfile's @tabler/core entries changed." },
+    )
+  })
+}
+
+await test('patch lockfile signal preserves every patch group and drops balanced peer groups', () => {
+  const fixture = coreFixture.replace(
+    'version: 1.7.5(left-pad-ish@3.4.1)',
+    'version: 1.7.5(patch_hash=abc123)(left-pad-ish@3.4.1(vue@3.5.0))(patch_hash=def456)',
+  )
+  assert.ok(
+    dependencyBump
+      .coreLockSignal(fixture)
+      .includes('importer:packages/widget-kit:@tabler/core:1.7.5(patch_hash=abc123)(patch_hash=def456)'),
+  )
+  assert.deepEqual(
+    dependencyBump.coreLockSignal(fixture),
+    dependencyBump.coreLockSignal(fixture.replace('vue@3.5.0', 'vue@3.5.1')),
+  )
+})
+
+await test('nested peer-only changes remain exempt', () => {
+  const before = coreFixture.replace('version: 1.7.5(', 'version: 1.7.5(left-pad-ish@3.4.1(vue@3.5.0))(')
+  const after = before.replace('vue@3.5.0', 'vue@3.5.1')
+  assert.deepEqual(dependencyBump.coreLockSignal(before), dependencyBump.coreLockSignal(after))
+  assert.deepEqual(
+    classifyDependencyRange({
+      changes: [modified('pnpm-lock.yaml')],
+      manifests: [],
+      lockfile: { before, after },
+    }),
+    { exempt: true },
+  )
+})
+
 const coreManifestInput = {
   changes: [modified(manifest)],
   manifests: [{ path: manifest, before: '{}', after: '{"devDependencies":{"@tabler/core":"1.7.6"}}' }],
