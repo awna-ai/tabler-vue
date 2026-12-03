@@ -7,7 +7,23 @@
     "*.css"
   ],
   "license": "MIT",
-  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/awna-ai/tabler-vue.git",
+    "directory": "packages/tabler-vue"
+  },
+  "homepage": "https://github.com/awna-ai/tabler-vue#readme",
+  "bugs": {
+    "url": "https://github.com/awna-ai/tabler-vue/issues"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "tabler",
+    "components",
+    "ui",
+    "admin-dashboard"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -53,6 +69,9 @@
     "extras.css",
     "THIRD-PARTY-NOTICES.md"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "vite build && vue-tsc -p tsconfig.build.json && node scripts/fix-vue-declarations.js",
     "prepare": "pnpm run build"

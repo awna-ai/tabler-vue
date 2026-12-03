@@ -31,7 +31,7 @@
     "api:report": "node scripts/api-report.ts",
     "api:check": "node scripts/api-report.ts --check",
     "test:api": "node --test scripts/api-report.test.ts",
-    "test:release": "node --test scripts/release-commit.test.ts",
+    "test:release": "node --test scripts/release-commit.test.ts scripts/release-guard.test.ts scripts/release-workflow.test.ts",
     "test:dist": "node --test scripts/check-dist.test.ts",
     "lint:dist": "node scripts/check-dist.ts",
     "test:surface": "node --test scripts/upstream-surface.test.ts scripts/upstream-diff.test.ts scripts/upstream-coverage.test.ts scripts/upstream-bump.test.ts",
