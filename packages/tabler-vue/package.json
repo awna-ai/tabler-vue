@@ -1,6 +1,6 @@
 {
   "name": "tabler-vue",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "An unofficial Vue 3 component library for Tabler.",
   "type": "module",
   "sideEffects": [

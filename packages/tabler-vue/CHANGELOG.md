@@ -1,5 +1,16 @@
 # tabler-vue
 
+## 0.2.0
+
+### Minor Changes
+
+- fbd11fb: Add TNavbar's stacked two-row header, with the toggler, brand and end slot in the top bar and the menu below, and render badges at the end of dropdown items.
+- 35f368a: Add section headings in TSidebar's items and a footer slot for Tabler's user menu, and add TDropdown's side prop to open a menu above or below its trigger with collision handling.
+
+### Patch Changes
+
+- d33e446: Prepare the package for npm: add its repository, homepage, issue tracker, keywords and public publish access, and ship a package README.
+
 ## 0.1.0
 
 ### Minor Changes
