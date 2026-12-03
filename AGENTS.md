@@ -34,7 +34,7 @@ that consuming apps share first (plan phase P1.5). The first release is the git 
   carries its reason.
 - **Test-first, in a real browser,** in both light and dark themes. SSR-render every export.
 - **Every PR carries a changeset**, except a lockfile and `devDependencies`-only bump that leaves
-  `@tabler/core` and its resolved versions alone; `scripts/check-changesets.sh` enforces the exception.
+  `@tabler/core` and its lockfile entries alone; `scripts/check-changesets.sh` enforces the exception.
   Dependabot pull requests are squash-merged on GitHub after the strict local gate passes on their
   head and CI is green, never auto-merged (see `.ai/DECISIONS.md`, 2026-12-03).
   Public API changes show up in `api-report.json`.

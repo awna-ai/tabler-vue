@@ -15,6 +15,91 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
 const allowedPath = (path: string) => path === 'pnpm-lock.yaml' || manifestPath.test(path)
 const allowedMode = (entry: Entry) => entry.oldMode === '100644' && entry.newMode === '100644'
 
+const coreLockReason = "Rule 6: the lockfile's @tabler/core entries changed."
+const unquote = (text: string) => text.replace(/^(['"])(.*)\1$/, '$2')
+const withoutPeers = (text: string) => unquote(text).split('(')[0] ?? ''
+
+export function coreLockSignal(text: string): string[] {
+  const signal = new Set(
+    [...text.matchAll(/@tabler\/core@(\d+\.\d+\.\d+[0-9A-Za-z.+-]*)/g)].map(
+      (match) => `version:${match[1] ?? ''}`,
+    ),
+  )
+  const lines = text.split('\n')
+  let section = ''
+  let importer = ''
+  let dependency = ''
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i] ?? ''
+    if (line === '---' || /^[A-Za-z][A-Za-z0-9]*:/.test(line)) {
+      section = line === '---' ? '' : (line.split(':')[0] ?? '')
+      importer = ''
+      dependency = ''
+    }
+    if (section === 'importers') {
+      const importerKey = line.match(/^  (\S.*):$/)
+      const dependencyKey = line.match(/^      (\S.*):$/)
+      if (importerKey) {
+        importer = unquote(importerKey[1] ?? '')
+        dependency = ''
+      } else if (dependencyKey) {
+        dependency = unquote(dependencyKey[1] ?? '')
+      } else {
+        const version = line.match(/^        version: (.*)$/)
+        if (version && dependency) {
+          const value = withoutPeers(version[1] ?? '')
+          if (dependency === '@tabler/core' || value.startsWith('@tabler/core@')) {
+            signal.add(`importer:${importer}:${dependency}:${value}`)
+          }
+        } else if (/^    \S/.test(line) || line.trim() === '') {
+          dependency = ''
+        }
+      }
+    }
+    if (section === 'packages') {
+      const key = line.match(/^  (\S.*?):(?: |$)/)
+      if (key && unquote(key[1] ?? '').startsWith('@tabler/core@')) {
+        const block = [line]
+        while (i + 1 < lines.length && /^ {3,}.*\S/.test(lines[i + 1] ?? '')) {
+          block.push(lines[++i] ?? '')
+        }
+        signal.add(`package:${block.join('\n')}`)
+      }
+    }
+  }
+  return [...signal].sort()
+}
+
+const coreLockChanged = (lockfile: NonNullable<RangeInput['lockfile']>) =>
+  JSON.stringify(coreLockSignal(lockfile.before)) !== JSON.stringify(coreLockSignal(lockfile.after))
+
+export function coreChange(input: RangeInput): string | null {
+  for (const { path, status } of input.changes) {
+    if (status !== 'M' || !manifestPath.test(path)) continue
+    const texts = input.manifests.find((item) => item.path === path)
+    if (!texts) continue
+    let before: unknown
+    let after: unknown
+    try {
+      before = JSON.parse(texts.before)
+      after = JSON.parse(texts.after)
+    } catch {
+      continue
+    }
+    if (!isObject(before) || !isObject(after)) continue
+    const beforeCore = isObject(before.devDependencies) ? before.devDependencies['@tabler/core'] : undefined
+    const afterCore = isObject(after.devDependencies) ? after.devDependencies['@tabler/core'] : undefined
+    if (beforeCore !== afterCore) return `Rule 5: @tabler/core changed at ${path}.`
+  }
+  if (
+    input.changes.some((entry) => entry.path === 'pnpm-lock.yaml' && entry.status === 'M') &&
+    input.lockfile &&
+    coreLockChanged(input.lockfile)
+  )
+    return coreLockReason
+  return null
+}
+
 export function classifyDependencyRange(input: RangeInput): Classification {
   if (input.changes.length === 0) return { exempt: false, reason: 'Rule 1: no changes.' }
   for (const { path } of input.changes) {
@@ -70,31 +155,25 @@ export function classifyDependencyRange(input: RangeInput): Classification {
   }
   if (input.changes.some((entry) => entry.path === 'pnpm-lock.yaml')) {
     if (!input.lockfile) return { exempt: false, reason: 'Rule 6: missing lockfile text.' }
-    const versions = (text: string) =>
-      [
-        ...new Set(
-          [...text.matchAll(/@tabler\/core@(\d+\.\d+\.\d+[0-9A-Za-z.+-]*)/g)].map((match) => match[1]),
-        ),
-      ].sort()
-    if (JSON.stringify(versions(input.lockfile.before)) !== JSON.stringify(versions(input.lockfile.after))) {
-      return { exempt: false, reason: "Rule 6: the lockfile's @tabler/core versions changed." }
+    if (coreLockChanged(input.lockfile)) {
+      return { exempt: false, reason: coreLockReason }
     }
   }
   return { exempt: true }
 }
 
-function classifyGitRange(base: string): Classification {
+function readGitRange(base: string): RangeInput {
   const root = execFileSync('git', ['rev-parse', '--show-toplevel'], {
+    maxBuffer: 64 * 1024 * 1024,
     encoding: 'utf8',
     stdio: 'pipe',
   }).trim()
-  const git = (...args: string[]) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: 'pipe' })
+  const git = (...args: string[]) =>
+    execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: 'pipe', maxBuffer: 64 * 1024 * 1024 })
   const resolvedBase = git('rev-parse', '--verify', '--end-of-options', `${base}^{commit}`).trim()
   const mergeBase = git('merge-base', resolvedBase, 'HEAD').trim()
   const changes = parseRawDiff(git('diff', '--raw', '--no-renames', '-z', '--no-abbrev', mergeBase, 'HEAD'))
-  const readable = changes.filter(
-    (entry) => allowedPath(entry.path) && entry.status === 'M' && allowedMode(entry),
-  )
+  const readable = changes.filter((entry) => allowedPath(entry.path) && entry.status === 'M')
   const texts = (path: string) => ({
     before: git('show', `${mergeBase}:${path}`),
     after: git('show', `HEAD:${path}`),
@@ -103,7 +182,7 @@ function classifyGitRange(base: string): Classification {
     .filter((entry) => manifestPath.test(entry.path))
     .map(({ path }) => ({ path, ...texts(path) }))
   const lockfile = readable.some((entry) => entry.path === 'pnpm-lock.yaml') ? texts('pnpm-lock.yaml') : null
-  return classifyDependencyRange({ changes, manifests, lockfile })
+  return { changes, manifests, lockfile }
 }
 
 if (process.argv[1] !== undefined && realpathSync(process.argv[1]) === import.meta.filename) {
@@ -112,9 +191,19 @@ if (process.argv[1] !== undefined && realpathSync(process.argv[1]) === import.me
     if (process.argv.length !== 3 || base === undefined) {
       throw new Error('usage: node scripts/dependency-bump.ts <base>')
     }
-    const result = classifyGitRange(base)
-    console.log(result.exempt ? 'dependency-bump: yes' : `dependency-bump: no: ${result.reason}`)
-    process.exitCode = result.exempt ? 0 : 1
+    const input = readGitRange(base)
+    const reason = coreChange(input)
+    if (reason) {
+      const hasChangeset = input.changes.some(
+        (entry) => entry.status === 'A' && /^\.changeset\/(?!README\.md$)[^/]+\.md$/.test(entry.path),
+      )
+      console.log(`dependency-bump: ${hasChangeset ? 'no' : 'core'}: ${reason}`)
+      process.exitCode = hasChangeset ? 1 : 3
+    } else {
+      const result = classifyDependencyRange(input)
+      console.log(result.exempt ? 'dependency-bump: yes' : `dependency-bump: no: ${result.reason}`)
+      process.exitCode = result.exempt ? 0 : 1
+    }
   } catch (error) {
     console.error(`dependency-bump: ${error instanceof Error ? error.message : String(error)}`)
     process.exitCode = 2

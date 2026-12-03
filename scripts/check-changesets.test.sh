@@ -70,4 +70,6 @@ check 9 1 'release-commit: no' 9 yes '' 1 'dependency-bump: no: Rule 1: no chang
 check 1 1 'release-commit: no' 0 no 'check-changesets: the dependency-bump check failed' 2 'dependency-bump: error' yes
 check 1 1 'release-commit: no' 0 no 'check-changesets: the dependency-bump check failed' 0 'other output' yes
 check 0 0 'release-commit: yes' 99 no 'check-changesets: a release commit consumes its changesets' 99 'other output' no
+check 1 1 'release-commit: no' 0 no 'check-changesets: the range changes the bundled @tabler/core, so it needs a patch changeset' 3 'dependency-bump: core: x' yes
+check 1 1 'release-commit: no' 0 no 'check-changesets: the dependency-bump check failed' 3 'other output' yes
 printf 'check-changesets.test.sh: %s passed\n' "$passed"

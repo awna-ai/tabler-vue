@@ -13,7 +13,7 @@ for script in check-changesets.sh release-commit.ts dependency-bump.ts git-raw.t
   cp -- "$script_dir/$script" "$scratch/scripts/$script"
 done
 ln -s -- "$repo/node_modules" "$scratch/node_modules"
-printf '%s\n' '{"name":"scratch-root","private":true,"type":"module"}' > "$scratch/package.json"
+printf '%s\n' '{"name":"scratch-root","private":true,"type":"module","devDependencies":{"left-pad-ish":"3.4.1"}}' > "$scratch/package.json"
 printf 'packages:\n  - packages/*\n' > "$scratch/pnpm-workspace.yaml"
 node --input-type=module - "$repo/.changeset/config.json" "$scratch/.changeset/config.json" <<'NODE'
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -101,4 +101,14 @@ check workflow-only zero
 git_cmd checkout -qb source-only base
 printf '%s\n' 'export const value = 2' > packages/widget-kit/src/index.js
 check source-only nonzero
+git_cmd checkout -qb lock-core base
+sed 's/1.7.5/1.7.6/g' pnpm-lock.yaml > lockfile-next
+mv -- lockfile-next pnpm-lock.yaml
+check lock-core nonzero 'check-changesets: the range changes the bundled @tabler/core, so it needs a patch changeset'
+printf '%s\n' '---' '---' '' text > .changeset/x.md
+check lock-core-with-changeset zero
+git_cmd checkout -qb root-bump base
+sed 's/3.4.1/3.4.2/' package.json > manifest-next
+mv -- manifest-next package.json
+check root-bump zero 'check-changesets: a dependency bump that changes no published code needs no changeset'
 printf 'check-changesets.e2e.test.sh: %s passed\n' "$passed"

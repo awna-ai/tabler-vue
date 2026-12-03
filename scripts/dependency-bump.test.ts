@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { test } from 'node:test'
+import * as dependencyBump from './dependency-bump.ts'
 import { classifyDependencyRange } from './dependency-bump.ts'
 
 const manifest = 'packages/widget-kit/package.json'
@@ -191,7 +192,7 @@ await test('a changed core resolution without a manifest change is not exempt', 
       manifests: [],
       lockfile: { before: '@tabler/core@1.7.5', after: '@tabler/core@1.7.6' },
     }),
-    { exempt: false, reason: "Rule 6: the lockfile's @tabler/core versions changed." },
+    { exempt: false, reason: "Rule 6: the lockfile's @tabler/core entries changed." },
   )
 })
 
@@ -234,7 +235,18 @@ await test('field validation precedes core validation across manifests', () => {
   )
 })
 
-for (const scenario of ['two commits', 'moved base', 'earlier source change', 'no argument', 'option base']) {
+for (const scenario of [
+  'two commits',
+  'moved base',
+  'merge head',
+  'large lockfile',
+  'core lockfile',
+  'core with changeset',
+  'core with source',
+  'earlier source change',
+  'no argument',
+  'option base',
+]) {
   await test(`CLI handles ${scenario}`, () => {
     const dir = mkdtempSync(join(tmpdir(), 'dependency-bump-'))
     const git = (...args: string[]) =>
@@ -254,7 +266,10 @@ for (const scenario of ['two commits', 'moved base', 'earlier source change', 'n
     try {
       git('init', '-b', 'base')
       write(manifest, before)
-      write('pnpm-lock.yaml', bump.lockfile.before)
+      write(
+        'pnpm-lock.yaml',
+        bump.lockfile.before + (scenario === 'large lockfile' ? '\n#' + 'x'.repeat(1100000) : ''),
+      )
       write('packages/widget-kit/src/x.ts', 'export const value = 1')
       commit('Add package')
       git('checkout', '-b', 'bump')
@@ -262,15 +277,21 @@ for (const scenario of ['two commits', 'moved base', 'earlier source change', 'n
         write('packages/widget-kit/src/x.ts', 'export const value = 2')
         commit('Update source')
       }
-      write(manifest, after)
-      commit('Update development dependency')
-      write('pnpm-lock.yaml', bump.lockfile.after)
+      if (!scenario.startsWith('core')) write(manifest, after)
+      if (!scenario.startsWith('core')) commit('Update development dependency')
+      write('pnpm-lock.yaml', scenario.startsWith('core') ? '@tabler/core@1.7.6' : bump.lockfile.after)
+      if (scenario === 'core with changeset') write('.changeset/x.md', '---\n---\n')
+      if (scenario === 'core with source') write('packages/widget-kit/src/x.ts', 'export const value = 3')
       commit('Update lockfile')
-      if (scenario === 'moved base') {
+      if (scenario === 'moved base' || scenario === 'merge head') {
         git('checkout', 'base')
         write('packages/widget-kit/src/x.ts', 'export const value = 2')
         commit('Update source on base')
         git('checkout', 'bump')
+        if (scenario === 'merge head') {
+          git('checkout', '-b', 'merge-result', 'base')
+          git('merge', '--no-ff', 'bump', '-m', 'Merge development bump')
+        }
       }
       const args = scenario === 'no argument' ? [] : [scenario === 'option base' ? '--output=x' : 'base']
       const result = spawnSync(process.execPath, [join(import.meta.dirname, 'dependency-bump.ts'), ...args], {
@@ -281,9 +302,13 @@ for (const scenario of ['two commits', 'moved base', 'earlier source change', 'n
         result.status,
         scenario === 'no argument' || scenario === 'option base'
           ? 2
-          : scenario === 'earlier source change'
-            ? 1
-            : 0,
+          : scenario.startsWith('core')
+            ? scenario === 'core with changeset'
+              ? 1
+              : 3
+            : scenario === 'earlier source change'
+              ? 1
+              : 0,
         result.stderr,
       )
       if (scenario === 'no argument') {
@@ -294,9 +319,11 @@ for (const scenario of ['two commits', 'moved base', 'earlier source change', 'n
       } else {
         assert.equal(
           result.stdout.trim(),
-          scenario === 'earlier source change'
-            ? 'dependency-bump: no: Rule 2: packages/widget-kit/src/x.ts is not the lockfile or a workspace manifest.'
-            : 'dependency-bump: yes',
+          scenario.startsWith('core')
+            ? `dependency-bump: ${scenario === 'core with changeset' ? 'no' : 'core'}: Rule 6: the lockfile's @tabler/core entries changed.`
+            : scenario === 'earlier source change'
+              ? 'dependency-bump: no: Rule 2: packages/widget-kit/src/x.ts is not the lockfile or a workspace manifest.'
+              : 'dependency-bump: yes',
         )
       }
     } finally {
@@ -304,3 +331,110 @@ for (const scenario of ['two commits', 'moved base', 'earlier source change', 'n
     }
   })
 }
+
+const coreFixture = `lockfileVersion: '9.0'
+importers:
+  packages/widget-kit:
+    devDependencies:
+      '@tabler/core':
+        specifier: ^1.7.5
+        version: 1.7.5(left-pad-ish@3.4.1)
+packages:
+  '@tabler/core@1.7.5':
+    resolution: {integrity: sha512-original}
+snapshots:
+  '@tabler/core@1.7.5(left-pad-ish@3.4.1)':
+    optionalDependencies:
+      left-pad-ish: 3.4.1
+---
+importers:
+  docs:
+    devDependencies:
+      tabler-core-min:
+        specifier: npm:@tabler/core@1.6.0
+        version: '@tabler/core@1.6.0(left-pad-ish@3.4.1)'
+packages:
+  '@tabler/core@1.6.0':
+    resolution: {integrity: sha512-minimum}
+snapshots:
+  '@tabler/core@1.6.0(left-pad-ish@3.4.1)': {}
+`
+for (const [name, after, changed] of [
+  ['peer only', coreFixture.replaceAll('3.4.1', '3.4.2'), false],
+  ['importer selection', coreFixture.replace('version: 1.7.5(', 'version: 1.6.0('), true],
+  ['integrity', coreFixture.replace('sha512-original', 'sha512-changed'), true],
+  [
+    'tarball',
+    coreFixture.replace('    resolution:', '    tarball: https://example.invalid/core.tgz\n    resolution:'),
+    true,
+  ],
+  ['version', coreFixture.replaceAll('1.7.5', '1.7.6'), true],
+  ['second document', coreFixture.replace('sha512-minimum', 'sha512-changed'), true],
+] as const) {
+  await test(`whole lockfile signal: ${name}`, () => {
+    assert.deepEqual(
+      classifyDependencyRange({
+        changes: [modified('pnpm-lock.yaml')],
+        manifests: [],
+        lockfile: { before: coreFixture, after },
+      }),
+      changed
+        ? { exempt: false, reason: "Rule 6: the lockfile's @tabler/core entries changed." }
+        : { exempt: true },
+    )
+  })
+}
+const coreManifestInput = {
+  changes: [modified(manifest)],
+  manifests: [{ path: manifest, before: '{}', after: '{"devDependencies":{"@tabler/core":"1.7.6"}}' }],
+  lockfile: null,
+}
+for (const [name, input, expected] of [
+  ['manifest', coreManifestInput, `Rule 5: @tabler/core changed at ${manifest}.`],
+  [
+    'source alongside manifest',
+    { ...coreManifestInput, changes: [...coreManifestInput.changes, modified('source.ts')] },
+    `Rule 5: @tabler/core changed at ${manifest}.`,
+  ],
+  ['added manifest', { ...coreManifestInput, changes: [{ ...modified(manifest), status: 'A' }] }, null],
+  [
+    'invalid manifest',
+    { ...coreManifestInput, manifests: [{ path: manifest, before: '{', after: '{}' }] },
+    null,
+  ],
+  [
+    'lockfile',
+    {
+      changes: [modified('pnpm-lock.yaml')],
+      manifests: [],
+      lockfile: { before: coreFixture, after: coreFixture.replaceAll('1.7.5', '1.7.6') },
+    },
+    "Rule 6: the lockfile's @tabler/core entries changed.",
+  ],
+  [
+    'source alongside lockfile',
+    {
+      changes: [modified('pnpm-lock.yaml'), modified('source.ts')],
+      manifests: [],
+      lockfile: { before: coreFixture, after: coreFixture.replaceAll('1.7.5', '1.7.6') },
+    },
+    "Rule 6: the lockfile's @tabler/core entries changed.",
+  ],
+] as const) {
+  await test(`coreChange: ${name}`, () => {
+    assert.equal(
+      dependencyBump.coreChange({ ...input, changes: [...input.changes], manifests: [...input.manifests] }),
+      expected,
+    )
+  })
+}
+await test('coreLockSignal reads importers, aliases and complete packages across documents', () => {
+  assert.deepEqual(dependencyBump.coreLockSignal(coreFixture), [
+    'importer:docs:tabler-core-min:@tabler/core@1.6.0',
+    'importer:packages/widget-kit:@tabler/core:1.7.5',
+    "package:  '@tabler/core@1.6.0':\n    resolution: {integrity: sha512-minimum}",
+    "package:  '@tabler/core@1.7.5':\n    resolution: {integrity: sha512-original}",
+    'version:1.6.0',
+    'version:1.7.5',
+  ])
+})
