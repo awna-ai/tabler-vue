@@ -10,8 +10,18 @@ if [[ "$code" == 0 && "$output" == 'release-commit: yes' ]]; then
   exit 0
 fi
 if [[ "$code" == 1 ]]; then
-  pnpm exec changeset status --since="$1"
-  exit "$?"
+  code=0
+  output=$(node scripts/dependency-bump.ts "$1") || code=$?
+  if [[ "$code" == 0 && "$output" == 'dependency-bump: yes' ]]; then
+    printf '%s\n' 'check-changesets: a dependency bump that changes no published code needs no changeset'
+    exit 0
+  fi
+  if [[ "$code" == 1 ]]; then
+    pnpm exec changeset status --since="$1"
+    exit "$?"
+  fi
+  printf '%s\n' 'check-changesets: the dependency-bump check failed'
+  exit 1
 fi
 printf '%s\n' 'check-changesets: the release-commit check failed'
 exit 1

@@ -1,7 +1,8 @@
 import { execFileSync } from 'node:child_process'
 import { realpathSync } from 'node:fs'
 
-type Entry = { status: string; path: string; oldMode: string; newMode: string }
+import { parseRawDiff, type Entry } from './git-raw.ts'
+
 type RangeInput = {
   head: Entry[]
   earlier: string[]
@@ -92,21 +93,7 @@ function classifyGitRange(base: string): Classification {
     earlier = git('diff', '--name-only', '--no-renames', '-z', base, 'HEAD^').split('\0').filter(Boolean)
   }
   const raw = git('diff', '--raw', '--no-renames', '-z', '--no-abbrev', 'HEAD^', 'HEAD')
-  const parts = raw.split('\0')
-  if (parts.pop() !== '') throw new Error('invalid git raw output')
-  const head: Entry[] = []
-  for (let i = 0; i < parts.length; i += 2) {
-    const header = parts[i]
-    const path = parts[i + 1]
-    const match = header?.match(
-      /^:([0-7]{6}) ([0-7]{6}) ([0-9a-f]{40}|[0-9a-f]{64}) ([0-9a-f]{40}|[0-9a-f]{64}) ([ACDMRTUXB])$/,
-    )
-    const [, oldMode, newMode, oldSha, newSha, status] = match ?? []
-    if (!path || !oldMode || !newMode || !oldSha || !newSha || !status || oldSha.length !== newSha.length) {
-      throw new Error('invalid git raw output')
-    }
-    head.push({ oldMode, newMode, status, path })
-  }
+  const head = parseRawDiff(raw)
   const packageJsons = head
     .filter((entry) => entry.status === 'M' && packagePath.test(entry.path))
     .map(({ path }) => ({

@@ -56,3 +56,9 @@ The `docs-demos.node.spec.ts` check requires one frame and one source import on 
 converted page, tracks the remaining pages explicitly, rejects orphan examples, and
 checks that imports are only from `vue` and `tabler-vue`, with no remote URL, no
 root-relative `src`, no CSS `url()` or `@import`, and no HTML sink.
+
+## 2026-12-03
+
+A range that changes only `pnpm-lock.yaml` and the `devDependencies` of workspace manifests passes the changeset step without a changeset, provided every changed file is a modification with mode `100644` on both sides and all other manifest fields keep their values and key order. A change to the `@tabler/core` devDependency or the lockfile's resolved `@tabler/core` versions still needs a `patch` changeset, because its widget code is bundled into `dist/vendor/tabler-core/`. A change to any `dependencies` or `peerDependencies` field, or any other changed package file, also needs a `patch` changeset. `scripts/check-changesets.sh` reads file contents, never the author, and enforces that a changeset is present; the `patch` level is checked in review.
+
+Dependabot's pull requests are merged on GitHub with a squash merge once the strict local gate has passed on the pull request's head and CI is green, never with auto-merge. Where the rule above needs a changeset, it is added to the pull request's branch first.

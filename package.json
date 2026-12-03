@@ -16,7 +16,7 @@
     "test:min": "TABLER_VUE_CORE=min vitest run --project browser --project ssr --maxWorkers=2",
     "test:terms": "bash scripts/term-check.test.sh",
     "test:visual": "bash scripts/visual.sh",
-    "test:changesets": "bash scripts/check-changesets.test.sh",
+    "test:changesets": "bash scripts/check-changesets.test.sh && bash scripts/check-changesets.e2e.test.sh && node --test scripts/dependency-bump.test.ts",
     "test:visual-script": "bash scripts/visual.test.sh",
     "ci:local": "pnpm test:terms && pnpm test:visual-script && pnpm test:changesets && pnpm test:pins && pnpm test:surface && pnpm test:api && pnpm test:dist && pnpm test:release && pnpm format:check && pnpm lint && pnpm lint:workflows && pnpm typecheck && pnpm api:check && pnpm upstream:coverage:check && pnpm test --coverage && pnpm test:ssr && pnpm build && pnpm lint:dist && pnpm lint:package && pnpm lint:types && pnpm size && pnpm knip && pnpm docs:build",
     "build": "pnpm --filter tabler-vue build",
