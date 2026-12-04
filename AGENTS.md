@@ -18,7 +18,9 @@ from typed Vue components, with behaviour built Vue-natively. It tracks upstream
 ## Status
 
 The library is under way: the theme controller was its first code, and components follow, the gaps
-that consuming apps share first (plan phase P1.5). The first release is the git tag `v0.1.0` (`0.1.0`).
+that consuming apps share first (plan phase P1.5). The first release was the git tag `v0.1.0`
+(`0.1.0`); from `0.2.0` on, releases are on npm, published by `.github/workflows/release.yml` when a `v*`
+tag is pushed.
 
 ## Rules that bind every change
 

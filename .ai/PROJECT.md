@@ -8,7 +8,9 @@ Repo-local decisions live in [`DECISIONS.md`](DECISIONS.md); the security bounda
 ## Status
 
 The repository is public under the MIT license. Components land gaps first (plan phase P1.5), and the
-first release is the git tag `v0.1.0`, which a consumer installs with pnpm from git (D8).
+first release was the git tag `v0.1.0`, installed with pnpm from git (D8). From `0.2.0` on, a consumer
+installs from npm (`npm install tabler-vue`): `.github/workflows/release.yml` publishes a pushed `v*` tag with
+npm provenance.
 
 ## Where things live
 
