@@ -62,3 +62,7 @@ root-relative `src`, no CSS `url()` or `@import`, and no HTML sink.
 A range that changes only `pnpm-lock.yaml` and the `devDependencies` of workspace manifests passes the changeset step without a changeset, provided every changed file is a modification with mode `100644` on both sides and all other manifest fields keep their values and key order. The gate fails a range that changes the `@tabler/core` devDependency or the lockfile's `@tabler/core` entries (version, resolution, or which version an importer uses) unless the range adds a changeset, because its widget code is bundled into `dist/vendor/tabler-core/`. Those changes need a `patch` changeset. A change to the published package's `dependencies` or `peerDependencies` field, or any other changed package file, also needs a `patch` changeset. `scripts/check-changesets.sh` reads file contents, never the author, and enforces that a changeset is present; the `patch` level is checked in review.
 
 Dependabot's pull requests are merged on GitHub with a squash merge once the strict local gate has passed on the pull request's head and CI is green, never with auto-merge. Where the rule above needs a changeset, it is added to the pull request's branch first.
+
+## 2026-12-08
+
+A release publishes only a commit at or behind `refs/green/main`, recorded by a scheduled full check of `main`, and never while `refs/green/frozen` exists. Until the first green ref exists, every release tag is refused, which is intended. The release guard and its workflow step enforce this decision.

@@ -22,6 +22,8 @@ that consuming apps share first (plan phase P1.5). The first release was the git
 (`0.1.0`); from `0.2.0` on, releases are on npm, published by `.github/workflows/release.yml` when a `v*`
 tag is pushed.
 
+A release publishes only a commit at or behind `refs/green/main`, recorded by a scheduled full check of `main`, and never while `refs/green/frozen` exists.
+
 ## Rules that bind every change
 
 - **Never use Bootstrap/Tabler vanilla JS for stateful behaviour.** No `data-bs-*`/`data-tblr-*`

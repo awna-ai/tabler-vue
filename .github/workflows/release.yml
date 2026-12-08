@@ -1,4 +1,4 @@
-# Guard validates the tag and its main ancestry; check runs the full Linux gate; build uploads dist.
+# Guard validates the tag, its main ancestry and green; check runs the full Linux gate; build uploads dist.
 # Only publish holds the OIDC permission. It installs no dependencies and runs no dependency code.
 name: Release
 
@@ -34,6 +34,8 @@ jobs:
             echo "The tag's commit is not on main" >&2
             exit 1
           fi
+      - name: Check the tag commit has passed the full check
+        run: node scripts/release-guard.ts green "$GITHUB_SHA"
       - name: Check the release tag and package
         env:
           TAG: ${{ github.ref_name }}

@@ -10,6 +10,8 @@ npm install tabler-vue
 
 Each release from `0.2.0` on is published to npm by the release workflow (`.github/workflows/release.yml`) when its version tag is pushed, with npm provenance, which links the published version to the workflow run that built it. The first release, `0.1.0`, is only the git tag `v0.1.0`.
 
+A release publishes only a commit at or behind `refs/green/main`, recorded by a scheduled full check of `main`, and never while `refs/green/frozen` exists.
+
 The library needs `vue` 3.5 or a later 3.x and `@tabler/core` from 1.6.0 up to, but not including, 2. Import Tabler's stylesheet yourself. `imask`, `sortablejs` and `vanilla-calendar-pro` are optional peers, needed only by the components that use them.
 
 ## Development

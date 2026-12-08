@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { npmProblems, tagProblems } from './release-guard.ts'
+import { greenProblems, npmProblems, tagProblems } from './release-guard.ts'
 
 const manifest = {
   name: 'widget-kit',
@@ -137,6 +137,135 @@ await test('CLI resolves its manifest relative to the script and returns 0, 1 or
       assert.equal(result.stdout, '')
       assert.ok(result.stderr.includes(error), result.stderr)
     }
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+const first = 'a'.repeat(40)
+const second = 'b'.repeat(40)
+const greenRef = `${first}\trefs/green/main\n`
+const frozenRef = `${second}\trefs/green/frozen\n`
+const frozenProblem = 'releases are frozen at bbbbbbbbbbbb; fix main and wait for the next green'
+const noAncestry = () => {
+  assert.fail('ancestry must not be checked')
+}
+
+await test('frozen wins with or without a green ref', () => {
+  for (const refs of [frozenRef, greenRef + frozenRef]) {
+    assert.deepEqual(greenProblems(second, refs, noAncestry), [frozenProblem])
+  }
+})
+await test('requires a green ref', () => {
+  assert.deepEqual(greenProblems(first, '', noAncestry), ['nothing on main has passed the full check yet'])
+})
+await test('rejects a commit that is not an ancestor of green', () => {
+  assert.deepEqual(
+    greenProblems(second, greenRef, () => false),
+    ['bbbbbbbbbbbb has not passed the full check on main yet (green is aaaaaaaaaaaa)'],
+  )
+})
+await test('accepts an ancestor of green in the correct direction', () => {
+  assert.deepEqual(
+    greenProblems(second, greenRef, (ancestor, descendant) => {
+      assert.equal(ancestor, second)
+      assert.equal(descendant, first)
+      return true
+    }),
+    [],
+  )
+})
+await test('accepts the green commit without an ancestry check', () => {
+  assert.deepEqual(greenProblems(first, greenRef, noAncestry), [])
+})
+await test('accepts 64-hex object ids', () => {
+  const oid = 'c'.repeat(64)
+  assert.deepEqual(greenProblems(oid, `${oid}\trefs/green/main\n`, noAncestry), [])
+})
+for (const malformed of [
+  'not-an-oid\trefs/green/main\n',
+  `${first} refs/green/main\n`,
+  `${first}\trefs/green/main\textra\n`,
+  `${first}\t\n`,
+  `${'a'.repeat(41)}\trefs/green/main\n`,
+  `${'g'.repeat(40)}\trefs/green/main\n`,
+]) {
+  await test(`rejects malformed green refs ${JSON.stringify(malformed)}`, () => {
+    for (const refs of [malformed, frozenRef + malformed]) {
+      assert.deepEqual(greenProblems(first, refs, noAncestry), ['could not read the green refs'])
+    }
+  })
+}
+
+await test('green CLI gates releases against local remote refs', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'release-green-'))
+  const env = {
+    ...process.env,
+    GIT_CONFIG_GLOBAL: '/dev/null',
+    GIT_CONFIG_NOSYSTEM: '1',
+    GIT_AUTHOR_NAME: 'Test Author',
+    GIT_AUTHOR_EMAIL: 'test@example.invalid',
+    GIT_COMMITTER_NAME: 'Test Author',
+    GIT_COMMITTER_EMAIL: 'test@example.invalid',
+  }
+  const origin = join(dir, 'origin.git')
+  const clone = join(dir, 'clone')
+  const script = fileURLToPath(new URL('./release-guard.ts', import.meta.url))
+  const git = (cwd: string, ...args: string[]) => {
+    const result = spawnSync('git', args, { cwd, env, encoding: 'utf8' })
+    assert.equal(result.status, 0, result.stderr)
+    return result.stdout.trim()
+  }
+  const cli = (commit: string, status: number, error = '', green = '') => {
+    const result = spawnSync(process.execPath, [script, 'green', commit], {
+      cwd: clone,
+      env,
+      encoding: 'utf8',
+    })
+    assert.equal(result.status, status, result.stderr)
+    assert.equal(result.stderr, error ? `${error}\n` : '')
+    assert.equal(
+      result.stdout,
+      status === 0 ? `${commit.slice(0, 12)} passed the full check (green is ${green.slice(0, 12)})\n` : '',
+    )
+  }
+  try {
+    git(dir, 'init', '--bare', '--initial-branch=main', origin)
+    git(dir, 'clone', origin, clone)
+    git(clone, 'commit', '--allow-empty', '-m', 'First commit.')
+    const firstCommit = git(clone, 'rev-parse', 'HEAD')
+    git(clone, 'commit', '--allow-empty', '-m', 'Second commit.')
+    const secondCommit = git(clone, 'rev-parse', 'HEAD')
+    git(clone, 'push', 'origin', 'main', `${firstCommit}:refs/green/main`)
+    cli(firstCommit, 0, '', firstCommit)
+    cli(
+      secondCommit,
+      1,
+      `release blocked: ${secondCommit.slice(0, 12)} has not passed the full check on main yet (green is ${firstCommit.slice(0, 12)})`,
+    )
+    const remoteCommit = git(
+      origin,
+      'commit-tree',
+      `${firstCommit}^{tree}`,
+      '-p',
+      secondCommit,
+      '-m',
+      'Remote commit.',
+    )
+    git(origin, 'update-ref', 'refs/green/main', remoteCommit)
+    cli(firstCommit, 0, '', remoteCommit)
+    cli(secondCommit, 0, '', remoteCommit)
+    git(clone, 'push', 'origin', `${secondCommit}:refs/green/frozen`)
+    cli(
+      firstCommit,
+      1,
+      `release blocked: releases are frozen at ${secondCommit.slice(0, 12)}; fix main and wait for the next green`,
+    )
+    git(clone, 'push', 'origin', ':refs/green/main', ':refs/green/frozen')
+    cli(firstCommit, 1, 'release blocked: nothing on main has passed the full check yet')
+    cli('--help', 2, 'usage: node scripts/release-guard.ts tag <tag> | npm <version> | green <commit>')
+    git(clone, 'remote', 'set-url', 'origin', join(dir, 'missing.git'))
+    cli(firstCommit, 1, 'release blocked: could not read the green refs')
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }

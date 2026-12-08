@@ -76,11 +76,11 @@ await test('release runs exactly the CI check job after the guard', () => {
   assert.ok(!Object.hasOwn(job('check', ci), 'needs'))
   assert.deepEqual(check, job('check', ci))
 })
-await test('guard runs only checkout, setup, ancestry and tag validation in order', () => {
+await test('guard runs only checkout, setup, ancestry, green and tag validation in order', () => {
   const steps = job('guard').steps
-  assert.equal(steps.length, 4)
-  const [checkout, setup, ancestry, tag] = steps
-  assert.ok(checkout && setup && ancestry && tag)
+  assert.equal(steps.length, 5)
+  const [checkout, setup, ancestry, green, tag] = steps
+  assert.ok(checkout && setup && ancestry && green && tag)
   assert.ok(checkout.uses?.startsWith('actions/checkout@'))
   assert.deepEqual(checkout, {
     uses: checkout.uses,
@@ -93,6 +93,10 @@ await test('guard runs only checkout, setup, ancestry and tag validation in orde
   })
   assert.match(ancestry.run ?? '', /git merge-base --is-ancestor "\$GITHUB_SHA" origin\/main/)
   assert.deepEqual(ancestry, { name: ancestry.name, run: ancestry.run })
+  assert.deepEqual(green, {
+    name: 'Check the tag commit has passed the full check',
+    run: 'node scripts/release-guard.ts green "$GITHUB_SHA"',
+  })
   assert.deepEqual(tag, {
     name: tag.name,
     env: { TAG: '${{ github.ref_name }}' },

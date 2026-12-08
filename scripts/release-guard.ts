@@ -1,5 +1,7 @@
+import { spawnSync } from 'node:child_process'
 import { readFileSync, realpathSync } from 'node:fs'
 
+const objectId = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/i
 const plainVersion = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
 
 function object(value: unknown): Record<string, unknown> {
@@ -42,11 +44,82 @@ export function npmProblems(npmVersion: string): string[] {
   return [`npm 11.5.1 or newer is required, got ${npmVersion}`]
 }
 
+function greenRefs(lsRemote: string): Map<string, string> | undefined {
+  const refs = new Map<string, string>()
+  const lines = lsRemote.split('\n')
+  if (lines.at(-1) === '') lines.pop()
+  for (const line of lines) {
+    const [oid, ref, extra] = line.split('\t')
+    if (oid === undefined || !objectId.test(oid) || !ref || /\s/.test(ref) || extra !== undefined) {
+      return undefined
+    }
+    refs.set(ref, oid)
+  }
+  return refs
+}
+
+export function greenProblems(
+  commit: string,
+  lsRemote: string,
+  isAncestor: (ancestor: string, descendant: string) => boolean,
+): string[] {
+  const refs = greenRefs(lsRemote)
+  if (refs === undefined) return ['could not read the green refs']
+  const frozen = refs.get('refs/green/frozen')
+  if (frozen !== undefined) {
+    return [`releases are frozen at ${frozen.slice(0, 12)}; fix main and wait for the next green`]
+  }
+  const green = refs.get('refs/green/main')
+  if (green === undefined) return ['nothing on main has passed the full check yet']
+  if (commit !== green && !isAncestor(commit, green)) {
+    return [
+      `${commit.slice(0, 12)} has not passed the full check on main yet (green is ${green.slice(0, 12)})`,
+    ]
+  }
+  return []
+}
+
+function checkGreen(commit: string): number {
+  const remote = spawnSync('git', ['ls-remote', 'origin', 'refs/green/main', 'refs/green/frozen'], {
+    encoding: 'utf8',
+  })
+  let problems =
+    remote.status === 0 ? greenProblems(commit, remote.stdout, () => true) : ['could not read the green refs']
+  const green = remote.status === 0 ? greenRefs(remote.stdout)?.get('refs/green/main') : undefined
+  if (problems.length === 0 && green !== undefined) {
+    const hasCommit = () => spawnSync('git', ['cat-file', '-e', `${green}^{commit}`]).status === 0
+    if (!hasCommit()) {
+      spawnSync('git', ['fetch', '--no-tags', '--quiet', 'origin', 'refs/green/main'])
+      if (!hasCommit()) problems = ['could not fetch the green commit']
+    }
+    if (problems.length === 0) {
+      problems = greenProblems(
+        commit,
+        remote.stdout,
+        (ancestor, descendant) =>
+          spawnSync('git', ['merge-base', '--is-ancestor', ancestor, descendant]).status === 0,
+      )
+    }
+    if (problems.length === 0) {
+      console.log(`${commit.slice(0, 12)} passed the full check (green is ${green.slice(0, 12)})`)
+    }
+  }
+  for (const problem of problems) console.error(`release blocked: ${problem}`)
+  return problems.length === 0 ? 0 : 1
+}
+
 if (process.argv[1] !== undefined && realpathSync(process.argv[1]) === import.meta.filename) {
   const [command, value] = process.argv.slice(2)
-  if (process.argv.length !== 4 || (command !== 'tag' && command !== 'npm') || value === undefined) {
-    console.error('usage: node scripts/release-guard.ts tag <tag> | npm <version>')
+  if (
+    process.argv.length !== 4 ||
+    (command !== 'tag' && command !== 'npm' && command !== 'green') ||
+    value === undefined ||
+    (command === 'green' && !objectId.test(value))
+  ) {
+    console.error('usage: node scripts/release-guard.ts tag <tag> | npm <version> | green <commit>')
     process.exitCode = 2
+  } else if (command === 'green') {
+    process.exitCode = checkGreen(value)
   } else {
     try {
       const problems =
