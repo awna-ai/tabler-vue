@@ -103,6 +103,8 @@ function checkGreen(commit: string): number {
     if (problems.length === 0) {
       console.log(`${commit.slice(0, 12)} passed the full check (green is ${green.slice(0, 12)})`)
     }
+  } else if (problems.length === 0) {
+    problems = ['nothing on main has passed the full check yet']
   }
   for (const problem of problems) console.error(`release blocked: ${problem}`)
   return problems.length === 0 ? 0 : 1

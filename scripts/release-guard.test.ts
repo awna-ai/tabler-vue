@@ -263,6 +263,15 @@ await test('green CLI gates releases against local remote refs', () => {
     )
     git(clone, 'push', 'origin', ':refs/green/main', ':refs/green/frozen')
     cli(firstCommit, 1, 'release blocked: nothing on main has passed the full check yet')
+    const blob = spawnSync('git', ['hash-object', '-w', '--stdin'], {
+      cwd: origin,
+      env,
+      input: 'not a commit\n',
+      encoding: 'utf8',
+    })
+    assert.equal(blob.status, 0, blob.stderr)
+    git(origin, 'update-ref', 'refs/green/main', blob.stdout.trim())
+    cli(firstCommit, 1, 'release blocked: could not fetch the green commit')
     cli('--help', 2, 'usage: node scripts/release-guard.ts tag <tag> | npm <version> | green <commit>')
     git(clone, 'remote', 'set-url', 'origin', join(dir, 'missing.git'))
     cli(firstCommit, 1, 'release blocked: could not read the green refs')

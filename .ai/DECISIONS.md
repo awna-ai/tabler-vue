@@ -65,4 +65,4 @@ Dependabot's pull requests are merged on GitHub with a squash merge once the str
 
 ## 2026-12-08
 
-A release publishes only a commit at or behind `refs/green/main`, recorded by a scheduled full check of `main`, and never while `refs/green/frozen` exists. Until the first green ref exists, every release tag is refused, which is intended. The release guard and its workflow step enforce this decision.
+A release publishes only a commit at or behind `refs/green/main`, recorded by a scheduled full check of `main` that runs outside this repository's workflows, and never while `refs/green/frozen` exists. Until the first green ref exists, every release tag is refused, which is intended. The release guard and its workflow step enforce this decision.

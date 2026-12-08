@@ -12,7 +12,7 @@ first release was the git tag `v0.1.0`, installed with pnpm from git (D8). From 
 installs from npm (`npm install tabler-vue`): `.github/workflows/release.yml` publishes a pushed `v*` tag with
 npm provenance.
 
-A release publishes only a commit at or behind `refs/green/main`, recorded by a scheduled full check of `main`, and never while `refs/green/frozen` exists.
+A release publishes only a commit at or behind `refs/green/main`, recorded by a scheduled full check of `main` that runs outside this repository's workflows, and never while `refs/green/frozen` exists.
 
 ## Where things live
 
