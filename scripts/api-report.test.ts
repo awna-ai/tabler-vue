@@ -18,9 +18,159 @@ import {
   formatReport,
   changesetVerdict,
   statusFailure,
+  unionMembers,
+  sameUnion,
+  keepRecordedOrder,
+  type Report,
 } from './api-report.ts'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
+
+const unionPairs = [
+  ['"solid" | "light" | "outline"', '"solid" | "outline" | "light"'],
+  [
+    '"number" | "text" | "email" | "password" | "search" | "tel" | "url"',
+    '"number" | "search" | "text" | "email" | "password" | "tel" | "url"',
+  ],
+  ['"default" | "pills" | "boxes" | undefined', '"pills" | "default" | "boxes" | undefined'],
+] as const
+
+for (const [before, after] of unionPairs) {
+  await test('unionMembers splits a printed union: ' + before, () => {
+    assert.deepEqual(unionMembers(before), before.split(' | '))
+    assert.deepEqual(unionMembers(after), after.split(' | '))
+  })
+  await test('sameUnion accepts reordered members: ' + before, () => {
+    assert.equal(sameUnion(before, after), true)
+  })
+}
+
+for (const [type, members] of [
+  ['"a|b" | "c"', ['"a|b"', '"c"']],
+  ['Array<"a" | "b"> | string', ['Array<"a" | "b">', 'string']],
+  ['{ a: "x" | "y" }', ['{ a: "x" | "y" }']],
+  ['() => "a" | "b"', ['() => "a" | "b"']],
+  ['string', ['string']],
+  [' T extends U ? "a" | "b" : "c" ', ['T extends U ? "a" | "b" : "c"']],
+  ['["a" | "b"] | (() => "c" | "d")', ['["a" | "b"]', '(() => "c" | "d")']],
+  ['Array<() => "a" | "b"> | string', ['Array<() => "a" | "b">', 'string']],
+  ["'a|b' | `c|d`", ["'a|b'", '`c|d`']],
+  [String.raw`"a\"|b" | "c"`, [String.raw`"a\"|b"`, '"c"']],
+] as const) {
+  await test('unionMembers respects type boundaries: ' + type, () => {
+    assert.deepEqual(unionMembers(type), members)
+  })
+}
+
+for (const [a, b] of [
+  ['"a" | "b"', '"a" | "c"'],
+  ['"a" | "b"', '"a" | "b" | "c"'],
+  ['() => "a" | "b"', '() => "b" | "a"'],
+  ['"a" | "a" | "b"', '"a" | "b" | "b"'],
+  ['string', ' string '],
+] as const) {
+  await test('sameUnion rejects different types: ' + a + ' / ' + b, () => {
+    assert.equal(sameUnion(a, b), false)
+  })
+}
+await test('sameUnion accepts identical text', () => {
+  assert.equal(sameUnion('string', 'string'), true)
+})
+
+function unionReport(type: string): Report {
+  return {
+    schema: 1,
+    exports: {
+      BadgeVariant: { kind: 'type', type },
+      value: { kind: 'value', type, typeOnly: true },
+      Shape: { kind: 'interface', members: [{ name: 'variant', type, optional: true }] },
+      XWidget: { kind: 'component' },
+    },
+    components: {
+      XWidget: {
+        props: [{ name: 'variant', type, required: false, default: '"solid"' }],
+        events: [{ name: 'change', type, description: 'A change', deprecated: true }],
+        slots: [{ name: 'default', type }],
+        exposed: [{ name: 'variant', type }],
+      },
+    },
+  }
+}
+
+await test('keepRecordedOrder preserves every matching union without mutating reports', () => {
+  const previous = unionReport(unionPairs[0][0])
+  const next = unionReport(unionPairs[0][1])
+  const previousCopy = structuredClone(previous)
+  const nextCopy = structuredClone(next)
+  assert.deepEqual(keepRecordedOrder(next, previous), previous)
+  assert.deepEqual(previous, previousCopy)
+  assert.deepEqual(next, nextCopy)
+})
+
+for (const type of ['"solid" | "light"', '"solid" | "light" | "outline" | "new"']) {
+  await test('keepRecordedOrder retains a real union change: ' + type, () => {
+    const next = unionReport(type)
+    assert.deepEqual(keepRecordedOrder(next, unionReport(unionPairs[0][0])), next)
+  })
+}
+
+await test('keepRecordedOrder retains unmatched entries and all other metadata', () => {
+  const previous = unionReport(unionPairs[0][0])
+  const next = unionReport(unionPairs[0][1])
+  next.exports.BadgeVariant = { kind: 'value', type: unionPairs[0][1] }
+  next.exports.NewType = { kind: 'type', type: unionPairs[0][1] }
+  const component = next.components.XWidget
+  assert.ok(component)
+  component.props.unshift({ name: 'new', type: unionPairs[0][1], required: true })
+  const prop = component.props[1]
+  assert.ok(prop)
+  prop.required = true
+  component.events = [{ name: 'new', type: unionPairs[0][1] }]
+  const expected = structuredClone(next)
+  const recordedComponent = previous.components.XWidget
+  const expectedComponent = expected.components.XWidget
+  assert.ok(recordedComponent && expectedComponent)
+  const expectedProp = expectedComponent.props[1]
+  assert.ok(expectedProp)
+  assert.ok(previous.exports.value && previous.exports.Shape)
+  expected.exports.value = previous.exports.value
+  expected.exports.Shape = previous.exports.Shape
+  expectedProp.type = unionPairs[0][0]
+  expectedComponent.slots = recordedComponent.slots
+  expectedComponent.exposed = recordedComponent.exposed
+  assert.deepEqual(keepRecordedOrder(next, previous), expected)
+})
+
+await test('keepRecordedOrder accepts a missing previous report', () => {
+  const next = unionReport(unionPairs[0][1])
+  const result = keepRecordedOrder(next, null)
+  assert.deepEqual(result, next)
+  assert.notEqual(result, next)
+})
+
+await test('changesetVerdict accepts union reordering without a releasing changeset', () => {
+  assert.deepEqual(
+    changesetVerdict({
+      base: JSON.stringify(unionReport(unionPairs[0][0])),
+      current: JSON.stringify(unionReport(unionPairs[0][1])),
+      changesets: [],
+      added: new Set(),
+    }),
+    { ok: true, note: 'API report unchanged apart from union member order' },
+  )
+})
+
+await test('changesetVerdict rejects a real type change without a releasing changeset', () => {
+  assert.equal(
+    changesetVerdict({
+      base: JSON.stringify(unionReport(unionPairs[0][0])),
+      current: JSON.stringify(unionReport('"solid" | "light"')),
+      changesets: [],
+      added: new Set(),
+    }).ok,
+    false,
+  )
+})
 
 await test('status failure gives the process error precedence over output', () => {
   assert.equal(
@@ -625,6 +775,28 @@ await test('CLI sanitises component names from a stale committed report', async 
     assert.equal(result.status, 1)
     assert.doesNotMatch(result.stdout + result.stderr, /[\u0000-\u0009\u000b-\u001f\u007f-\u009f]/)
     assert.match(result.stderr, /X Bad/)
+  } finally {
+    await writeFile(file, original)
+  }
+})
+
+await test('CLI preserves recorded union order in check and write modes', async () => {
+  const file = resolve(root, reportPath)
+  const original = await readFile(file, 'utf8')
+  try {
+    const report = JSON.parse(original) as Report
+    report.exports.BadgeVariant = { kind: 'type', type: '"outline" | "light" | "solid"' }
+    const reordered = await prettier.format(JSON.stringify(report), {
+      ...(await prettier.resolveConfig(file)),
+      parser: 'json',
+    })
+    assert.notEqual(reordered, original)
+    await writeFile(file, reordered)
+    const checked = cli(['--check'])
+    assert.equal(checked.status, 0, checked.stdout + checked.stderr)
+    const written = cli([])
+    assert.equal(written.status, 0, written.stdout + written.stderr)
+    assert.equal(await readFile(file, 'utf8'), reordered)
   } finally {
     await writeFile(file, original)
   }

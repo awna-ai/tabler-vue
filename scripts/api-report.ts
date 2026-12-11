@@ -60,10 +60,87 @@ type ExportEntry =
   | { kind: 'value'; type: string; typeOnly?: true }
   | { kind: 'interface'; members: { name: string; type: string; optional: boolean; readonly?: true }[] }
 
-interface Report {
+export interface Report {
   schema: 1
   exports: Record<string, ExportEntry>
   components: Record<string, { props: Prop[]; events: Member[]; slots: Member[]; exposed: Member[] }>
+}
+
+/** Split whole-type unions without splitting nested types or literals. */
+export function unionMembers(type: string): string[] {
+  const members: string[] = []
+  const closing: string[] = []
+  let quote = ''
+  let start = 0
+  for (let index = 0; index < type.length; index++) {
+    const character = type.charAt(index)
+    if (quote) {
+      if (character === '\\') index++
+      else if (character === quote) quote = ''
+      continue
+    }
+    if (character === '"' || character === "'" || character === '`') {
+      quote = character
+      continue
+    }
+    const arrow = character === '=' && type[index + 1] === '>'
+    if (closing.length === 0 && (arrow || character === '?')) return [type.trim()]
+    if (arrow) {
+      index++
+      continue
+    }
+    if (character === '(') closing.push(')')
+    else if (character === '[') closing.push(']')
+    else if (character === '{') closing.push('}')
+    else if (character === '<') closing.push('>')
+    else if (character === closing.at(-1)) closing.pop()
+    else if (character === '|' && closing.length === 0) {
+      members.push(type.slice(start, index).trim())
+      start = index + 1
+    }
+  }
+  members.push(type.slice(start).trim())
+  return members
+}
+
+/** Compare whole-type union members as multisets, retaining duplicates. */
+export function sameUnion(a: string, b: string): boolean {
+  if (a === b) return true
+  const left = unionMembers(a)
+  const right = unionMembers(b)
+  if (left.length <= 1 || left.length !== right.length) return false
+  const sortedLeft = [...left].sort()
+  const sortedRight = [...right].sort()
+  return sortedLeft.every((member, index) => member === sortedRight[index])
+}
+
+/** Preserve recorded union spelling while retaining all new metadata and ordering. */
+export function keepRecordedOrder(next: Report, previous: Report | null): Report {
+  const stable = structuredClone(next)
+  if (previous === null) return stable
+  const recordedType = (type: string, recorded: string | undefined): string =>
+    recorded !== undefined && sameUnion(recorded, type) ? recorded : type
+  const keepMembers = (members: Member[], recorded: Member[] = []): void => {
+    const types = new Map(recorded.map((member) => [member.name, member.type]))
+    for (const member of members) {
+      member.type = recordedType(member.type, types.get(member.name))
+    }
+  }
+  for (const [name, entry] of Object.entries(stable.exports)) {
+    const recorded = previous.exports[name]
+    if (entry.kind === 'type' && recorded?.kind === 'type')
+      entry.type = recordedType(entry.type, recorded.type)
+    else if (entry.kind === 'value' && recorded?.kind === 'value')
+      entry.type = recordedType(entry.type, recorded.type)
+    else if (entry.kind === 'interface' && recorded?.kind === 'interface')
+      keepMembers(entry.members, recorded.members)
+  }
+  for (const [name, component] of Object.entries(stable.components)) {
+    for (const list of ['props', 'events', 'slots', 'exposed'] as const) {
+      keepMembers(component[list], previous.components[name]?.[list])
+    }
+  }
+  return stable
 }
 
 function byName(a: { name: string }, b: { name: string }): number {
@@ -228,6 +305,14 @@ export function changesetVerdict(input: {
   if (input.base === null)
     return { ok: true, note: 'no API report at the base; this commit sets the baseline' }
   if (input.base === input.current) return { ok: true, note: 'API report unchanged' }
+  try {
+    const base = JSON.parse(input.base) as Report
+    const current = JSON.parse(input.current) as Report
+    if (JSON.stringify(keepRecordedOrder(current, base)) === JSON.stringify(base))
+      return { ok: true, note: 'API report unchanged apart from union member order' }
+  } catch {
+    // Invalid JSON falls through to the release requirement.
+  }
   if (
     input.changesets.some(
       (changeset) =>
@@ -350,29 +435,37 @@ async function main(argv: string[]): Promise<number> {
     console.error(sanitise('usage: node scripts/api-report.ts [--check]'))
     return 2
   }
-  const report = buildReport(resolve(root, 'packages/tabler-vue'))
-  const formatted = await formatReport(report)
-  if (argv.length === 0) {
-    await writeFile(resolve(root, reportPath), formatted)
-    console.log(sanitise(`api-report: wrote ${reportPath}`))
-    return 0
-  }
   let current: string | null = null
   try {
     current = await readFile(resolve(root, reportPath), 'utf8')
   } catch (error) {
     if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) throw error
   }
+  let previous: Report | null = null
+  if (current !== null) {
+    try {
+      previous = JSON.parse(current) as Report
+    } catch {
+      // An invalid report is out of date, just like a missing report.
+    }
+  }
+  const report = buildReport(resolve(root, 'packages/tabler-vue'))
+  const stable = keepRecordedOrder(report, previous)
+  const formatted = await formatReport(stable)
+  if (argv.length === 0) {
+    await writeFile(resolve(root, reportPath), formatted)
+    console.log(sanitise(`api-report: wrote ${reportPath}`))
+    return 0
+  }
   if (current !== formatted) {
     console.error(sanitise(`api-report: ${reportPath} is out of date; run pnpm api:report`))
-    const previous: Report | null = current === null ? null : (JSON.parse(current) as Report)
-    const names = new Set([...Object.keys(previous?.components ?? {}), ...Object.keys(report.components)])
+    const names = new Set([...Object.keys(previous?.components ?? {}), ...Object.keys(stable.components)])
     const changed = [...names]
       .sort()
       .filter(
-        (name) => JSON.stringify(previous?.components[name]) !== JSON.stringify(report.components[name]),
+        (name) => JSON.stringify(previous?.components[name]) !== JSON.stringify(stable.components[name]),
       )
-    if (JSON.stringify(previous?.exports) !== JSON.stringify(report.exports)) changed.unshift('exports')
+    if (JSON.stringify(previous?.exports) !== JSON.stringify(stable.exports)) changed.unshift('exports')
     console.error(
       sanitise(
         `api-report: changed entries: ${changed.length ? changed.join(', ') : 'none (formatting or schema only)'}`,
@@ -400,9 +493,12 @@ async function main(argv: string[]): Promise<number> {
   const mergeBase = git(['merge-base', ref, 'HEAD'])
   if (mergeBase.status !== 0) throw new Error(mergeBase.stderr || 'git merge-base failed')
   const base = reportAtBase(git, mergeBase.stdout.trim())
-  const changesets = base !== current ? await changesetsSince(ref) : []
   const added = addedChangesets(git, mergeBase.stdout.trim())
-  const verdict = changesetVerdict({ base, current, changesets, added })
+  let verdict = changesetVerdict({ base, current, changesets: [], added })
+  if (!verdict.ok) {
+    const changesets = await changesetsSince(ref)
+    verdict = changesetVerdict({ base, current, changesets, added })
+  }
   if (verdict.ok) console.log(sanitise(`api-report: ${verdict.note}`))
   else console.error(sanitise(`api-report: ${verdict.message}`))
   return verdict.ok ? 0 : 1
