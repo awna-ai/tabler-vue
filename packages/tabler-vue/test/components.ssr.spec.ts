@@ -1,6 +1,6 @@
 import { renderToString, type SSRContext } from '@vue/server-renderer'
 import { expect, test, vi } from 'vitest'
-import { createSSRApp, defineComponent, h } from 'vue'
+import { createSSRApp, defineComponent, h, type App } from 'vue'
 import * as library from '../src/index'
 import {
   TPagination,
@@ -206,6 +206,33 @@ for (const [name, component] of Object.entries({ TDropdown, TRowActions, TDropdo
     expect(warn).not.toHaveBeenCalled()
   })
 }
+// reka-ui 2.12's menu content reads document.activeElement in an immediate watcher, which runs during server
+// setup when the content is open or force-mounted, and once document exists its dismissable layer reads
+// document.defaultView for its Escape listener. Answer those two reads as a server would (no element, no window)
+// and record every other read, so these cases still prove the items themselves touch no browser global.
+const rekaServerReads: Record<PropertyKey, null | undefined> = { activeElement: null, defaultView: undefined }
+
+async function renderInMenuContent(app: App): Promise<string> {
+  const reads: PropertyKey[] = []
+  const serverDocument = new Proxy(
+    {},
+    {
+      get(_target, key) {
+        if (Object.hasOwn(rekaServerReads, key)) return rekaServerReads[key]
+        reads.push(key)
+        return undefined
+      },
+    },
+  )
+  vi.stubGlobal('document', serverDocument)
+  try {
+    return await renderToString(app)
+  } finally {
+    vi.unstubAllGlobals()
+    expect(reads).toEqual([])
+  }
+}
+
 for (const [name, component] of Object.entries({ TDropdownItem, TDropdownHeader, TDropdownDivider })) {
   test.each([false, true])(`renders ${name} in open=%s dropdown without warnings`, async (open) => {
     const warn = vi.fn()
@@ -217,7 +244,7 @@ for (const [name, component] of Object.entries({ TDropdownItem, TDropdownHeader,
         ),
     })
     app.config.warnHandler = warn
-    await renderToString(app)
+    await renderInMenuContent(app)
     expect(warn).not.toHaveBeenCalled()
   })
 }
@@ -236,7 +263,7 @@ test.each(['constructor', '__proto__', 'toString', 'unknown'])(
         ),
     })
     app.config.warnHandler = warn
-    const html = await renderToString(app)
+    const html = await renderInMenuContent(app)
     expect(html).toContain('class="dropdown-item"')
     expect(html).not.toContain('function ')
     expect(warn).not.toHaveBeenCalled()

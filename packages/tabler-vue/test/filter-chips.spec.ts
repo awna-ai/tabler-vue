@@ -45,6 +45,10 @@ async function mount(initial: FilterClause[] = [], customFields = fields) {
 async function closed() {
   await expect.poll(() => document.querySelector('[role="dialog"]')).toBeNull()
 }
+async function opened(): Promise<HTMLElement> {
+  await expect.poll(() => document.querySelector('[role="dialog"]')).not.toBeNull()
+  return element('[role="dialog"]')
+}
 async function focused(target: Element) {
   await expect.poll(() => document.activeElement).toBe(target)
 }
@@ -60,7 +64,7 @@ describe.each(['light', 'dark'])('%s filter chips', (theme) => {
   test('8 adds a numeric between clause, validates and focuses its chip', async () => {
     const { screen, clauses, changed } = await mount()
     await screen.getByRole('button', { name: 'Add filter', exact: true }).click()
-    expect(element('[role="dialog"]').matches('.dropdown-menu.dropdown-menu-card')).toBe(true)
+    expect((await opened()).matches('.dropdown-menu.dropdown-menu-card')).toBe(true)
     await focused(screen.getByRole('combobox', { name: 'Field', exact: true }).element())
     await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Field', exact: true }), 'amount')
     await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Condition' }), 'between')
@@ -288,10 +292,11 @@ describe.each(['light', 'dark'])('%s filter chips', (theme) => {
     ])
     expectClassContract(screen.container)
     await screen.getByRole('button', { name: 'Add filter', exact: true }).click()
+    const dialog = await opened()
     expectClassContract(screen.container)
-    expectClassContract(element('[role="dialog"]'))
+    expectClassContract(dialog)
     // Upstream Tabler's palette is outside this behaviour sweep; theme work owns contrast.
-    await expectNoAxeViolations(element('[role="dialog"]'), {
+    await expectNoAxeViolations(dialog, {
       rules: { 'color-contrast': { enabled: false } },
     })
     await expectNoAxeViolations(screen.container, {
