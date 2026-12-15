@@ -12,7 +12,7 @@ Each release from `0.2.0` on is published to npm by the release workflow (`.gith
 
 A release publishes only a commit at or behind `refs/green/main`, recorded by a scheduled full check of `main` that runs outside this repository's workflows, and never while `refs/green/frozen` exists.
 
-The library needs `vue` 3.5 or a later 3.x and `@tabler/core` from 1.6.0 up to, but not including, 2. Import Tabler's stylesheet yourself. `imask`, `sortablejs` and `vanilla-calendar-pro` are optional peers, needed only by the components that use them.
+The library needs `vue` 3.5.22 or a later 3.x and `@tabler/core` from 1.6.0 up to, but not including, 2. Import Tabler's stylesheet yourself. `imask`, `sortablejs` and `vanilla-calendar-pro` are optional peers, needed only by the components that use them.
 
 ## Development
 
