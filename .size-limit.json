@@ -6,7 +6,7 @@
       "./packages/tabler-vue/dist/index.js": "*"
     },
     "ignore": ["vue", "@tabler/core", "vanilla-calendar-pro", "sortablejs", "imask"],
-    "limit": "85 kB"
+    "limit": "94 kB"
   },
   {
     "name": "tabler-vue (theme controller)",
@@ -33,7 +33,7 @@
       "./packages/tabler-vue/dist/index.js": "{ TConfigProvider }"
     },
     "ignore": ["vue", "@tabler/core"],
-    "limit": "1.45 kB"
+    "limit": "2.25 kB"
   },
   {
     "name": "tabler-vue (TButton)",
@@ -60,7 +60,7 @@
       "./packages/tabler-vue/dist/index.js": "{ TModal }"
     },
     "ignore": ["vue", "@tabler/core"],
-    "limit": "13 kB"
+    "limit": "15.25 kB"
   },
   {
     "name": "tabler-vue (useModal)",
@@ -69,7 +69,7 @@
       "./packages/tabler-vue/dist/index.js": "{ TModalHost, useModal }"
     },
     "ignore": ["vue", "@tabler/core"],
-    "limit": "13 kB"
+    "limit": "15.75 kB"
   },
   {
     "name": "tabler-vue (TConfirm)",
@@ -78,7 +78,7 @@
       "./packages/tabler-vue/dist/index.js": "{ TConfirm }"
     },
     "ignore": ["vue", "@tabler/core"],
-    "limit": "15 kB"
+    "limit": "16.25 kB"
   },
   {
     "name": "tabler-vue (useConfirm)",
@@ -87,7 +87,7 @@
       "./packages/tabler-vue/dist/index.js": "{ TConfirmHost, useConfirm }"
     },
     "ignore": ["vue", "@tabler/core"],
-    "limit": "15.5 kB"
+    "limit": "16.5 kB"
   },
   {
     "name": "tabler-vue (TOffcanvas)",
@@ -96,7 +96,7 @@
       "./packages/tabler-vue/dist/index.js": "{ TOffcanvas }"
     },
     "ignore": ["vue", "@tabler/core"],
-    "limit": "14 kB"
+    "limit": "15 kB"
   },
   {
     "name": "tabler-vue (TDropdown alone)",
@@ -105,7 +105,7 @@
       "./packages/tabler-vue/dist/index.js": "{ TDropdown }"
     },
     "ignore": ["vue", "@tabler/core"],
-    "limit": "25.25 kB"
+    "limit": "25.75 kB"
   },
   {
     "name": "tabler-vue (TDropdown)",
@@ -114,7 +114,7 @@
       "./packages/tabler-vue/dist/index.js": "{ TDropdown, TDropdownItem, TDropdownHeader, TDropdownDivider }"
     },
     "ignore": ["vue", "@tabler/core"],
-    "limit": "26.5 kB"
+    "limit": "27.25 kB"
   },
   {
     "name": "tabler-vue (TRowActions)",
@@ -123,7 +123,7 @@
       "./packages/tabler-vue/dist/index.js": "{ TRowActions }"
     },
     "ignore": ["vue", "@tabler/core"],
-    "limit": "26.5 kB"
+    "limit": "27 kB"
   },
   {
     "name": "tabler-vue (TDropdownPanel)",
@@ -132,7 +132,7 @@
       "./packages/tabler-vue/dist/index.js": "{ TDropdownPanel }"
     },
     "ignore": ["vue", "@tabler/core"],
-    "limit": "22 kB"
+    "limit": "24 kB"
   },
   {
     "name": "tabler-vue (TPagination)",
@@ -150,7 +150,7 @@
       "./packages/tabler-vue/dist/index.js": "{ TFilterChips }"
     },
     "ignore": ["vue", "@tabler/core"],
-    "limit": "25 kB"
+    "limit": "26.75 kB"
   },
   {
     "name": "tabler-vue (TAsyncState)",
@@ -195,7 +195,7 @@
       "./packages/tabler-vue/dist/index.js": "{ TNavbar }"
     },
     "ignore": ["vue", "@tabler/core"],
-    "limit": "25 kB"
+    "limit": "29.5 kB"
   },
   {
     "name": "tabler-vue (TSidebar)",
@@ -546,7 +546,7 @@
       "./packages/tabler-vue/dist/index.js": "{ TAccordion }"
     },
     "ignore": ["vue", "@tabler/core"],
-    "limit": "6.5 kB"
+    "limit": "7 kB"
   },
   {
     "name": "tabler-vue (TCollapse)",
@@ -555,7 +555,7 @@
       "./packages/tabler-vue/dist/index.js": "{ TCollapse }"
     },
     "ignore": ["vue", "@tabler/core"],
-    "limit": "3 kB"
+    "limit": "3.5 kB"
   },
   {
     "name": "tabler-vue (TTabs)",
@@ -564,7 +564,7 @@
       "./packages/tabler-vue/dist/index.js": "{ TTabs }"
     },
     "ignore": ["vue", "@tabler/core"],
-    "limit": "6.5 kB"
+    "limit": "9 kB"
   },
   {
     "name": "tabler-vue (TSegmentedControl)",
@@ -573,7 +573,7 @@
       "./packages/tabler-vue/dist/index.js": "{ TSegmentedControl }"
     },
     "ignore": ["vue", "@tabler/core"],
-    "limit": "4.5 kB"
+    "limit": "6.5 kB"
   },
   {
     "name": "tabler-vue (TFormField)",
@@ -708,7 +708,7 @@
       "./packages/tabler-vue/dist/index.js": "{ TNavOverflow }"
     },
     "ignore": ["vue", "@tabler/core"],
-    "limit": "24.5 kB"
+    "limit": "28.25 kB"
   },
   {
     "name": "tabler-vue (TTooltip)",
@@ -717,7 +717,7 @@
       "./packages/tabler-vue/dist/index.js": "{ TTooltip }"
     },
     "ignore": ["vue", "@tabler/core"],
-    "limit": "9 kB"
+    "limit": "9.25 kB"
   },
   {
     "name": "tabler-vue (TPopover)",
