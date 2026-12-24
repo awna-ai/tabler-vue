@@ -363,6 +363,7 @@ await test('keeps only public fields, filters globals and sorts all arrays', () 
   })
   const meta: ComponentMeta = {
     type: TypeMeta.Class,
+    tags: [],
     props: [
       { ...member('z'), global: false, required: false },
       { ...member('global'), global: true, required: false },
@@ -696,6 +697,7 @@ await test('records deprecation text or true across all component member kinds',
   assert.deepEqual(
     componentEntry({
       type: TypeMeta.Class,
+      tags: [],
       props: [{ ...member, global: false, required: false }],
       events: [
         { ...member, signature: '()', schema: [], tags: [{ name: 'deprecated', text: 'use select' }] },
