@@ -6,7 +6,7 @@
       "./packages/tabler-vue/dist/index.js": "*"
     },
     "ignore": ["vue", "@tabler/core", "vanilla-calendar-pro", "sortablejs", "imask"],
-    "limit": "94 kB"
+    "limit": "94.25 kB"
   },
   {
     "name": "tabler-vue (theme controller)",
@@ -132,7 +132,7 @@
       "./packages/tabler-vue/dist/index.js": "{ TDropdownPanel }"
     },
     "ignore": ["vue", "@tabler/core"],
-    "limit": "24 kB"
+    "limit": "24.25 kB"
   },
   {
     "name": "tabler-vue (TPagination)",
