@@ -13,6 +13,10 @@ updates:
       # The server renderer depends on Vue's runtime at its own exact version, so the two move together.
       vue:
         patterns: ['vue', '@vue/server-renderer']
+      # A group covers version updates only unless it says otherwise.
+      vue-security:
+        applies-to: security-updates
+        patterns: ['vue', '@vue/server-renderer']
     ignore:
       # The alias pins the lowest supported @tabler/core for the class contract and the CI `min` leg.
       - dependency-name: tabler-core-min
